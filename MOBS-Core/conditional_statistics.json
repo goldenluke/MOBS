@@ -1,0 +1,28 @@
+{
+  "jobs": 13,
+  "global_status": {
+    "optimal": 10,
+    "infeasible": 2,
+    "interval": 1
+  },
+  "subfamilies": 39,
+  "certificates": 72,
+  "exact": 66,
+  "previous_jobs_identical": 185,
+  "previous_reports_identical": 185,
+  "full_witness_counts": {
+    "conditional/fixed-model-correlation": 2,
+    "conditional/fixed-structural-infeasible": 0,
+    "conditional/rectangular-model-correlation": 4,
+    "conditional/tv-budget-infeasible": 3,
+    "conditional/tv-budget-tight": 4,
+    "conditional/tv-drift": 2,
+    "conditional/tv-expected-budget": 2,
+    "conditional/tv-heterogeneous": 2,
+    "conditional/tv-interrupted": 1,
+    "conditional/tv-perfect-half": 2,
+    "conditional/tv-perfect-quarter": 2,
+    "conditional/tv-vector": 2,
+    "conditional/tv-zero": 1
+  }
+}

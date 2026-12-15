@@ -1,0 +1,5 @@
+scenario_id,observation,target,scale,weight
+A,x,0,1,1
+A,y,0,1,1
+B,x,1,1,2
+C,y,1,1,2

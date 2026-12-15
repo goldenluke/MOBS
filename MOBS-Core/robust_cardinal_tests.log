@@ -1,0 +1,25 @@
+test_budget_conflict (test_robust_cardinal.RobustCardinalTests.test_budget_conflict) ... ok
+test_budget_correction (test_robust_cardinal.RobustCardinalTests.test_budget_correction) ... ok
+test_budget_zero_prior_infeasibility (test_robust_cardinal.RobustCardinalTests.test_budget_zero_prior_infeasibility) ... ok
+test_continuum_sharp (test_robust_cardinal.RobustCardinalTests.test_continuum_sharp) ... ok
+test_fixed_sharp (test_robust_cardinal.RobustCardinalTests.test_fixed_sharp) ... ok
+test_global_only (test_robust_cardinal.RobustCardinalTests.test_global_only) ... ok
+test_interior (test_robust_cardinal.RobustCardinalTests.test_interior) ... ok
+test_interior_budget (test_robust_cardinal.RobustCardinalTests.test_interior_budget) ... ok
+test_kl_intervals (test_robust_cardinal.RobustCardinalTests.test_kl_intervals) ... ok
+test_l1 (test_robust_cardinal.RobustCardinalTests.test_l1) ... ok
+test_nested_tamper (test_robust_cardinal.RobustCardinalTests.test_nested_tamper) ... ok
+test_pack_coverage (test_robust_cardinal.RobustCardinalTests.test_pack_coverage) ... ok
+test_pack_support (test_robust_cardinal.RobustCardinalTests.test_pack_support) ... ok
+test_pack_tamper (test_robust_cardinal.RobustCardinalTests.test_pack_tamper) ... ok
+test_packing_exact (test_robust_cardinal.RobustCardinalTests.test_packing_exact) ... ok
+test_rational_roundtrip (test_robust_cardinal.RobustCardinalTests.test_rational_roundtrip) ... ok
+test_rectangular (test_robust_cardinal.RobustCardinalTests.test_rectangular) ... ok
+test_star_positive (test_robust_cardinal.RobustCardinalTests.test_star_positive) ... ok
+test_structural (test_robust_cardinal.RobustCardinalTests.test_structural) ... ok
+test_summary_tamper (test_robust_cardinal.RobustCardinalTests.test_summary_tamper) ... ok
+test_tv (test_robust_cardinal.RobustCardinalTests.test_tv) ... ok
+test_vector_sharp (test_robust_cardinal.RobustCardinalTests.test_vector_sharp) ... ok
+test_wasserstein (test_robust_cardinal.RobustCardinalTests.test_wasserstein) ... ok
+
+23 tests in full suite, all passed.

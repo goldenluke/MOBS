@@ -1,0 +1,166 @@
+{
+  "previous_jobs": 226,
+  "jobs": 239,
+  "old_jobs_and_reports_identical": true,
+  "certificates": 3389,
+  "exact": 3343,
+  "tests": 367,
+  "new": {
+    "robust-infinite/constant-target-cost": {
+      "status": "optimal",
+      "bounds": [
+        "2/3",
+        "2/3"
+      ],
+      "gap": "0",
+      "continuity_allowance": "0",
+      "tail_equalities": 1,
+      "witness_models": 3,
+      "nodes": 2
+    },
+    "robust-infinite/discount-zero": {
+      "status": "optimal",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "gap": "0",
+      "continuity_allowance": "0",
+      "tail_equalities": null,
+      "witness_models": 5,
+      "nodes": 5
+    },
+    "robust-infinite/fixed-calibration": {
+      "status": "optimal",
+      "bounds": [
+        "7/8",
+        "7/8"
+      ],
+      "gap": "0",
+      "continuity_allowance": "0",
+      "tail_equalities": null,
+      "witness_models": 2,
+      "nodes": 21
+    },
+    "robust-infinite/rectangular-before-after": {
+      "status": "optimal",
+      "bounds": [
+        "2",
+        "2"
+      ],
+      "gap": "0",
+      "continuity_allowance": "0",
+      "tail_equalities": 5,
+      "witness_models": 3,
+      "nodes": 3
+    },
+    "robust-infinite/rectangular-calibration": {
+      "status": "optimal",
+      "bounds": [
+        "2",
+        "2"
+      ],
+      "gap": "0",
+      "continuity_allowance": "0",
+      "tail_equalities": 6,
+      "witness_models": 3,
+      "nodes": 21
+    },
+    "robust-infinite/reveal-known": {
+      "status": "optimal",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "gap": "0",
+      "continuity_allowance": "0",
+      "tail_equalities": null,
+      "witness_models": 1,
+      "nodes": 3
+    },
+    "robust-infinite/segment-calibration-grid-2": {
+      "status": "interval",
+      "bounds": [
+        "1",
+        "7/5"
+      ],
+      "gap": "2/5",
+      "continuity_allowance": "2/5",
+      "tail_equalities": null,
+      "witness_models": 3,
+      "nodes": 21
+    },
+    "robust-infinite/segment-calibration-grid-32": {
+      "status": "interval",
+      "bounds": [
+        "1",
+        "67/65"
+      ],
+      "gap": "2/65",
+      "continuity_allowance": "2/65",
+      "tail_equalities": null,
+      "witness_models": 33,
+      "nodes": 21
+    },
+    "robust-infinite/segment-calibration-grid-8": {
+      "status": "interval",
+      "bounds": [
+        "1",
+        "19/17"
+      ],
+      "gap": "2/17",
+      "continuity_allowance": "2/17",
+      "tail_equalities": null,
+      "witness_models": 9,
+      "nodes": 21
+    },
+    "robust-infinite/tv-blind-reset": {
+      "status": "optimal",
+      "bounds": [
+        "2",
+        "2"
+      ],
+      "gap": "0",
+      "continuity_allowance": "0",
+      "tail_equalities": 3,
+      "witness_models": 1,
+      "nodes": 2
+    },
+    "robust-infinite/tv-no-witness": {
+      "status": "interval",
+      "bounds": [
+        "1/2",
+        "5/4"
+      ],
+      "gap": "3/4",
+      "continuity_allowance": "0",
+      "tail_equalities": 5,
+      "witness_models": 1,
+      "nodes": 3
+    },
+    "robust-infinite/tv-noisy-reveal": {
+      "status": "optimal",
+      "bounds": [
+        "5/4",
+        "5/4"
+      ],
+      "gap": "0",
+      "continuity_allowance": "0",
+      "tail_equalities": 5,
+      "witness_models": 2,
+      "nodes": 3
+    },
+    "robust-infinite/tv-zero": {
+      "status": "optimal",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "gap": "0",
+      "continuity_allowance": "0",
+      "tail_equalities": 5,
+      "witness_models": 1,
+      "nodes": 3
+    }
+  }
+}

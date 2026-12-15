@@ -1,0 +1,2955 @@
+{
+  "jobs": 14,
+  "certificates": 78,
+  "exact": 65,
+  "statuses": {
+    "optimal": 8,
+    "interval": 4,
+    "infeasible": 2
+  },
+  "subfamilies": 42,
+  "regression_jobs": 253,
+  "regression_jobs_equal": true,
+  "regression_reports_equal": true,
+  "results": {
+    "divergence/kl-forward-budget-feasible": {
+      "ambiguity": "kl_forward",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "certificates": 6,
+      "exact": 6,
+      "nominal_bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "nominal_profile": {
+        "approximate_critical_order": [
+          2,
+          2
+        ],
+        "critical_order": [
+          2,
+          2
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "1/2",
+              "1/2"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0,1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          2,
+          2
+        ]
+      },
+      "profile": {
+        "approximate_critical_order": [
+          2,
+          2
+        ],
+        "critical_order": [
+          2,
+          2
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "1/2",
+              "1/2"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0,1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          2,
+          2
+        ]
+      },
+      "robustness_price": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "status": "optimal",
+      "subfamilies": 3,
+      "subproblem_reports": {
+        "0": {
+          "bounds": [
+            "0",
+            "0"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "0"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "0"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "1/8"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "0"
+          ],
+          "status": "optimal",
+          "witness_count": 1
+        },
+        "0,1": {
+          "bounds": [
+            "1/2",
+            "1/2"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "0",
+            "0"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "1/2",
+              "1/2"
+            ],
+            "expected_cost": [
+              "0",
+              "0"
+            ],
+            "gap": "0",
+            "risk": [
+              "1/2",
+              "1/2"
+            ],
+            "slack": [
+              "1/8",
+              "1/8"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "1/2",
+            "1/2"
+          ],
+          "status": "optimal",
+          "witness_count": 1
+        },
+        "1": {
+          "bounds": [
+            "0",
+            "0"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "0"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "0"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "1/8"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "0"
+          ],
+          "status": "optimal",
+          "witness_count": 1
+        }
+      }
+    },
+    "divergence/kl-forward-noisy": {
+      "ambiguity": "kl_forward",
+      "bounds": [
+        "2903198285/7369407414",
+        "131557626601769/333942656794958"
+      ],
+      "certificates": 6,
+      "exact": 5,
+      "nominal_bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "nominal_profile": {
+        "approximate_critical_order": [
+          2,
+          2
+        ],
+        "critical_order": [
+          2,
+          2
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "1/4",
+              "1/4"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0,1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          2,
+          2
+        ]
+      },
+      "profile": {
+        "approximate_critical_order": [
+          2,
+          2
+        ],
+        "critical_order": [
+          2,
+          2
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "2903198285/7369407414",
+              "131557626601769/333942656794958"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0,1"
+            ],
+            "order": 2,
+            "status": "interval"
+          }
+        ],
+        "threshold_crossing_order": [
+          2,
+          2
+        ]
+      },
+      "robustness_price": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "2121692863/14738814828",
+          "96143924806059/667885313589916"
+        ]
+      ],
+      "status": "interval",
+      "subfamilies": 3,
+      "subproblem_reports": {
+        "0": {
+          "bounds": [
+            "0",
+            "0"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "0"
+          ],
+          "status": "optimal",
+          "witness_count": 1
+        },
+        "0,1": {
+          "bounds": [
+            "2903198285/7369407414",
+            "131557626601769/333942656794958"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1",
+            "1"
+          ],
+          "exact": 1,
+          "gap": "87963607967084/615239872708905240754653",
+          "nominal": {
+            "bounds": [
+              "1/4",
+              "1/4"
+            ],
+            "expected_cost": [
+              "1",
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "1/4",
+              "1/4"
+            ],
+            "slack": [
+              "0",
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "131557626601769/333942656794958",
+            "131557626601769/333942656794958"
+          ],
+          "status": "interval",
+          "witness_count": 2
+        },
+        "1": {
+          "bounds": [
+            "0",
+            "0"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "0"
+          ],
+          "status": "optimal",
+          "witness_count": 1
+        }
+      }
+    },
+    "divergence/kl-forward-zero-support": {
+      "ambiguity": "kl_forward",
+      "bounds": [
+        "0",
+        "0"
+      ],
+      "certificates": 6,
+      "exact": 6,
+      "nominal_bounds": [
+        "0",
+        "0"
+      ],
+      "nominal_profile": {
+        "approximate_critical_order": [
+          1,
+          1
+        ],
+        "critical_order": [
+          1,
+          1
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          3,
+          3
+        ]
+      },
+      "profile": {
+        "approximate_critical_order": [
+          1,
+          1
+        ],
+        "critical_order": [
+          1,
+          1
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          3,
+          3
+        ]
+      },
+      "robustness_price": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "status": "optimal",
+      "subfamilies": 3,
+      "subproblem_reports": {
+        "0": {
+          "bounds": [
+            "0",
+            "0"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "0"
+          ],
+          "status": "optimal",
+          "witness_count": 1
+        },
+        "0,1": {
+          "bounds": [
+            "0",
+            "0"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1",
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1",
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0",
+              "0"
+            ],
+            "slack": [
+              "0",
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "0",
+            "0"
+          ],
+          "status": "optimal",
+          "witness_count": 1
+        },
+        "1": {
+          "bounds": [
+            "0",
+            "0"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "0"
+          ],
+          "status": "optimal",
+          "witness_count": 1
+        }
+      }
+    },
+    "divergence/kl-reverse-budget-infeasible": {
+      "ambiguity": "kl_reverse",
+      "bounds": null,
+      "certificates": 6,
+      "exact": 3,
+      "nominal_bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "nominal_profile": {
+        "approximate_critical_order": [
+          2,
+          2
+        ],
+        "critical_order": [
+          2,
+          2
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "1/2",
+              "1/2"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0,1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          2,
+          2
+        ]
+      },
+      "profile": {
+        "approximate_critical_order": null,
+        "critical_order": null,
+        "infeasibility_order": [
+          1,
+          1
+        ],
+        "levels": [
+          {
+            "bounds": null,
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "infeasible"
+          },
+          {
+            "bounds": null,
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "infeasible"
+          }
+        ],
+        "threshold_crossing_order": [
+          1,
+          1
+        ]
+      },
+      "robustness_price": [
+        null,
+        null
+      ],
+      "status": "infeasible",
+      "subfamilies": 3,
+      "subproblem_reports": {
+        "0": {
+          "bounds": null,
+          "certificates": 2,
+          "exact": 1,
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "0"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "1/8"
+            ],
+            "status": "optimal"
+          },
+          "status": "infeasible",
+          "violation_lower": "322791007534343/3355443200000000",
+          "witness_count": 3
+        },
+        "0,1": {
+          "bounds": null,
+          "certificates": 2,
+          "exact": 1,
+          "nominal": {
+            "bounds": [
+              "1/2",
+              "1/2"
+            ],
+            "expected_cost": [
+              "0",
+              "0"
+            ],
+            "gap": "0",
+            "risk": [
+              "1/2",
+              "1/2"
+            ],
+            "slack": [
+              "1/8",
+              "1/8"
+            ],
+            "status": "optimal"
+          },
+          "status": "infeasible",
+          "violation_lower": "322791007534343/3355443200000000",
+          "witness_count": 3
+        },
+        "1": {
+          "bounds": null,
+          "certificates": 2,
+          "exact": 1,
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "0"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "1/8"
+            ],
+            "status": "optimal"
+          },
+          "status": "infeasible",
+          "violation_lower": "322791007534343/3355443200000000",
+          "witness_count": 3
+        }
+      }
+    },
+    "divergence/kl-reverse-noisy": {
+      "ambiguity": "kl_reverse",
+      "bounds": [
+        "167868224460953/419430400000000",
+        "9394691254201108266156360123/23473287500000000000000000000"
+      ],
+      "certificates": 6,
+      "exact": 3,
+      "nominal_bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "nominal_profile": {
+        "approximate_critical_order": [
+          2,
+          2
+        ],
+        "critical_order": [
+          2,
+          2
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "1/4",
+              "1/4"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0,1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          2,
+          2
+        ]
+      },
+      "profile": {
+        "approximate_critical_order": [
+          2,
+          2
+        ],
+        "critical_order": [
+          2,
+          2
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "81823448194941/1677721616777216",
+              "215164320530848361111/4411764750000000000000"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "interval"
+          },
+          {
+            "bounds": [
+              "167868224460953/419430400000000",
+              "9394691254201108266156360123/23473287500000000000000000000"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0,1"
+            ],
+            "order": 2,
+            "status": "interval"
+          }
+        ],
+        "threshold_crossing_order": [
+          1,
+          1
+        ]
+      },
+      "robustness_price": [
+        [
+          "81823448194941/1677721616777216",
+          "215164320530848361111/4411764750000000000000"
+        ],
+        [
+          "63010624460953/419430400000000",
+          "3526369379201108266156360123/23473287500000000000000000000"
+        ]
+      ],
+      "status": "interval",
+      "subfamilies": 3,
+      "subproblem_reports": {
+        "0": {
+          "bounds": [
+            "81823448194941/1677721616777216",
+            "215164320530848361111/4411764750000000000000"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 1,
+          "gap": "565364009948643701/153600001536000000000000000",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "215164320530848361111/4411764750000000000000"
+          ],
+          "status": "interval",
+          "witness_count": 2
+        },
+        "0,1": {
+          "bounds": [
+            "167868224460953/419430400000000",
+            "9394691254201108266156360123/23473287500000000000000000000"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1",
+            "1"
+          ],
+          "exact": 1,
+          "gap": "38426733953930099094077/24036646400000000000000000000000",
+          "nominal": {
+            "bounds": [
+              "1/4",
+              "1/4"
+            ],
+            "expected_cost": [
+              "1",
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "1/4",
+              "1/4"
+            ],
+            "slack": [
+              "0",
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "9394691254201108266156360123/23473287500000000000000000000",
+            "9394691254201108266156360123/23473287500000000000000000000"
+          ],
+          "status": "interval",
+          "witness_count": 2
+        },
+        "1": {
+          "bounds": [
+            "81823448194941/1677721616777216",
+            "215164320530848361111/4411764750000000000000"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 1,
+          "gap": "565364009948643701/153600001536000000000000000",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "215164320530848361111/4411764750000000000000"
+          ],
+          "status": "interval",
+          "witness_count": 2
+        }
+      }
+    },
+    "divergence/kl-reverse-zero-support": {
+      "ambiguity": "kl_reverse",
+      "bounds": [
+        "742221407534343/3355443200000000",
+        "11059960846429792853321/50000000000000000000000"
+      ],
+      "certificates": 6,
+      "exact": 3,
+      "nominal_bounds": [
+        "0",
+        "0"
+      ],
+      "nominal_profile": {
+        "approximate_critical_order": [
+          1,
+          1
+        ],
+        "critical_order": [
+          1,
+          1
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          3,
+          3
+        ]
+      },
+      "profile": {
+        "approximate_critical_order": [
+          1,
+          1
+        ],
+        "critical_order": [
+          1,
+          2
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "742221407534343/3355443200000000",
+              "11059960846429792853321/50000000000000000000000"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "interval"
+          },
+          {
+            "bounds": [
+              "742221407534343/3355443200000000",
+              "11059960846429792853321/50000000000000000000000"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "interval"
+          }
+        ],
+        "threshold_crossing_order": [
+          1,
+          1
+        ]
+      },
+      "robustness_price": [
+        [
+          "742221407534343/3355443200000000",
+          "11059960846429792853321/50000000000000000000000"
+        ],
+        [
+          "742221407534343/3355443200000000",
+          "11059960846429792853321/50000000000000000000000"
+        ]
+      ],
+      "status": "interval",
+      "subfamilies": 3,
+      "subproblem_reports": {
+        "0": {
+          "bounds": [
+            "742221407534343/3355443200000000",
+            "11059960846429792853321/50000000000000000000000"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 1,
+          "gap": "23011439640554533/102400000000000000000000000",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "11059960846429792853321/50000000000000000000000"
+          ],
+          "status": "interval",
+          "witness_count": 4
+        },
+        "0,1": {
+          "bounds": [
+            "742221407534343/3355443200000000",
+            "11059960846429792853321/50000000000000000000000"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1",
+            "1"
+          ],
+          "exact": 1,
+          "gap": "23011439640554533/102400000000000000000000000",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1",
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0",
+              "0"
+            ],
+            "slack": [
+              "0",
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "11059960846429792853321/50000000000000000000000",
+            "11059960846429792853321/50000000000000000000000"
+          ],
+          "status": "interval",
+          "witness_count": 2
+        },
+        "1": {
+          "bounds": [
+            "742221407534343/3355443200000000",
+            "11059960846429792853321/50000000000000000000000"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 1,
+          "gap": "23011439640554533/102400000000000000000000000",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "11059960846429792853321/50000000000000000000000"
+          ],
+          "status": "interval",
+          "witness_count": 4
+        }
+      }
+    },
+    "divergence/w1-aging": {
+      "ambiguity": "wasserstein",
+      "bounds": [
+        "3/8",
+        "3/8"
+      ],
+      "certificates": 6,
+      "exact": 6,
+      "nominal_bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "nominal_profile": {
+        "approximate_critical_order": [
+          1,
+          1
+        ],
+        "critical_order": [
+          1,
+          1
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "1/4",
+              "1/4"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "1/4",
+              "1/4"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          1,
+          1
+        ]
+      },
+      "profile": {
+        "approximate_critical_order": [
+          1,
+          1
+        ],
+        "critical_order": [
+          1,
+          1
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "3/8",
+              "3/8"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "3/8",
+              "3/8"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          1,
+          1
+        ]
+      },
+      "robustness_price": [
+        [
+          "1/8",
+          "1/8"
+        ],
+        [
+          "1/8",
+          "1/8"
+        ]
+      ],
+      "status": "optimal",
+      "subfamilies": 3,
+      "subproblem_reports": {
+        "0": {
+          "bounds": [
+            "3/8",
+            "3/8"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "1/4",
+              "1/4"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "1/4"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "3/8"
+          ],
+          "status": "optimal",
+          "witness_count": 4
+        },
+        "0,1": {
+          "bounds": [
+            "3/8",
+            "3/8"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1",
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "1/4",
+              "1/4"
+            ],
+            "expected_cost": [
+              "1",
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "1/4",
+              "1/4"
+            ],
+            "slack": [
+              "0",
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "3/8",
+            "3/8"
+          ],
+          "status": "optimal",
+          "witness_count": 2
+        },
+        "1": {
+          "bounds": [
+            "3/8",
+            "3/8"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "1/4",
+              "1/4"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "1/4"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "3/8"
+          ],
+          "status": "optimal",
+          "witness_count": 2
+        }
+      }
+    },
+    "divergence/w1-discrete": {
+      "ambiguity": "wasserstein",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "certificates": 6,
+      "exact": 6,
+      "nominal_bounds": [
+        "0",
+        "0"
+      ],
+      "nominal_profile": {
+        "approximate_critical_order": [
+          1,
+          1
+        ],
+        "critical_order": [
+          1,
+          1
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          3,
+          3
+        ]
+      },
+      "profile": {
+        "approximate_critical_order": [
+          1,
+          1
+        ],
+        "critical_order": [
+          1,
+          1
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "1/4",
+              "1/4"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "1/4",
+              "1/4"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          1,
+          1
+        ]
+      },
+      "robustness_price": [
+        [
+          "1/4",
+          "1/4"
+        ],
+        [
+          "1/4",
+          "1/4"
+        ]
+      ],
+      "status": "optimal",
+      "subfamilies": 3,
+      "subproblem_reports": {
+        "0": {
+          "bounds": [
+            "1/4",
+            "1/4"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "1/4"
+          ],
+          "status": "optimal",
+          "witness_count": 4
+        },
+        "0,1": {
+          "bounds": [
+            "1/4",
+            "1/4"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1",
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1",
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0",
+              "0"
+            ],
+            "slack": [
+              "0",
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "1/4",
+            "1/4"
+          ],
+          "status": "optimal",
+          "witness_count": 2
+        },
+        "1": {
+          "bounds": [
+            "1/4",
+            "1/4"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "1/4"
+          ],
+          "status": "optimal",
+          "witness_count": 2
+        }
+      }
+    },
+    "divergence/w1-expected-cost": {
+      "ambiguity": "wasserstein",
+      "bounds": [
+        "3/8",
+        "3/8"
+      ],
+      "certificates": 6,
+      "exact": 6,
+      "nominal_bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "nominal_profile": {
+        "approximate_critical_order": [
+          2,
+          2
+        ],
+        "critical_order": [
+          2,
+          2
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "1/4",
+              "1/4"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0,1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          2,
+          2
+        ]
+      },
+      "profile": {
+        "approximate_critical_order": [
+          2,
+          2
+        ],
+        "critical_order": [
+          2,
+          2
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "3/8",
+              "3/8"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0,1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          2,
+          2
+        ]
+      },
+      "robustness_price": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/8",
+          "1/8"
+        ]
+      ],
+      "status": "optimal",
+      "subfamilies": 3,
+      "subproblem_reports": {
+        "0": {
+          "bounds": [
+            "0",
+            "0"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "0"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "0"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "1/2"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "0"
+          ],
+          "status": "optimal",
+          "witness_count": 1
+        },
+        "0,1": {
+          "bounds": [
+            "3/8",
+            "3/8"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1/2",
+            "1/2"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "1/4",
+              "1/4"
+            ],
+            "expected_cost": [
+              "1/2",
+              "1/2"
+            ],
+            "gap": "0",
+            "risk": [
+              "1/4",
+              "1/4"
+            ],
+            "slack": [
+              "0",
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "3/8",
+            "3/8"
+          ],
+          "status": "optimal",
+          "witness_count": 2
+        },
+        "1": {
+          "bounds": [
+            "0",
+            "0"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "0"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "0"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "1/2"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "0"
+          ],
+          "status": "optimal",
+          "witness_count": 1
+        }
+      }
+    },
+    "divergence/w1-geometry": {
+      "ambiguity": "wasserstein",
+      "bounds": [
+        "1/8",
+        "1/8"
+      ],
+      "certificates": 6,
+      "exact": 6,
+      "nominal_bounds": [
+        "0",
+        "0"
+      ],
+      "nominal_profile": {
+        "approximate_critical_order": [
+          1,
+          1
+        ],
+        "critical_order": [
+          1,
+          1
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          3,
+          3
+        ]
+      },
+      "profile": {
+        "approximate_critical_order": [
+          1,
+          1
+        ],
+        "critical_order": [
+          1,
+          1
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "1/8",
+              "1/8"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "1/8",
+              "1/8"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          1,
+          1
+        ]
+      },
+      "robustness_price": [
+        [
+          "1/8",
+          "1/8"
+        ],
+        [
+          "1/8",
+          "1/8"
+        ]
+      ],
+      "status": "optimal",
+      "subfamilies": 3,
+      "subproblem_reports": {
+        "0": {
+          "bounds": [
+            "1/8",
+            "1/8"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "1/8"
+          ],
+          "status": "optimal",
+          "witness_count": 2
+        },
+        "0,1": {
+          "bounds": [
+            "1/8",
+            "1/8"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1",
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1",
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0",
+              "0"
+            ],
+            "slack": [
+              "0",
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "1/8",
+            "1/8"
+          ],
+          "status": "optimal",
+          "witness_count": 2
+        },
+        "1": {
+          "bounds": [
+            "1/8",
+            "1/8"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "1/8"
+          ],
+          "status": "optimal",
+          "witness_count": 2
+        }
+      }
+    },
+    "divergence/w1-interrupted": {
+      "ambiguity": "wasserstein",
+      "bounds": [
+        "0",
+        "1/4"
+      ],
+      "certificates": 6,
+      "exact": 3,
+      "nominal_bounds": [
+        "0",
+        "0"
+      ],
+      "nominal_profile": {
+        "approximate_critical_order": [
+          1,
+          1
+        ],
+        "critical_order": [
+          1,
+          1
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          3,
+          3
+        ]
+      },
+      "profile": {
+        "approximate_critical_order": [
+          1,
+          2
+        ],
+        "critical_order": [
+          1,
+          2
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "0",
+              "1/4"
+            ],
+            "decision": "inconclusive",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "interval"
+          },
+          {
+            "bounds": [
+              "0",
+              "1/4"
+            ],
+            "decision": "inconclusive",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "interval"
+          }
+        ],
+        "threshold_crossing_order": [
+          1,
+          3
+        ]
+      },
+      "robustness_price": [
+        [
+          "0",
+          "1/4"
+        ],
+        [
+          "0",
+          "1/4"
+        ]
+      ],
+      "status": "interval",
+      "subfamilies": 3,
+      "subproblem_reports": {
+        "0": {
+          "bounds": [
+            "0",
+            "1/4"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 1,
+          "gap": "1/4",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "1/4"
+          ],
+          "status": "interval",
+          "witness_count": 1
+        },
+        "0,1": {
+          "bounds": [
+            "0",
+            "1/4"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1",
+            "1"
+          ],
+          "exact": 1,
+          "gap": "1/4",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1",
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0",
+              "0"
+            ],
+            "slack": [
+              "0",
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "1/4",
+            "1/4"
+          ],
+          "status": "interval",
+          "witness_count": 1
+        },
+        "1": {
+          "bounds": [
+            "0",
+            "1/4"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 1,
+          "gap": "1/4",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "1/4"
+          ],
+          "status": "interval",
+          "witness_count": 1
+        }
+      }
+    },
+    "divergence/w1-structural-infeasible": {
+      "ambiguity": "wasserstein",
+      "bounds": null,
+      "certificates": 0,
+      "exact": 0,
+      "nominal_bounds": null,
+      "nominal_profile": {
+        "approximate_critical_order": null,
+        "critical_order": null,
+        "infeasibility_order": [
+          1,
+          1
+        ],
+        "levels": [
+          {
+            "bounds": null,
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "infeasible"
+          },
+          {
+            "bounds": null,
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "infeasible"
+          }
+        ],
+        "threshold_crossing_order": [
+          1,
+          1
+        ]
+      },
+      "profile": {
+        "approximate_critical_order": null,
+        "critical_order": null,
+        "infeasibility_order": [
+          1,
+          1
+        ],
+        "levels": [
+          {
+            "bounds": null,
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "infeasible"
+          },
+          {
+            "bounds": null,
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "infeasible"
+          }
+        ],
+        "threshold_crossing_order": [
+          1,
+          1
+        ]
+      },
+      "robustness_price": [
+        null,
+        null
+      ],
+      "status": "infeasible",
+      "subfamilies": 3,
+      "subproblem_reports": {
+        "0": {
+          "bounds": null,
+          "certificates": 0,
+          "exact": 0,
+          "nominal": {
+            "bounds": null,
+            "status": "infeasible"
+          },
+          "status": "infeasible",
+          "witness_count": 0
+        },
+        "0,1": {
+          "bounds": null,
+          "certificates": 0,
+          "exact": 0,
+          "nominal": {
+            "bounds": null,
+            "status": "infeasible"
+          },
+          "status": "infeasible",
+          "witness_count": 0
+        },
+        "1": {
+          "bounds": null,
+          "certificates": 0,
+          "exact": 0,
+          "nominal": {
+            "bounds": null,
+            "status": "infeasible"
+          },
+          "status": "infeasible",
+          "witness_count": 0
+        }
+      }
+    },
+    "divergence/w1-vector": {
+      "ambiguity": "wasserstein",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "certificates": 6,
+      "exact": 6,
+      "nominal_bounds": [
+        "0",
+        "0"
+      ],
+      "nominal_profile": {
+        "approximate_critical_order": [
+          1,
+          1
+        ],
+        "critical_order": [
+          1,
+          1
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          3,
+          3
+        ]
+      },
+      "profile": {
+        "approximate_critical_order": [
+          1,
+          1
+        ],
+        "critical_order": [
+          1,
+          1
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "1/4",
+              "1/4"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "1/4",
+              "1/4"
+            ],
+            "decision": "reject",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          1,
+          1
+        ]
+      },
+      "robustness_price": [
+        [
+          "1/4",
+          "1/4"
+        ],
+        [
+          "1/4",
+          "1/4"
+        ]
+      ],
+      "status": "optimal",
+      "subfamilies": 3,
+      "subproblem_reports": {
+        "0": {
+          "bounds": [
+            "1/4",
+            "1/4"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "1/4"
+          ],
+          "status": "optimal",
+          "witness_count": 2
+        },
+        "0,1": {
+          "bounds": [
+            "1/4",
+            "1/4"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1",
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1",
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0",
+              "0"
+            ],
+            "slack": [
+              "0",
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "1/4",
+            "1/4"
+          ],
+          "status": "optimal",
+          "witness_count": 2
+        },
+        "1": {
+          "bounds": [
+            "1/4",
+            "1/4"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "1/4"
+          ],
+          "status": "optimal",
+          "witness_count": 2
+        }
+      }
+    },
+    "divergence/w1-zero": {
+      "ambiguity": "wasserstein",
+      "bounds": [
+        "0",
+        "0"
+      ],
+      "certificates": 6,
+      "exact": 6,
+      "nominal_bounds": [
+        "0",
+        "0"
+      ],
+      "nominal_profile": {
+        "approximate_critical_order": [
+          1,
+          1
+        ],
+        "critical_order": [
+          1,
+          1
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          3,
+          3
+        ]
+      },
+      "profile": {
+        "approximate_critical_order": [
+          1,
+          1
+        ],
+        "critical_order": [
+          1,
+          1
+        ],
+        "infeasibility_order": null,
+        "levels": [
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "1"
+            ],
+            "order": 1,
+            "status": "optimal"
+          },
+          {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "decision": "accept",
+            "lower_witnesses": [
+              "0",
+              "0,1",
+              "1"
+            ],
+            "order": 2,
+            "status": "optimal"
+          }
+        ],
+        "threshold_crossing_order": [
+          3,
+          3
+        ]
+      },
+      "robustness_price": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "status": "optimal",
+      "subfamilies": 3,
+      "subproblem_reports": {
+        "0": {
+          "bounds": [
+            "0",
+            "0"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "0"
+          ],
+          "status": "optimal",
+          "witness_count": 1
+        },
+        "0,1": {
+          "bounds": [
+            "0",
+            "0"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1",
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1",
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0",
+              "0"
+            ],
+            "slack": [
+              "0",
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "0",
+            "0"
+          ],
+          "status": "optimal",
+          "witness_count": 1
+        },
+        "1": {
+          "bounds": [
+            "0",
+            "0"
+          ],
+          "certificates": 2,
+          "cost_upper": [
+            "1"
+          ],
+          "exact": 2,
+          "gap": "0",
+          "nominal": {
+            "bounds": [
+              "0",
+              "0"
+            ],
+            "expected_cost": [
+              "1"
+            ],
+            "gap": "0",
+            "risk": [
+              "0"
+            ],
+            "slack": [
+              "0"
+            ],
+            "status": "optimal"
+          },
+          "risk_upper": [
+            "0"
+          ],
+          "status": "optimal",
+          "witness_count": 1
+        }
+      }
+    }
+  }
+}

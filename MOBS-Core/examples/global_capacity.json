@@ -1,0 +1,1 @@
+{"jobs":{"triangle":{"kind":"global_capacity","phases":[[[1,0,0],[0,1,0],[0,0,1]]],"functions":[[0,1,0],[0,0,1]],"states":2,"encoders":[[["1/2","1/2"],[1,0],[0,1]]],"deterministic_reference":true,"max_nodes":1},"phase-swap":{"kind":"global_capacity","phases":[[[1,0],[0,1]],[[0,1],[1,0]]],"functions":[[0,1]],"states":2,"objective":"obstruction","alpha":0,"beta":0}}}

@@ -1,0 +1,15 @@
+{
+  "regression_jobs": 198,
+  "new_jobs": 19,
+  "new_certificates": 546,
+  "new_exact": 542,
+  "sparse_jobs": 14,
+  "cover_jobs": 5,
+  "sparse_oracle_calls": 323,
+  "sparse_policy_pruned": 73,
+  "sparse_levels_exact": 130,
+  "sparse_levels_interval": 14,
+  "sparse_levels_infeasible": 1,
+  "cover_levels": 223,
+  "cover_configurations": 64
+}

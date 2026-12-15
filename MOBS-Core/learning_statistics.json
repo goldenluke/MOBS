@@ -1,0 +1,261 @@
+{
+  "previous_jobs": 239,
+  "previous_jobs_and_reports_identical": true,
+  "new_jobs": 14,
+  "new_certificates": 49,
+  "new_exact": 47,
+  "tests_passed": 393,
+  "controls": {
+    "learning/catalog-calibration": {
+      "status": "confidence_set",
+      "retained": [
+        0
+      ],
+      "identifiability": [],
+      "true_policy_upper": "0",
+      "coverage": "19/20",
+      "coverage_mode": "all_log_prefixes",
+      "certificates": 2,
+      "exact": 2,
+      "planning_bounds": [
+        "0",
+        "0"
+      ]
+    },
+    "learning/catalog-misspecification": {
+      "status": "empty",
+      "retained": [],
+      "identifiability": [],
+      "true_policy_upper": null,
+      "coverage": "19/20",
+      "coverage_mode": "all_log_prefixes",
+      "certificates": 0,
+      "exact": 0,
+      "planning_bounds": null
+    },
+    "learning/catalog-nonidentifiable": {
+      "status": "confidence_set",
+      "retained": [
+        0,
+        1
+      ],
+      "identifiability": [
+        {
+          "equivalent": true,
+          "pair": [
+            0,
+            1
+          ],
+          "reachable_rank": 1
+        }
+      ],
+      "true_policy_upper": null,
+      "coverage": "19/20",
+      "coverage_mode": "all_log_prefixes",
+      "certificates": 0,
+      "exact": 0,
+      "planning_bounds": null
+    },
+    "learning/catalog-stochastic": {
+      "status": "confidence_set",
+      "retained": [
+        0
+      ],
+      "identifiability": [],
+      "true_policy_upper": null,
+      "coverage": "19/20",
+      "coverage_mode": "all_log_prefixes",
+      "certificates": 0,
+      "exact": 0,
+      "planning_bounds": null
+    },
+    "learning/catalog-untrained": {
+      "status": "confidence_set",
+      "retained": [
+        0,
+        1
+      ],
+      "identifiability": [
+        {
+          "equivalent": false,
+          "pair": [
+            0,
+            1
+          ],
+          "probabilities": [
+            "1",
+            "0"
+          ],
+          "word": [
+            [
+              "calibrate",
+              "0"
+            ]
+          ]
+        }
+      ],
+      "true_policy_upper": "1/2",
+      "coverage": "19/20",
+      "coverage_mode": "all_log_prefixes",
+      "certificates": 2,
+      "exact": 2,
+      "planning_bounds": [
+        "1/2",
+        "1/2"
+      ]
+    },
+    "learning/count-anytime-0": {
+      "status": "confidence_set",
+      "state_radii": [
+        "1",
+        "1"
+      ],
+      "true_policy_upper": "1/2",
+      "unvisited_rows": 2,
+      "coverage": "19/20",
+      "coverage_mode": "all_visit_counts",
+      "certificates": 6,
+      "exact": 6,
+      "planning_bounds": [
+        "1/2",
+        "1/2"
+      ]
+    },
+    "learning/count-anytime-100": {
+      "status": "confidence_set",
+      "state_radii": [
+        "678233/2000000",
+        "678233/2000000"
+      ],
+      "true_policy_upper": "678233/2000000",
+      "unvisited_rows": 0,
+      "coverage": "19/20",
+      "coverage_mode": "all_visit_counts",
+      "certificates": 6,
+      "exact": 6,
+      "planning_bounds": [
+        "678233/2000000",
+        "678233/2000000"
+      ]
+    },
+    "learning/count-anytime-1000": {
+      "status": "confidence_set",
+      "state_radii": [
+        "15309311/125000000",
+        "15309311/125000000"
+      ],
+      "true_policy_upper": "15309311/125000000",
+      "unvisited_rows": 0,
+      "coverage": "19/20",
+      "coverage_mode": "all_visit_counts",
+      "certificates": 6,
+      "exact": 6,
+      "planning_bounds": [
+        "15309311/125000000",
+        "15309311/125000000"
+      ]
+    },
+    "learning/count-anytime-10000": {
+      "status": "confidence_set",
+      "state_radii": [
+        "42426407/1000000000",
+        "42426407/1000000000"
+      ],
+      "true_policy_upper": "42426407/1000000000",
+      "unvisited_rows": 0,
+      "coverage": "19/20",
+      "coverage_mode": "all_visit_counts",
+      "certificates": 6,
+      "exact": 6,
+      "planning_bounds": [
+        "42426407/1000000000",
+        "42426407/1000000000"
+      ]
+    },
+    "learning/count-fixed-1000": {
+      "status": "confidence_set",
+      "state_radii": [
+        "70710679/1000000000",
+        "70710679/1000000000"
+      ],
+      "true_policy_upper": "70710679/1000000000",
+      "unvisited_rows": 0,
+      "coverage": "19/20",
+      "coverage_mode": "fixed_counts",
+      "certificates": 6,
+      "exact": 6,
+      "planning_bounds": [
+        "70710679/1000000000",
+        "70710679/1000000000"
+      ]
+    },
+    "learning/count-unvisited": {
+      "status": "confidence_set",
+      "state_radii": [
+        "42426407/1000000000",
+        "1"
+      ],
+      "true_policy_upper": "1/2",
+      "unvisited_rows": 1,
+      "coverage": "19/20",
+      "coverage_mode": "all_visit_counts",
+      "certificates": 6,
+      "exact": 6,
+      "planning_bounds": [
+        "1/2",
+        "1/2"
+      ]
+    },
+    "learning/expected-cost": {
+      "status": "confidence_set",
+      "state_radii": [
+        "42426407/1000000000",
+        "42426407/1000000000"
+      ],
+      "true_policy_upper": "542426407/2000000000",
+      "unvisited_rows": 0,
+      "coverage": "19/20",
+      "coverage_mode": "all_visit_counts",
+      "certificates": 2,
+      "exact": 1,
+      "planning_bounds": [
+        "3849392849/14193235430",
+        "542426407/2000000000"
+      ]
+    },
+    "learning/infinite": {
+      "status": "confidence_set",
+      "state_radii": [
+        "42426407/1000000000",
+        "42426407/1000000000"
+      ],
+      "true_policy_upper": "542426407/1000000000",
+      "unvisited_rows": 0,
+      "coverage": "19/20",
+      "coverage_mode": "all_visit_counts",
+      "certificates": 1,
+      "exact": 0,
+      "planning_bounds": [
+        "1/2",
+        "542426407/1000000000"
+      ]
+    },
+    "learning/noisy-count": {
+      "status": "confidence_set",
+      "state_radii": [
+        "9486833/200000000",
+        "9486833/200000000"
+      ],
+      "true_policy_upper": "34486833/200000000",
+      "unvisited_rows": 0,
+      "coverage": "19/20",
+      "coverage_mode": "all_visit_counts",
+      "certificates": 6,
+      "exact": 6,
+      "planning_bounds": [
+        "34486833/200000000",
+        "34486833/200000000"
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+test_adversarial_cut_monotonic (test_conditional.ConditionalTests.test_adversarial_cut_monotonic) ... ok
+test_bad_dual (test_conditional.ConditionalTests.test_bad_dual) ... ok
+test_bad_policy (test_conditional.ConditionalTests.test_bad_policy) ... ok
+test_bad_summary (test_conditional.ConditionalTests.test_bad_summary) ... ok
+test_budget_infeasible (test_conditional.ConditionalTests.test_budget_infeasible) ... ok
+test_budget_tight (test_conditional.ConditionalTests.test_budget_tight) ... ok
+test_coupling (test_conditional.ConditionalTests.test_coupling) ... ok
+test_expected_budget (test_conditional.ConditionalTests.test_expected_budget) ... ok
+test_fixed_correlation (test_conditional.ConditionalTests.test_fixed_correlation) ... ok
+test_interval (test_conditional.ConditionalTests.test_interval) ... ok
+test_invalid_radius (test_conditional.ConditionalTests.test_invalid_radius) ... ok
+test_json_roundtrip (test_conditional.ConditionalTests.test_json_roundtrip) ... ok
+test_missing_subfamily (test_conditional.ConditionalTests.test_missing_subfamily) ... ok
+test_no_profile (test_conditional.ConditionalTests.test_no_profile) ... ok
+test_outside_ball (test_conditional.ConditionalTests.test_outside_ball) ... ok
+test_outside_rectangle (test_conditional.ConditionalTests.test_outside_rectangle) ... ok
+test_profile (test_conditional.ConditionalTests.test_profile) ... ok
+test_rectangular_correlation (test_conditional.ConditionalTests.test_rectangular_correlation) ... ok
+test_rectangular_enumeration (test_conditional.ConditionalTests.test_rectangular_enumeration) ... ok
+test_structural (test_conditional.ConditionalTests.test_structural) ... ok
+test_structure (test_conditional.ConditionalTests.test_structure) ... ok
+test_tv_drift (test_conditional.ConditionalTests.test_tv_drift) ... ok
+test_tv_greedy_grid (test_conditional.ConditionalTests.test_tv_greedy_grid) ... ok
+test_tv_half (test_conditional.ConditionalTests.test_tv_half) ... ok
+test_tv_quarter (test_conditional.ConditionalTests.test_tv_quarter) ... ok
+test_tv_vector (test_conditional.ConditionalTests.test_tv_vector) ... ok
+test_tv_zero (test_conditional.ConditionalTests.test_tv_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 2.166s
+
+OK

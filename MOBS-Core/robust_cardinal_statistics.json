@@ -1,0 +1,525 @@
+{
+  "jobs": 17,
+  "certificates": 492,
+  "exact": 483,
+  "classification": {
+    "infeasible": 3,
+    "optimal": 12,
+    "interval": 2
+  },
+  "sources": 49,
+  "closed_packings": 48,
+  "strict_packing_improvements": 21,
+  "comparisons": 112,
+  "positive_strict_order_binomial": 18,
+  "controls": {
+    "robust-cardinal/budget-conflict": {
+      "status": "infeasible",
+      "bounds": null,
+      "plan_count": 2,
+      "support_limit": 4,
+      "levels": [
+        {
+          "infeasible": false,
+          "k": 1,
+          "lower": "0",
+          "upper": "0"
+        },
+        {
+          "infeasible": true,
+          "k": 2,
+          "lower": null,
+          "upper": null
+        }
+      ]
+    },
+    "robust-cardinal/budget-correction": {
+      "status": "optimal",
+      "bounds": [
+        "3/8",
+        "3/8"
+      ],
+      "plan_count": 2,
+      "support_limit": 4,
+      "levels": [
+        {
+          "infeasible": false,
+          "k": 1,
+          "lower": "0",
+          "upper": "0"
+        },
+        {
+          "infeasible": false,
+          "k": 2,
+          "lower": "3/8",
+          "upper": "3/8"
+        }
+      ]
+    },
+    "robust-cardinal/budget-feasible": {
+      "status": "optimal",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "plan_count": 1,
+      "support_limit": 2,
+      "levels": [
+        {
+          "infeasible": false,
+          "k": 1,
+          "lower": "1/4",
+          "upper": "1/4"
+        },
+        {
+          "infeasible": false,
+          "k": 2,
+          "lower": "1/2",
+          "upper": "1/2"
+        }
+      ]
+    },
+    "robust-cardinal/continuous-budget": {
+      "status": "infeasible",
+      "bounds": null,
+      "plan_count": 1,
+      "support_limit": 2,
+      "levels": [
+        {
+          "infeasible": true,
+          "k": 1,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "infeasible": true,
+          "k": 2,
+          "lower": null,
+          "upper": null
+        }
+      ]
+    },
+    "robust-cardinal/continuous-interior": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "plan_count": 1,
+      "support_limit": 2,
+      "levels": [
+        {
+          "infeasible": false,
+          "k": 1,
+          "lower": "1/4",
+          "upper": "1/4"
+        },
+        {
+          "infeasible": false,
+          "k": 2,
+          "lower": "1/4",
+          "upper": "1/4"
+        }
+      ]
+    },
+    "robust-cardinal/kl-forward": {
+      "status": "interval",
+      "bounds": [
+        "2903198285/7369407414",
+        "131557626601769/333942656794958"
+      ],
+      "plan_count": 1,
+      "support_limit": 2,
+      "levels": [
+        {
+          "infeasible": false,
+          "k": 1,
+          "lower": "0",
+          "upper": "0"
+        },
+        {
+          "infeasible": false,
+          "k": 2,
+          "lower": "2903198285/7369407414",
+          "upper": "131557626601769/333942656794958"
+        }
+      ]
+    },
+    "robust-cardinal/kl-reverse": {
+      "status": "interval",
+      "bounds": [
+        "742221407534343/3355443200000000",
+        "11059960846429792853321/50000000000000000000000"
+      ],
+      "plan_count": 1,
+      "support_limit": 2,
+      "levels": [
+        {
+          "infeasible": false,
+          "k": 1,
+          "lower": "742221407534343/3355443200000000",
+          "upper": "11059960846429792853321/50000000000000000000000"
+        },
+        {
+          "infeasible": false,
+          "k": 2,
+          "lower": "742221407534343/3355443200000000",
+          "upper": "11059960846429792853321/50000000000000000000000"
+        }
+      ]
+    },
+    "robust-cardinal/menu-l1": {
+      "status": "optimal",
+      "bounds": [
+        "46/27",
+        "46/27"
+      ],
+      "plan_count": 2,
+      "support_limit": 4,
+      "levels": [
+        {
+          "infeasible": false,
+          "k": 1,
+          "lower": "0",
+          "upper": "0"
+        },
+        {
+          "infeasible": false,
+          "k": 2,
+          "lower": "5/3",
+          "upper": "5/3"
+        },
+        {
+          "infeasible": false,
+          "k": 3,
+          "lower": "46/27",
+          "upper": "46/27"
+        },
+        {
+          "infeasible": false,
+          "k": 4,
+          "lower": "46/27",
+          "upper": "46/27"
+        },
+        {
+          "infeasible": false,
+          "k": 5,
+          "lower": "46/27",
+          "upper": "46/27"
+        },
+        {
+          "infeasible": false,
+          "k": 6,
+          "lower": "46/27",
+          "upper": "46/27"
+        }
+      ]
+    },
+    "robust-cardinal/rectangular": {
+      "status": "optimal",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "plan_count": 1,
+      "support_limit": 2,
+      "levels": [
+        {
+          "infeasible": false,
+          "k": 1,
+          "lower": "0",
+          "upper": "0"
+        },
+        {
+          "infeasible": false,
+          "k": 2,
+          "lower": "1/2",
+          "upper": "1/2"
+        }
+      ]
+    },
+    "robust-cardinal/sharp-continuous": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "plan_count": 2,
+      "support_limit": 4,
+      "levels": [
+        {
+          "infeasible": false,
+          "k": 1,
+          "lower": "0",
+          "upper": "0"
+        },
+        {
+          "infeasible": false,
+          "k": 2,
+          "lower": "0",
+          "upper": "0"
+        },
+        {
+          "infeasible": false,
+          "k": 3,
+          "lower": "0",
+          "upper": "0"
+        },
+        {
+          "infeasible": false,
+          "k": 4,
+          "lower": "1/4",
+          "upper": "1/4"
+        }
+      ]
+    },
+    "robust-cardinal/sharp-fixed-two-models": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "plan_count": 2,
+      "support_limit": 4,
+      "levels": [
+        {
+          "infeasible": false,
+          "k": 1,
+          "lower": "0",
+          "upper": "0"
+        },
+        {
+          "infeasible": false,
+          "k": 2,
+          "lower": "0",
+          "upper": "0"
+        },
+        {
+          "infeasible": false,
+          "k": 3,
+          "lower": "0",
+          "upper": "0"
+        },
+        {
+          "infeasible": false,
+          "k": 4,
+          "lower": "1/4",
+          "upper": "1/4"
+        }
+      ]
+    },
+    "robust-cardinal/sharp-vector": {
+      "status": "optimal",
+      "bounds": [
+        "1/6",
+        "1/6"
+      ],
+      "plan_count": 2,
+      "support_limit": 6,
+      "levels": [
+        {
+          "infeasible": false,
+          "k": 1,
+          "lower": "0",
+          "upper": "0"
+        },
+        {
+          "infeasible": false,
+          "k": 2,
+          "lower": "0",
+          "upper": "0"
+        },
+        {
+          "infeasible": false,
+          "k": 3,
+          "lower": "0",
+          "upper": "0"
+        },
+        {
+          "infeasible": false,
+          "k": 4,
+          "lower": "0",
+          "upper": "0"
+        },
+        {
+          "infeasible": false,
+          "k": 5,
+          "lower": "0",
+          "upper": "0"
+        },
+        {
+          "infeasible": false,
+          "k": 6,
+          "lower": "1/6",
+          "upper": "1/6"
+        }
+      ]
+    },
+    "robust-cardinal/star-fixed": {
+      "status": "optimal",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "plan_count": 1,
+      "support_limit": 2,
+      "levels": [
+        {
+          "infeasible": false,
+          "k": 1,
+          "lower": "0",
+          "upper": "0"
+        },
+        {
+          "infeasible": false,
+          "k": 2,
+          "lower": "1/5",
+          "upper": "1/5"
+        },
+        {
+          "infeasible": false,
+          "k": 3,
+          "lower": "1/3",
+          "upper": "1/3"
+        },
+        {
+          "infeasible": false,
+          "k": 4,
+          "lower": "3/7",
+          "upper": "3/7"
+        },
+        {
+          "infeasible": false,
+          "k": 5,
+          "lower": "1/2",
+          "upper": "1/2"
+        }
+      ]
+    },
+    "robust-cardinal/star-global-only": {
+      "status": "optimal",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "plan_count": 1,
+      "support_limit": 2,
+      "levels": [
+        {
+          "infeasible": false,
+          "k": 1,
+          "lower": "0",
+          "upper": "1/2"
+        },
+        {
+          "infeasible": false,
+          "k": 2,
+          "lower": "1/5",
+          "upper": "1/2"
+        },
+        {
+          "infeasible": false,
+          "k": 3,
+          "lower": "1/3",
+          "upper": "1/2"
+        },
+        {
+          "infeasible": false,
+          "k": 4,
+          "lower": "3/7",
+          "upper": "1/2"
+        },
+        {
+          "infeasible": false,
+          "k": 5,
+          "lower": "1/2",
+          "upper": "1/2"
+        }
+      ]
+    },
+    "robust-cardinal/star-tv": {
+      "status": "optimal",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "plan_count": 1,
+      "support_limit": 2,
+      "levels": [
+        {
+          "infeasible": false,
+          "k": 1,
+          "lower": "1/20",
+          "upper": "1/20"
+        },
+        {
+          "infeasible": false,
+          "k": 2,
+          "lower": "119/480",
+          "upper": "119/480"
+        },
+        {
+          "infeasible": false,
+          "k": 3,
+          "lower": "219/580",
+          "upper": "219/580"
+        },
+        {
+          "infeasible": false,
+          "k": 4,
+          "lower": "319/680",
+          "upper": "319/680"
+        },
+        {
+          "infeasible": false,
+          "k": 5,
+          "lower": "1/2",
+          "upper": "1/2"
+        }
+      ]
+    },
+    "robust-cardinal/structural": {
+      "status": "infeasible",
+      "bounds": null,
+      "plan_count": 0,
+      "support_limit": 0,
+      "levels": [
+        {
+          "infeasible": true,
+          "k": 1,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "infeasible": true,
+          "k": 2,
+          "lower": null,
+          "upper": null
+        }
+      ]
+    },
+    "robust-cardinal/wasserstein": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "plan_count": 1,
+      "support_limit": 2,
+      "levels": [
+        {
+          "infeasible": false,
+          "k": 1,
+          "lower": "1/4",
+          "upper": "1/4"
+        },
+        {
+          "infeasible": false,
+          "k": 2,
+          "lower": "1/4",
+          "upper": "1/4"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "regression_jobs": 155,
+  "new_jobs": 14,
+  "new_certificates": 386,
+  "new_exact": 371,
+  "law_checks": 166,
+  "joint_witnesses": 362,
+  "coupling_improvements": 43,
+  "dual_compressions": 386,
+  "strict_dual_compressions": 0,
+  "total_jobs": 169,
+  "total_certificates": 2369,
+  "total_exact": 2341,
+  "tests": 246,
+  "dense_dual_control": "6 -> <=2, lower 1/2 preserved"
+}
