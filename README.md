@@ -274,7 +274,6 @@ O manifesto verifica integridade dos arquivos, não autoria, validade científic
 | Registros de certificados | **4.008** |
 | Certificados com igualdade racional exata | **3.938** |
 | Testes automatizados aprovados | **438/438** |
-| Trabalhos anteriores regenerados sem diferenças | **267/267** |
 
 Fontes reproduzíveis: [reference.json](reference.json), [verification.json](verification.json), [tests.log](tests.log) e [robust_cardinal_statistics.json](robust_cardinal_statistics.json).
 
