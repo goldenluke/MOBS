@@ -6,8 +6,6 @@ MOBS é um núcleo computacional independente de domínio, fundamentado na **Teo
 
 Em vez de avaliar apenas um estimador escolhido, o MOBS busca limites sobre **todos os estimadores ou políticas admissíveis no modelo matemático declarado**. O projeto combina teoria minimax, geometria convexa, otimização, teoria da informação, processos estocásticos, robustez distribucional e certificação racional.
 
-> **Versão 1.6.13:** leis cardinais multiplicativas robustas, testemunhas adversariais agrupadas por cenário e transferência de limites sob restrições de recursos.
-
 [Fundamentos](#fundamentos-matemáticos) · [Recursos](#recursos) · [Instalação](#instalação) · [Exemplo rápido](#exemplo-rápido) · [Reprodutibilidade](#reprodutibilidade-e-certificação) · [Documentação](#documentação-matemática) · [Licença](#licença-e-citação)
 
 ## Por que MOBS?
