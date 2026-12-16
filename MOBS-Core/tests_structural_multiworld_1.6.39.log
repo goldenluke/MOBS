@@ -1,0 +1,53 @@
+test_affine (test_structural_multiworld.StructuralTests.test_affine) ... ok
+test_alpha (test_structural_multiworld.StructuralTests.test_alpha) ... ok
+test_bad_event (test_structural_multiworld.StructuralTests.test_bad_event) ... ok
+test_bad_marginal (test_structural_multiworld.StructuralTests.test_bad_marginal) ... ok
+test_consistency (test_structural_multiworld.StructuralTests.test_consistency) ... ok
+test_constrained (test_structural_multiworld.StructuralTests.test_constrained) ... ok
+test_cvar (test_structural_multiworld.StructuralTests.test_cvar) ... ok
+test_cvar_negative (test_structural_multiworld.StructuralTests.test_cvar_negative) ... ok
+test_duplicate_event (test_structural_multiworld.StructuralTests.test_duplicate_event) ... ok
+test_dynamic_gap (test_structural_multiworld.StructuralTests.test_dynamic_gap) ... ok
+test_dynamic_reset (test_structural_multiworld.StructuralTests.test_dynamic_reset) ... ok
+test_empty_marginal (test_structural_multiworld.StructuralTests.test_empty_marginal) ... ok
+test_endogenous (test_structural_multiworld.StructuralTests.test_endogenous) ... ok
+test_even_cycle (test_structural_multiworld.StructuralTests.test_even_cycle) ... ok
+test_frechet (test_structural_multiworld.StructuralTests.test_frechet) ... ok
+test_game (test_structural_multiworld.StructuralTests.test_game) ... ok
+test_game_interval (test_structural_multiworld.StructuralTests.test_game_interval) ... ok
+test_global_cover (test_structural_multiworld.StructuralTests.test_global_cover) ... ok
+test_global_refinement (test_structural_multiworld.StructuralTests.test_global_refinement) ... ok
+test_iid_discount (test_structural_multiworld.StructuralTests.test_iid_discount) ... ok
+test_iid_limit (test_structural_multiworld.StructuralTests.test_iid_limit) ... ok
+test_infeasible_static (test_structural_multiworld.StructuralTests.test_infeasible_static) ... ok
+test_initial (test_structural_multiworld.StructuralTests.test_initial) ... ok
+test_invalid_support (test_structural_multiworld.StructuralTests.test_invalid_support) ... ok
+test_mean (test_structural_multiworld.StructuralTests.test_mean) ... ok
+test_negative_difference (test_structural_multiworld.StructuralTests.test_negative_difference) ... ok
+test_odd_cycle (test_structural_multiworld.StructuralTests.test_odd_cycle) ... ok
+test_order_invariance (test_structural_multiworld.StructuralTests.test_order_invariance) ... ok
+test_pairwise_not_identifying (test_structural_multiworld.StructuralTests.test_pairwise_not_identifying) ... ok
+test_persistent_average (test_structural_multiworld.StructuralTests.test_persistent_average) ... ok
+test_persistent_discount (test_structural_multiworld.StructuralTests.test_persistent_discount) ... ok
+test_persistent_limit (test_structural_multiworld.StructuralTests.test_persistent_limit) ... ok
+test_profile (test_structural_multiworld.StructuralTests.test_profile) ... ok
+test_roundtrip (test_structural_multiworld.StructuralTests.test_roundtrip) ... ok
+test_same_context (test_structural_multiworld.StructuralTests.test_same_context) ... ok
+test_singleton (test_structural_multiworld.StructuralTests.test_singleton) ... ok
+test_stochastic_adapter_reject (test_structural_multiworld.StructuralTests.test_stochastic_adapter_reject) ... ok
+test_sum (test_structural_multiworld.StructuralTests.test_sum) ... ok
+test_tamper_cover (test_structural_multiworld.StructuralTests.test_tamper_cover) ... ok
+test_tamper_cvar (test_structural_multiworld.StructuralTests.test_tamper_cvar) ... ok
+test_tamper_dual (test_structural_multiworld.StructuralTests.test_tamper_dual) ... ok
+test_tamper_dynamic (test_structural_multiworld.StructuralTests.test_tamper_dynamic) ... ok
+test_tamper_endogenous (test_structural_multiworld.StructuralTests.test_tamper_endogenous) ... ok
+test_tamper_primal (test_structural_multiworld.StructuralTests.test_tamper_primal) ... ok
+test_tamper_profile (test_structural_multiworld.StructuralTests.test_tamper_profile) ... ok
+test_tamper_summary (test_structural_multiworld.StructuralTests.test_tamper_summary) ... ok
+test_three (test_structural_multiworld.StructuralTests.test_three) ... ok
+test_triangle (test_structural_multiworld.StructuralTests.test_triangle) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 1.574s
+
+OK

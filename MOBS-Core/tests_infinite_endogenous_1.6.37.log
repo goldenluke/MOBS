@@ -1,0 +1,57 @@
+test_analytic_m (test_infinite_endogenous.InfiniteEndogenousTests.test_analytic_m) ... ok
+test_anticipating (test_infinite_endogenous.InfiniteEndogenousTests.test_anticipating) ... ok
+test_causal_cvar (test_infinite_endogenous.InfiniteEndogenousTests.test_causal_cvar) ... ok
+test_causal_quantile (test_infinite_endogenous.InfiniteEndogenousTests.test_causal_quantile) ... ok
+test_discounted_game_atom (test_infinite_endogenous.InfiniteEndogenousTests.test_discounted_game_atom) ... ok
+test_discounted_game_mean (test_infinite_endogenous.InfiniteEndogenousTests.test_discounted_game_mean) ... ok
+test_discounted_game_tail (test_infinite_endogenous.InfiniteEndogenousTests.test_discounted_game_tail) ... ok
+test_discounted_quantile_rejected (test_infinite_endogenous.InfiniteEndogenousTests.test_discounted_quantile_rejected) ... ok
+test_expected (test_infinite_endogenous.InfiniteEndogenousTests.test_expected) ... ok
+test_first (test_infinite_endogenous.InfiniteEndogenousTests.test_first) ... ok
+test_hidden_information (test_infinite_endogenous.InfiniteEndogenousTests.test_hidden_information) ... ok
+test_json_roundtrip_all (test_infinite_endogenous.InfiniteEndogenousTests.test_json_roundtrip_all) ... ok
+test_lockin_analytic (test_infinite_endogenous.InfiniteEndogenousTests.test_lockin_analytic) ... ok
+test_lockin_cross (test_infinite_endogenous.InfiniteEndogenousTests.test_lockin_cross) ... ok
+test_lockin_cvar (test_infinite_endogenous.InfiniteEndogenousTests.test_lockin_cvar) ... ok
+test_lockin_discount (test_infinite_endogenous.InfiniteEndogenousTests.test_lockin_discount) ... ok
+test_lockin_frozen_counterfactual (test_infinite_endogenous.InfiniteEndogenousTests.test_lockin_frozen_counterfactual) ... ok
+test_lockin_independent (test_infinite_endogenous.InfiniteEndogenousTests.test_lockin_independent) ... ok
+test_lockin_mean (test_infinite_endogenous.InfiniteEndogenousTests.test_lockin_mean) ... ok
+test_lockin_pair (test_infinite_endogenous.InfiniteEndogenousTests.test_lockin_pair) ... ok
+test_lockin_profile (test_infinite_endogenous.InfiniteEndogenousTests.test_lockin_profile) ... ok
+test_lockin_quantile (test_infinite_endogenous.InfiniteEndogenousTests.test_lockin_quantile) ... ok
+test_lockin_random_controller (test_infinite_endogenous.InfiniteEndogenousTests.test_lockin_random_controller) ... ok
+test_lockin_tail (test_infinite_endogenous.InfiniteEndogenousTests.test_lockin_tail) ... ok
+test_lottery (test_infinite_endogenous.InfiniteEndogenousTests.test_lottery) ... ok
+test_memory (test_infinite_endogenous.InfiniteEndogenousTests.test_memory) ... ok
+test_memoryless (test_infinite_endogenous.InfiniteEndogenousTests.test_memoryless) ... ok
+test_reactive (test_infinite_endogenous.InfiniteEndogenousTests.test_reactive) ... ok
+test_realized_random_action_not_averaged (test_infinite_endogenous.InfiniteEndogenousTests.test_realized_random_action_not_averaged) ... ok
+test_reject_cap (test_infinite_endogenous.InfiniteEndogenousTests.test_reject_cap) ... ok
+test_reject_initial_mismatch (test_infinite_endogenous.InfiniteEndogenousTests.test_reject_initial_mismatch) ... ok
+test_reject_pre_action (test_infinite_endogenous.InfiniteEndogenousTests.test_reject_pre_action) ... ok
+test_reject_rule_prob (test_infinite_endogenous.InfiniteEndogenousTests.test_reject_rule_prob) ... ok
+test_reject_unreachable_update (test_infinite_endogenous.InfiniteEndogenousTests.test_reject_unreachable_update) ... ok
+test_separation (test_infinite_endogenous.InfiniteEndogenousTests.test_separation) ... ok
+test_shared (test_infinite_endogenous.InfiniteEndogenousTests.test_shared) ... ok
+test_shared_physical_joint (test_infinite_endogenous.InfiniteEndogenousTests.test_shared_physical_joint) ... ok
+test_specified (test_infinite_endogenous.InfiniteEndogenousTests.test_specified) ... ok
+test_stochastic (test_infinite_endogenous.InfiniteEndogenousTests.test_stochastic) ... ok
+test_stochastic_rule_not_deterministic_enumeration (test_infinite_endogenous.InfiniteEndogenousTests.test_stochastic_rule_not_deterministic_enumeration) ... ok
+test_stochastic_rule_persistent (test_infinite_endogenous.InfiniteEndogenousTests.test_stochastic_rule_persistent) ... ok
+test_stochastic_update (test_infinite_endogenous.InfiniteEndogenousTests.test_stochastic_update) ... ok
+test_tamper_discount (test_infinite_endogenous.InfiniteEndogenousTests.test_tamper_discount) ... ok
+test_tamper_pair (test_infinite_endogenous.InfiniteEndogenousTests.test_tamper_pair) ... ok
+test_tamper_prior (test_infinite_endogenous.InfiniteEndogenousTests.test_tamper_prior) ... ok
+test_tamper_profile (test_infinite_endogenous.InfiniteEndogenousTests.test_tamper_profile) ... ok
+test_tamper_quantile (test_infinite_endogenous.InfiniteEndogenousTests.test_tamper_quantile) ... ok
+test_tamper_rules (test_infinite_endogenous.InfiniteEndogenousTests.test_tamper_rules) ... ok
+test_tamper_summary (test_infinite_endogenous.InfiniteEndogenousTests.test_tamper_summary) ... ok
+test_terminal_initial_rejected (test_infinite_endogenous.InfiniteEndogenousTests.test_terminal_initial_rejected) ... ok
+test_uniform (test_infinite_endogenous.InfiniteEndogenousTests.test_uniform) ... ok
+test_worst (test_infinite_endogenous.InfiniteEndogenousTests.test_worst) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 2.296s
+
+OK

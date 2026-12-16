@@ -1,0 +1,48 @@
+test_alpha_invalid (test_nested_cvar.NestedCVaR.test_alpha_invalid) ... ok
+test_amplification (test_nested_cvar.NestedCVaR.test_amplification) ... ok
+test_average_exact (test_nested_cvar.NestedCVaR.test_average_exact) ... ok
+test_average_multichain (test_nested_cvar.NestedCVaR.test_average_multichain) ... ok
+test_budget (test_nested_cvar.NestedCVaR.test_budget) ... ok
+test_catalog_limit (test_nested_cvar.NestedCVaR.test_catalog_limit) ... ok
+test_hidden (test_nested_cvar.NestedCVaR.test_hidden) ... ok
+test_infinite_enclosure (test_nested_cvar.NestedCVaR.test_infinite_enclosure) ... ok
+test_infinite_exact (test_nested_cvar.NestedCVaR.test_infinite_exact) ... ok
+test_infinite_tamper (test_nested_cvar.NestedCVaR.test_infinite_tamper) ... ok
+test_infinite_truncated (test_nested_cvar.NestedCVaR.test_infinite_truncated) ... ok
+test_leaf (test_nested_cvar.NestedCVaR.test_leaf) ... ok
+test_lottery (test_nested_cvar.NestedCVaR.test_lottery) ... ok
+test_lottery_tail (test_nested_cvar.NestedCVaR.test_lottery_tail) ... ok
+test_mdp_mean (test_nested_cvar.NestedCVaR.test_mdp_mean) ... ok
+test_mdp_mixture (test_nested_cvar.NestedCVaR.test_mdp_mixture) ... ok
+test_mdp_monotonicity (test_nested_cvar.NestedCVaR.test_mdp_monotonicity) ... ok
+test_mdp_row_rejection (test_nested_cvar.NestedCVaR.test_mdp_row_rejection) ... ok
+test_mdp_schedule (test_nested_cvar.NestedCVaR.test_mdp_schedule) ... ok
+test_mdp_tail (test_nested_cvar.NestedCVaR.test_mdp_tail) ... ok
+test_mean_consistency (test_nested_cvar.NestedCVaR.test_mean_consistency) ... ok
+test_nonstationary (test_nested_cvar.NestedCVaR.test_nonstationary) ... ok
+test_nonstationary_fixed (test_nested_cvar.NestedCVaR.test_nonstationary_fixed) ... ok
+test_nonstationary_tamper (test_nested_cvar.NestedCVaR.test_nonstationary_tamper) ... ok
+test_open_loop (test_nested_cvar.NestedCVaR.test_open_loop) ... ok
+test_prior_tamper (test_nested_cvar.NestedCVaR.test_prior_tamper) ... ok
+test_profile (test_nested_cvar.NestedCVaR.test_profile) ... ok
+test_profile_tamper (test_nested_cvar.NestedCVaR.test_profile_tamper) ... ok
+test_public (test_nested_cvar.NestedCVaR.test_public) ... ok
+test_public_latent (test_nested_cvar.NestedCVaR.test_public_latent) ... ok
+test_pure (test_nested_cvar.NestedCVaR.test_pure) ... ok
+test_reverse_gap (test_nested_cvar.NestedCVaR.test_reverse_gap) ... ok
+test_roundtrip (test_nested_cvar.NestedCVaR.test_roundtrip) ... ok
+test_tail_atoms (test_nested_cvar.NestedCVaR.test_tail_atoms) ... ok
+test_tail_duality_random (test_nested_cvar.NestedCVaR.test_tail_duality_random) ... ok
+test_tail_signed (test_nested_cvar.NestedCVaR.test_tail_signed) ... ok
+test_tail_zero (test_nested_cvar.NestedCVaR.test_tail_zero) ... ok
+test_tree_discount (test_nested_cvar.NestedCVaR.test_tree_discount) ... ok
+test_tree_invalid (test_nested_cvar.NestedCVaR.test_tree_invalid) ... ok
+test_tree_mean (test_nested_cvar.NestedCVaR.test_tree_mean) ... ok
+test_tree_schedule (test_nested_cvar.NestedCVaR.test_tree_schedule) ... ok
+test_tree_tamper (test_nested_cvar.NestedCVaR.test_tree_tamper) ... ok
+test_weights_tamper (test_nested_cvar.NestedCVaR.test_weights_tamper) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 2.122s
+
+OK

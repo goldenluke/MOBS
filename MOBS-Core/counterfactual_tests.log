@@ -1,0 +1,53 @@
+test_binary (test_counterfactual.TestCounterfactual.test_binary) ... ok
+test_budget (test_counterfactual.TestCounterfactual.test_budget) ... ok
+test_causal_dp_binary_extremes (test_counterfactual.TestCounterfactual.test_causal_dp_binary_extremes) ... ok
+test_common_initial (test_counterfactual.TestCounterfactual.test_common_initial) ... ok
+test_common_initial_incompatible (test_counterfactual.TestCounterfactual.test_common_initial_incompatible) ... ok
+test_constant (test_counterfactual.TestCounterfactual.test_constant) ... ok
+test_corrupt_dual (test_counterfactual.TestCounterfactual.test_corrupt_dual) ... ok
+test_corrupt_primal (test_counterfactual.TestCounterfactual.test_corrupt_primal) ... ok
+test_corrupt_summary (test_counterfactual.TestCounterfactual.test_corrupt_summary) ... ok
+test_cvar (test_counterfactual.TestCounterfactual.test_cvar) ... ok
+test_cvar_alpha_one (test_counterfactual.TestCounterfactual.test_cvar_alpha_one) ... ok
+test_cvar_convex_order_against_transport (test_counterfactual.TestCounterfactual.test_cvar_convex_order_against_transport) ... ok
+test_cvar_fractional_atom (test_counterfactual.TestCounterfactual.test_cvar_fractional_atom) ... ok
+test_cvar_reject (test_counterfactual.TestCounterfactual.test_cvar_reject) ... ok
+test_delayed (test_counterfactual.TestCounterfactual.test_delayed) ... ok
+test_delayed_excess (test_counterfactual.TestCounterfactual.test_delayed_excess) ... ok
+test_delayed_mean (test_counterfactual.TestCounterfactual.test_delayed_mean) ... ok
+test_dual_tamper (test_counterfactual.TestCounterfactual.test_dual_tamper) ... ok
+test_excess (test_counterfactual.TestCounterfactual.test_excess) ... ok
+test_heterogeneous (test_counterfactual.TestCounterfactual.test_heterogeneous) ... ok
+test_hidden_state (test_counterfactual.TestCounterfactual.test_hidden_state) ... ok
+test_independent_reduces_to_prior_module (test_counterfactual.TestCounterfactual.test_independent_reduces_to_prior_module) ... ok
+test_invalid_chain (test_counterfactual.TestCounterfactual.test_invalid_chain) ... ok
+test_invalid_law (test_counterfactual.TestCounterfactual.test_invalid_law) ... ok
+test_limited (test_counterfactual.TestCounterfactual.test_limited) ... ok
+test_lockin (test_counterfactual.TestCounterfactual.test_lockin) ... ok
+test_lockin_quantile (test_counterfactual.TestCounterfactual.test_lockin_quantile) ... ok
+test_mean (test_counterfactual.TestCounterfactual.test_mean) ... ok
+test_mean_equivalence (test_counterfactual.TestCounterfactual.test_mean_equivalence) ... ok
+test_merged_atoms (test_counterfactual.TestCounterfactual.test_merged_atoms) ... ok
+test_negative_threshold (test_counterfactual.TestCounterfactual.test_negative_threshold) ... ok
+test_oracle_tie (test_counterfactual.TestCounterfactual.test_oracle_tie) ... ok
+test_primal_tamper (test_counterfactual.TestCounterfactual.test_primal_tamper) ... ok
+test_profile (test_counterfactual.TestCounterfactual.test_profile) ... ok
+test_profile_tamper (test_counterfactual.TestCounterfactual.test_profile_tamper) ... ok
+test_quantile_boundary (test_counterfactual.TestCounterfactual.test_quantile_boundary) ... ok
+test_quantile_incomplete (test_counterfactual.TestCounterfactual.test_quantile_incomplete) ... ok
+test_quantile_tamper (test_counterfactual.TestCounterfactual.test_quantile_tamper) ... ok
+test_random_tail_cuts (test_counterfactual.TestCounterfactual.test_random_tail_cuts) ... ok
+test_random_transport_independent_lp (test_counterfactual.TestCounterfactual.test_random_transport_independent_lp) ... ok
+test_rare (test_counterfactual.TestCounterfactual.test_rare) ... ok
+test_rare_free (test_counterfactual.TestCounterfactual.test_rare_free) ... ok
+test_rare_shared (test_counterfactual.TestCounterfactual.test_rare_shared) ... ok
+test_roundtrip_all (test_counterfactual.TestCounterfactual.test_roundtrip_all) ... ok
+test_shared_uniform_identity (test_counterfactual.TestCounterfactual.test_shared_uniform_identity) ... ok
+test_signed_losses (test_counterfactual.TestCounterfactual.test_signed_losses) ... ok
+test_strict_atom (test_counterfactual.TestCounterfactual.test_strict_atom) ... ok
+test_synchronous (test_counterfactual.TestCounterfactual.test_synchronous) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 13.824s
+
+OK

@@ -3,10 +3,14 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "mobs-minimax"
-version = "1.6.29"
+version = "1.6.54"
 description = "Research toolkit for finite minimax obstruction, recovery, and representational capacity"
 requires-python = ">=3.11"
 dependencies = ["numpy==2.3.5", "scipy==1.17.0"]
+[project.optional-dependencies]
+algebraic = ["z3-solver==4.13.3.0"]
+projection = ["sympy>=1.13,<2"]
+cad = ["sympy==1.14.0"]
 [project.scripts]
 mobs = "mobs.cli:main"
 [tool.setuptools.packages.find]

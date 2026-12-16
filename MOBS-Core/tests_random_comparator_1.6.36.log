@@ -1,0 +1,56 @@
+test_absorbing (test_random_comparator.RandomComparatorTests.test_absorbing) ... ok
+test_bad_initial (test_random_comparator.RandomComparatorTests.test_bad_initial) ... ok
+test_binary_transport_random (test_random_comparator.RandomComparatorTests.test_binary_transport_random) ... ok
+test_crossing_affine (test_random_comparator.RandomComparatorTests.test_crossing_affine) ... ok
+test_crossing_negative (test_random_comparator.RandomComparatorTests.test_crossing_negative) ... ok
+test_crossing_positive (test_random_comparator.RandomComparatorTests.test_crossing_positive) ... ok
+test_crossing_rare (test_random_comparator.RandomComparatorTests.test_crossing_rare) ... ok
+test_cvar_delayed (test_random_comparator.RandomComparatorTests.test_cvar_delayed) ... ok
+test_cvar_free (test_random_comparator.RandomComparatorTests.test_cvar_free) ... ok
+test_cvar_incomplete (test_random_comparator.RandomComparatorTests.test_cvar_incomplete) ... ok
+test_cvar_mean (test_random_comparator.RandomComparatorTests.test_cvar_mean) ... ok
+test_cvar_shared (test_random_comparator.RandomComparatorTests.test_cvar_shared) ... ok
+test_delayed (test_random_comparator.RandomComparatorTests.test_delayed) ... ok
+test_discounted_excess (test_random_comparator.RandomComparatorTests.test_discounted_excess) ... ok
+test_discounted_mean (test_random_comparator.RandomComparatorTests.test_discounted_mean) ... ok
+test_discounted_tail (test_random_comparator.RandomComparatorTests.test_discounted_tail) ... ok
+test_excess (test_random_comparator.RandomComparatorTests.test_excess) ... ok
+test_fixed_modes (test_random_comparator.RandomComparatorTests.test_fixed_modes) ... ok
+test_incomplete (test_random_comparator.RandomComparatorTests.test_incomplete) ... ok
+test_independent (test_random_comparator.RandomComparatorTests.test_independent) ... ok
+test_invalid_controller_coverage (test_random_comparator.RandomComparatorTests.test_invalid_controller_coverage) ... ok
+test_invalid_marginal (test_random_comparator.RandomComparatorTests.test_invalid_marginal) ... ok
+test_json_roundtrip (test_random_comparator.RandomComparatorTests.test_json_roundtrip) ... ok
+test_mean (test_random_comparator.RandomComparatorTests.test_mean) ... ok
+test_mixture (test_random_comparator.RandomComparatorTests.test_mixture) ... ok
+test_negative_quantile (test_random_comparator.RandomComparatorTests.test_negative_quantile) ... ok
+test_periodic (test_random_comparator.RandomComparatorTests.test_periodic) ... ok
+test_periodic_uniform_improved (test_random_comparator.RandomComparatorTests.test_periodic_uniform_improved) ... ok
+test_profile (test_random_comparator.RandomComparatorTests.test_profile) ... ok
+test_quantile (test_random_comparator.RandomComparatorTests.test_quantile) ... ok
+test_quantile_atom (test_random_comparator.RandomComparatorTests.test_quantile_atom) ... ok
+test_rare (test_random_comparator.RandomComparatorTests.test_rare) ... ok
+test_reward_chain (test_random_comparator.RandomComparatorTests.test_reward_chain) ... ok
+test_shared (test_random_comparator.RandomComparatorTests.test_shared) ... ok
+test_simultaneous (test_random_comparator.RandomComparatorTests.test_simultaneous) ... ok
+test_strict_threshold (test_random_comparator.RandomComparatorTests.test_strict_threshold) ... ok
+test_synthesis (test_random_comparator.RandomComparatorTests.test_synthesis) ... ok
+test_synthesis_grid (test_random_comparator.RandomComparatorTests.test_synthesis_grid) ... ok
+test_synthesis_memory (test_random_comparator.RandomComparatorTests.test_synthesis_memory) ... ok
+test_synthesis_specified (test_random_comparator.RandomComparatorTests.test_synthesis_specified) ... ok
+test_synthesis_worst_oracle (test_random_comparator.RandomComparatorTests.test_synthesis_worst_oracle) ... ok
+test_tamper_cvar (test_random_comparator.RandomComparatorTests.test_tamper_cvar) ... ok
+test_tamper_profile (test_random_comparator.RandomComparatorTests.test_tamper_profile) ... ok
+test_tamper_quantile (test_random_comparator.RandomComparatorTests.test_tamper_quantile) ... ok
+test_tamper_rows (test_random_comparator.RandomComparatorTests.test_tamper_rows) ... ok
+test_tamper_summary (test_random_comparator.RandomComparatorTests.test_tamper_summary) ... ok
+test_transient_binary_vertex_enumeration (test_random_comparator.RandomComparatorTests.test_transient_binary_vertex_enumeration) ... ok
+test_uniform_constant (test_random_comparator.RandomComparatorTests.test_uniform_constant) ... ok
+test_uniform_iid (test_random_comparator.RandomComparatorTests.test_uniform_iid) ... ok
+test_uniform_periodic (test_random_comparator.RandomComparatorTests.test_uniform_periodic) ... ok
+test_uniform_reject_multichain (test_random_comparator.RandomComparatorTests.test_uniform_reject_multichain) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 1.700s
+
+OK

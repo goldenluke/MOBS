@@ -67,6 +67,107 @@ def verify_screen(o):
     need(bool(refs),'empty catalog');lo=min(d for d,u in refs);hi=min(u for d,u in refs);return dict(candidates=len(refs),discarded=cuts,online_solves=len(refs)-cuts,exhaustive_bounds=[lo,hi],selected_upper=inc,optimal_certified=lo==inc,certificates=count,exact=exact)
 
 def verify_job(o):
+    from .partial_cad_contract import KINDS as partial_cad_kinds
+    if o["kind"] in partial_cad_kinds:
+        from .partial_cad_contract import verify
+        return verify(o)
+    from .rational_kernel_contract import KINDS as rational_kernel_kinds
+    if o["kind"] in rational_kernel_kinds:
+        from .rational_kernel_contract import verify
+        return verify(o)
+    from .policy_parameter_contract import KINDS as policy_parameter_kinds
+    if o["kind"] in policy_parameter_kinds:
+        from .policy_parameter_contract import verify
+        return verify(o)
+    from .polynomial_average_contract import KINDS as polynomial_average_kinds
+    if o['kind'] in polynomial_average_kinds:
+        from .polynomial_average_contract import verify
+        return verify(o)
+    from .infeasibility_contract import KINDS as infeasibility_kinds
+    if o['kind'] in infeasibility_kinds:
+        from .infeasibility_contract import verify
+        return verify(o)
+    from .cad_contract import KINDS as cad_kinds
+    if o['kind'] in cad_kinds:
+        from .cad_contract import verify
+        return verify(o)
+    from .automatic_algebraic_contract import KINDS as automatic_algebraic_kinds
+    if o["kind"] in automatic_algebraic_kinds:
+        from .automatic_algebraic_contract import verify
+        return verify(o)
+    from .exact_real_contract import KINDS as exact_real_kinds
+    if o["kind"] in exact_real_kinds:
+        from .exact_real_contract import verify
+        return verify(o)
+    from .dynamic_causal_contract import KINDS as dynamic_causal_kinds
+    if o["kind"] in dynamic_causal_kinds:
+        from .dynamic_causal_contract import verify
+        return verify(o)
+    from .joint_cvar_contract import KINDS as joint_cvar_kinds
+    if o["kind"] in joint_cvar_kinds:
+        from .joint_cvar_contract import verify
+        return verify(o)
+    from .reactive_history_contract import KINDS as reactive_kinds
+    if o["kind"] in reactive_kinds:
+        from .reactive_history_contract import verify
+        return verify(o)
+    from .joint_structural_contract import KINDS as joint_kinds
+    if o["kind"] in joint_kinds:
+        from .joint_structural_contract import verify
+        return verify(o)
+    from .causal_factor_contract import KINDS as causal_factor_kinds
+    if o["kind"] in causal_factor_kinds:
+        from .causal_factor_contract import verify
+        return verify(o)
+    from .temporal_structural_contract import KINDS as temporal_kinds
+    if o["kind"] in temporal_kinds:
+        from .temporal_structural_contract import verify
+        return verify(o)
+    from .global_average_contract import KINDS as global_average_kinds
+    if o["kind"] in global_average_kinds:
+        from .global_average_contract import verify
+        return verify(o)
+    from .structural_multiworld_contract import KINDS as structural_kinds
+    if o["kind"] in structural_kinds:
+        from .structural_multiworld_contract import verify
+        return verify(o)
+    from .unlimited_comparator_contract import KINDS as unlimited_kinds
+    if o["kind"] in unlimited_kinds:
+        from .unlimited_comparator_contract import verify
+        return verify(o)
+    from .infinite_endogenous_contract import KINDS as infinite_endogenous_kinds
+    if o["kind"] in infinite_endogenous_kinds:
+        from .infinite_endogenous_contract import verify
+        return verify(o)
+    from .random_comparator_contract import KINDS as random_comparator_kinds
+    if o["kind"] in random_comparator_kinds:
+        from .random_comparator_contract import verify
+        return verify(o)
+    from .nested_cvar_contract import KINDS as nested_kinds
+    if o["kind"] in nested_kinds:
+        from .nested_cvar_contract import verify
+        return verify(o)
+    from .controller_synthesis_contract import KINDS as synthesis_kinds
+    if o["kind"] in synthesis_kinds:
+        from .controller_synthesis_contract import verify
+        return verify(o)
+    from .undiscounted_contract import KINDS as undiscounted_kinds
+    if o["kind"] in undiscounted_kinds:
+        from .undiscounted_contract import verify
+        return verify(o)
+    from .counterfactual_contract import KINDS as coupling_kinds
+    if o["kind"] in coupling_kinds:
+        from .counterfactual_contract import verify
+        return verify(o)
+    if o['kind']=='endogenous_cvar':
+        from .endogenous_cvar_contract import verify_causal_cvar
+        return verify_causal_cvar(o)
+    if o['kind'] in ('endogenous_tail_regret','endogenous_quantile_regret','endogenous_tail_profile','endogenous_tail_lockin','endogenous_discounted_quantile','endogenous_discounted_tail'):
+        from .endogenous_tail_contract import verify
+        return verify(o)
+    if o['kind'] in ('minimax_cvar','continuous_cvar','discounted_cvar','nonstationary_cvar'):
+        from .cvar_contract import verify
+        return verify(o)
     if o['kind'] in ('tail_regret','quantile_regret','discounted_quantile_regret','nonstationary_tail_regret','regret_concentration','continuous_tail_regret'):
         from .tail_regret_contract import verify
         return verify(o)
