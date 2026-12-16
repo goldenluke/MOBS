@@ -467,20 +467,6 @@ Essas são direções de pesquisa, não aplicações validadas pela referência 
 | Propagação certificada por intervalos e projeção local pontual | Pendente |
 | Formalização em assistente de provas | Pendente |
 
-## Autoria e citação
-
-**Lucas Amaral Dourado** — desenvolvimento da Teoria Matemática dos Perfis de Obstrução Minimax e do MOBS.
-
-Ao citar o software, registre a versão, o repositório e o contrato ou certificado utilizado. Sugestão de referência, sem DOI declarado na distribuição:
-
-```text
-DOURADO, Lucas Amaral. MOBS — Minimax Obstruction Benchmark Suite.
-Core 1.6.59. Software de pesquisa matemática, 2026.
-https://github.com/goldenluke/MOBS
-```
-
-O projeto utiliza resultados e técnicas da literatura matemática existente, como minimax, programação linear, CVaR, Positivstellensatz e CAD. A incorporação dessas técnicas não constitui reivindicação de autoria sobre elas.
-
 ## Licença
 
 MIT.
