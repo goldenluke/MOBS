@@ -1,0 +1,343 @@
+{
+  "jobs": 26,
+  "certificates": 80,
+  "exact": 67,
+  "global_status_counts": {
+    "optimal": 13,
+    "interval": 10,
+    "infeasible": 3
+  },
+  "passes": 101,
+  "prior_regression_jobs": 284,
+  "controls": {
+    "smooth/box-boundary": {
+      "status": "optimal",
+      "bounds": [
+        "4",
+        "4"
+      ],
+      "grid_size": 3,
+      "support_limit": 2,
+      "certificates": 3,
+      "exact": 3,
+      "full_passes": 1,
+      "curvature_error": "1/16"
+    },
+    "smooth/bregman-quartic": {
+      "status": "interval",
+      "bounds": [
+        "31811840874781974472404433581259441/9813641553839889239524404327680000",
+        "1993233/614656"
+      ],
+      "grid_size": 9,
+      "support_limit": 2,
+      "certificates": 3,
+      "exact": 2,
+      "full_passes": 3,
+      "curvature_error": "3/32"
+    },
+    "smooth/budget-infeasible": {
+      "status": "infeasible",
+      "bounds": null,
+      "grid_size": 3,
+      "support_limit": 2,
+      "certificates": 1,
+      "exact": 0,
+      "full_passes": 1,
+      "curvature_error": "1/16"
+    },
+    "smooth/collective-budget-conflict": {
+      "status": "infeasible",
+      "bounds": null,
+      "grid_size": 3,
+      "support_limit": 4,
+      "certificates": 3,
+      "exact": 2,
+      "full_passes": 1,
+      "curvature_error": "1/16"
+    },
+    "smooth/continuous-interior": {
+      "status": "optimal",
+      "bounds": [
+        "3/16",
+        "3/16"
+      ],
+      "grid_size": 5,
+      "support_limit": 2,
+      "certificates": 1,
+      "exact": 1,
+      "full_passes": 1,
+      "curvature_error": "1/64"
+    },
+    "smooth/correlated-quadratic": {
+      "status": "optimal",
+      "bounds": [
+        "1",
+        "1"
+      ],
+      "grid_size": 9,
+      "support_limit": 3,
+      "certificates": 3,
+      "exact": 3,
+      "full_passes": 1,
+      "curvature_error": "3/8"
+    },
+    "smooth/expected-budget": {
+      "status": "interval",
+      "bounds": [
+        "511/4096",
+        "1/8"
+      ],
+      "grid_size": 3,
+      "support_limit": 4,
+      "certificates": 3,
+      "exact": 2,
+      "full_passes": 5,
+      "curvature_error": "1/16"
+    },
+    "smooth/heterogeneous-quadratic": {
+      "status": "interval",
+      "bounds": [
+        "351/3160",
+        "1/9"
+      ],
+      "grid_size": 4,
+      "support_limit": 2,
+      "certificates": 3,
+      "exact": 2,
+      "full_passes": 5,
+      "curvature_error": "1/36"
+    },
+    "smooth/huber": {
+      "status": "optimal",
+      "bounds": [
+        "3/32",
+        "3/32"
+      ],
+      "grid_size": 3,
+      "support_limit": 2,
+      "certificates": 3,
+      "exact": 3,
+      "full_passes": 1,
+      "curvature_error": "1/32"
+    },
+    "smooth/kl-forward": {
+      "status": "interval",
+      "bounds": [
+        "3575342541967617558087217334773377699216179950694286902552396058840568028661148410874496040096614673348828961/15254794845728501495809577632399062569238304534824471809374210491849229110226608466320956844343791074559624768",
+        "1/4"
+      ],
+      "grid_size": 5,
+      "support_limit": 2,
+      "certificates": 1,
+      "exact": 0,
+      "full_passes": 1,
+      "curvature_error": "1/64"
+    },
+    "smooth/kl-reverse": {
+      "status": "interval",
+      "bounds": [
+        "442265193473358855563380065183390384383038840422892323/2723722312249048895104762057816857020156031795200000000",
+        "17309960846429792853321/100000000000000000000000"
+      ],
+      "grid_size": 5,
+      "support_limit": 2,
+      "certificates": 1,
+      "exact": 0,
+      "full_passes": 1,
+      "curvature_error": "1/64"
+    },
+    "smooth/off-grid-coarse": {
+      "status": "interval",
+      "bounds": [
+        "1/6",
+        "2/9"
+      ],
+      "grid_size": 2,
+      "support_limit": 2,
+      "certificates": 3,
+      "exact": 2,
+      "full_passes": 1,
+      "curvature_error": "1/4"
+    },
+    "smooth/off-grid-enriched": {
+      "status": "interval",
+      "bounds": [
+        "7997214/46611179",
+        "76069501250/443365544449"
+      ],
+      "grid_size": 2,
+      "support_limit": 2,
+      "certificates": 3,
+      "exact": 2,
+      "full_passes": 6,
+      "curvature_error": "1/4"
+    },
+    "smooth/off-grid-fine": {
+      "status": "interval",
+      "bounds": [
+        "247/1440",
+        "44521/259200"
+      ],
+      "grid_size": 17,
+      "support_limit": 2,
+      "certificates": 3,
+      "exact": 2,
+      "full_passes": 1,
+      "curvature_error": "1/1024"
+    },
+    "smooth/one-sided": {
+      "status": "optimal",
+      "bounds": [
+        "1/8",
+        "1/8"
+      ],
+      "grid_size": 3,
+      "support_limit": 2,
+      "certificates": 3,
+      "exact": 3,
+      "full_passes": 1,
+      "curvature_error": "3/16"
+    },
+    "smooth/persistent": {
+      "status": "optimal",
+      "bounds": [
+        "0",
+        "0"
+      ],
+      "grid_size": 3,
+      "support_limit": 2,
+      "certificates": 1,
+      "exact": 1,
+      "full_passes": 1,
+      "curvature_error": "1/16"
+    },
+    "smooth/quadratic-coarse": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "grid_size": 2,
+      "support_limit": 2,
+      "certificates": 3,
+      "exact": 3,
+      "full_passes": 1,
+      "curvature_error": "1/4"
+    },
+    "smooth/quadratic-fine": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "grid_size": 5,
+      "support_limit": 2,
+      "certificates": 3,
+      "exact": 3,
+      "full_passes": 1,
+      "curvature_error": "1/64"
+    },
+    "smooth/quartic": {
+      "status": "optimal",
+      "bounds": [
+        "1/16",
+        "1/16"
+      ],
+      "grid_size": 3,
+      "support_limit": 2,
+      "certificates": 3,
+      "exact": 3,
+      "full_passes": 1,
+      "curvature_error": "3/8"
+    },
+    "smooth/rectangular": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "grid_size": 3,
+      "support_limit": 2,
+      "certificates": 1,
+      "exact": 1,
+      "full_passes": 1,
+      "curvature_error": "1/16"
+    },
+    "smooth/separable-vector": {
+      "status": "optimal",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "grid_size": 4,
+      "support_limit": 2,
+      "certificates": 3,
+      "exact": 3,
+      "full_passes": 1,
+      "curvature_error": "1/2"
+    },
+    "smooth/sharp-adaptive": {
+      "status": "optimal",
+      "bounds": [
+        "1/8",
+        "1/8"
+      ],
+      "grid_size": 3,
+      "support_limit": 4,
+      "certificates": 15,
+      "exact": 15,
+      "full_passes": 1,
+      "curvature_error": "1/16"
+    },
+    "smooth/sharp-vector": {
+      "status": "optimal",
+      "bounds": [
+        "1/9",
+        "1/9"
+      ],
+      "grid_size": 16,
+      "support_limit": 3,
+      "certificates": 7,
+      "exact": 7,
+      "full_passes": 1,
+      "curvature_error": "1/18"
+    },
+    "smooth/structural-infeasible": {
+      "status": "infeasible",
+      "bounds": null,
+      "grid_size": 3,
+      "support_limit": 0,
+      "certificates": 1,
+      "exact": 0,
+      "full_passes": 1,
+      "curvature_error": "1/16"
+    },
+    "smooth/tv-quadratic": {
+      "status": "interval",
+      "bounds": [
+        "11895/63488",
+        "3/16"
+      ],
+      "grid_size": 5,
+      "support_limit": 2,
+      "certificates": 3,
+      "exact": 2,
+      "full_passes": 4,
+      "curvature_error": "1/64"
+    },
+    "smooth/wasserstein-quadratic": {
+      "status": "interval",
+      "bounds": [
+        "11895/63488",
+        "3/16"
+      ],
+      "grid_size": 5,
+      "support_limit": 2,
+      "certificates": 3,
+      "exact": 2,
+      "full_passes": 4,
+      "curvature_error": "1/64"
+    }
+  }
+}

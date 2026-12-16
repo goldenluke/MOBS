@@ -21,8 +21,9 @@ def pack(cap,n,d):
 def robust_cardinal_law(model):
     from .conditional import conditional_robust
     from .nonrectangular import nonrectangular_robust
+    from .multidimensional import multidimensional_robust
     from .divergence import divergence_robust
-    kind=model['kind'];job={'conditional_robust':conditional_robust,'nonrectangular_robust':nonrectangular_robust,'divergence_robust':divergence_robust}[kind](**{k:v for k,v in model.items() if k!='kind'});report=job['summary']
+    kind=model['kind'];job={'conditional_robust':conditional_robust,'nonrectangular_robust':nonrectangular_robust,'divergence_robust':divergence_robust,'multidimensional_robust':multidimensional_robust}[kind](**{k:v for k,v in model.items() if k!='kind'});report=job['summary']
     spec,ts,a,n,q,r=setup(job);W={}
     if explicit_enabled(ts,a,n,q):
         for J in selected(job,report,n):

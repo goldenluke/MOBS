@@ -11,6 +11,7 @@ from .vector_contract import value
 from .conditional_contract import prepare,admissible
 from .dynamic_contract import structure
 from .nonrectangular_contract import prepare_segment,mix
+from .multidimensional_contract import prepare_multi,mix as multi_mix
 from .divergence_contract import prepare_divergence,witness
 
 MAX_PLANS=128
@@ -21,13 +22,14 @@ def explicit_enabled(ts,a,n,q):
     return 0<q<=MAX_PLANS and q*len(structure(ts[0]))*len(a)*n*(1<<n)<=MAX_WITNESS_WORK
 
 def setup(job):
-    k=job['kind'];need(k in ('conditional_robust','nonrectangular_robust','divergence_robust'),'finite robust kind')
-    spec,ts,a={'conditional_robust':prepare,'nonrectangular_robust':prepare_segment,'divergence_robust':prepare_divergence}[k](**job['model'])
+    k=job['kind'];need(k in ('conditional_robust','nonrectangular_robust','divergence_robust','multidimensional_robust'),'finite robust kind')
+    spec,ts,a={'conditional_robust':prepare,'nonrectangular_robust':prepare_segment,'divergence_robust':prepare_divergence,'multidimensional_robust':prepare_multi}[k](**job['model'])
     n=len(spec['initial']);need(n<=MAX_SCENARIOS,'robust cardinal scenario limit')
     q=0 if ts[0] is None else plan_count(ts[0]);r=1 if is_l1(spec['g'],spec['facets']) else len(spec['g'][0]);return spec,ts,a,n,q,r
 
 def witness_models(job,spec,ts,c):
     if job['kind']=='conditional_robust':return [admissible(spec,ts,w) for w in c['witnesses']]
+    if job['kind']=='multidimensional_robust':return [multi_mix(spec,ts,t) for t in c['parameters']]
     if job['kind']=='nonrectangular_robust':return [mix(ts,Q(t)) for t in c['parameters']]
     return [ts[0]]+[witness(spec,ts,p) for p in c['witnesses']]
 

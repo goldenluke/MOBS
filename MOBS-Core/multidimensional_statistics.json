@@ -1,0 +1,191 @@
+{
+  "previous_jobs": 333,
+  "regression_identical": true,
+  "new_jobs": 20,
+  "new_certificates": 44,
+  "new_exact": 41,
+  "tests": 524,
+  "new_tests": 29,
+  "status_counts": {
+    "optimal": 16,
+    "interval": 2,
+    "infeasible": 2,
+    "unresolved": 0
+  },
+  "results": {
+    "multidimensional/cardinal": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "certificates": 6,
+      "exact": 6
+    },
+    "multidimensional/cost-infeasible": {
+      "status": "infeasible",
+      "bounds": null,
+      "certificates": 2,
+      "exact": 1
+    },
+    "multidimensional/cost-tight": {
+      "status": "optimal",
+      "bounds": [
+        "0",
+        "0"
+      ],
+      "certificates": 2,
+      "exact": 2
+    },
+    "multidimensional/cubic-control": {
+      "status": "optimal",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "certificates": 2,
+      "exact": 2
+    },
+    "multidimensional/curved-domain": {
+      "status": "optimal",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "certificates": 2,
+      "exact": 2
+    },
+    "multidimensional/diagonal-equality": {
+      "status": "optimal",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "certificates": 2,
+      "exact": 2
+    },
+    "multidimensional/disconnected-domain": {
+      "status": "interval",
+      "bounds": [
+        "3/64",
+        "50337/1048576"
+      ],
+      "certificates": 2,
+      "exact": 1
+    },
+    "multidimensional/four-dimensional": {
+      "status": "optimal",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "certificates": 2,
+      "exact": 2
+    },
+    "multidimensional/interior-quartic": {
+      "status": "optimal",
+      "bounds": [
+        "1/16",
+        "1/16"
+      ],
+      "certificates": 2,
+      "exact": 2
+    },
+    "multidimensional/interior-vector": {
+      "status": "optimal",
+      "bounds": [
+        "1/8",
+        "1/8"
+      ],
+      "certificates": 2,
+      "exact": 2
+    },
+    "multidimensional/interrupted-master": {
+      "status": "interval",
+      "bounds": [
+        "0",
+        "1/16"
+      ],
+      "certificates": 2,
+      "exact": 1
+    },
+    "multidimensional/l2": {
+      "status": "optimal",
+      "bounds": [
+        "1/16",
+        "1/16"
+      ],
+      "certificates": 1,
+      "exact": 1
+    },
+    "multidimensional/one-dimensional": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "certificates": 2,
+      "exact": 2
+    },
+    "multidimensional/polynomial-weights": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "certificates": 6,
+      "exact": 6
+    },
+    "multidimensional/signed-mixing": {
+      "status": "optimal",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "certificates": 2,
+      "exact": 2
+    },
+    "multidimensional/smooth": {
+      "status": "optimal",
+      "bounds": [
+        "15/256",
+        "15/256"
+      ],
+      "certificates": 1,
+      "exact": 1
+    },
+    "multidimensional/squared-kernel": {
+      "status": "optimal",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "certificates": 2,
+      "exact": 2
+    },
+    "multidimensional/structural": {
+      "status": "infeasible",
+      "bounds": null,
+      "certificates": 0,
+      "exact": 0
+    },
+    "multidimensional/three-dimensional": {
+      "status": "optimal",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "certificates": 2,
+      "exact": 2
+    },
+    "multidimensional/triangle-domain": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "certificates": 2,
+      "exact": 2
+    }
+  }
+}

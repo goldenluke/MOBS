@@ -56,14 +56,20 @@ def max_tv(p,v,r):
         if q[b]==1:j+=1
     return tuple(q)
 
+def terminal_losses(spec,a,h=None):
+    """Internal loss table override for independently normalized smooth models."""
+    if h is not None and "node_loss_table" in spec:return spec["node_loss_table"][h]
+    if "loss_table" in spec:return spec["loss_table"]
+    return [[value(d,g,F)/s for g,F,s in zip(spec["g"],spec["facets"],spec["s"])] for d in a]
+
 def master(spec,trees,a,J):
     """One common behavioral policy, hidden persistent model label in block-diagonal kernels."""
     if not trees or trees[0] is None:return None
     m=len(trees);n=len(spec['g']);N=m*n;need(m<=MAX_MODELS and N<=MAX_AGG_STATES,'master model/state limit')
     ss=rows(trees);base=ss[0];need(N*N*sum(len(ch) for h in base for c,ch in h['actions'].values())<=MAX_CELLS,'master matrix limit')
-    L=[[value(d,g,F)/s for g,F,s in zip(spec['g'],spec['facets'],spec['s'])]*m for d in a]
-    Z=[Q(0)]*N;out=[]
+    L0=[z*m for z in terminal_losses(spec,a)];Z=[Q(0)]*N;out=[]
     for h,node in enumerate(base):
+        L=[z*m for z in terminal_losses(spec,a,h)] if "node_loss_table" in spec else L0
         choices=[(l,Z,[]) for l in L] if node['stop'] else []
         for name,(c,ch) in node['actions'].items():
             children=[]

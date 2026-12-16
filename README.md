@@ -1,366 +1,313 @@
 # MOBS — Minimax Obstruction Benchmark Suite
 
-**Uma biblioteca de pesquisa para quantificar, compreender e certificar os limites matemáticos da recuperação de informação.**
+**Fundamentos matemáticos e certificação computacional dos limites da recuperação de informação, da aprendizagem e da decisão sob incerteza.**
 
-MOBS é um núcleo computacional independente de domínio, fundamentado na **Teoria Matemática dos Perfis de Obstrução Minimax**. Ele investiga quanto erro permanece inevitável quando uma representação, um canal de observação ou um processo de aquisição não contém informação suficiente para recuperar um alvo.
+O MOBS é uma biblioteca de pesquisa independente de domínio, fundamentada na **Teoria Matemática dos Perfis de Obstrução Minimax**. Seu objetivo é investigar quais limites decorrem da estrutura da informação disponível, independentemente da escolha de um estimador ou algoritmo particular, dentro de um modelo matemático explicitamente especificado.
 
-Em vez de avaliar apenas um estimador escolhido, o MOBS busca limites sobre **todos os estimadores ou políticas admissíveis no modelo matemático declarado**. O projeto combina teoria minimax, geometria convexa, otimização, teoria da informação, processos estocásticos, robustez distribucional e certificação racional.
+O projeto reúne teoria minimax, geometria convexa, otimização combinatória, processos estocásticos, robustez distribucional, aprendizagem sequencial e certificação racional. Trabalha com matrizes estocásticas, kernels condicionais, representações, funções de perda, políticas de aquisição e classes de incerteza. Os benchmarks de referência são abstratos e sintéticos.
 
-[Fundamentos](#fundamentos-matemáticos) · [Recursos](#recursos) · [Instalação](#instalação) · [Exemplo rápido](#exemplo-rápido) · [Reprodutibilidade](#reprodutibilidade-e-certificação) · [Documentação](#documentação-matemática) · [Licença](#licença-e-citação)
+[Fundamentação](#fundamentação-matemática) · [Funcionalidades](#funcionalidades) · [Instalação](#instalação) · [Exemplos](#exemplos) · [Certificação](#certificação-e-reprodutibilidade) · [Documentação](#documentação-matemática) · [Limitações](#escopo-científico-e-limitações)
 
 ## Por que MOBS?
 
-Um algoritmo pode apresentar erro elevado por ser inadequado ou porque a própria informação disponível impede uma recuperação melhor. O MOBS ajuda a distinguir essas situações, dentro de um modelo explícito de observação, perda e admissibilidade.
+Um erro de recuperação pode decorrer de um algoritmo inadequado ou da insuficiência da própria informação disponível. Melhorar o algoritmo nem sempre resolve o segundo problema. O MOBS procura distinguir essas situações por meio de limites sobre classes inteiras de estimadores e políticas admissíveis.
 
-As perguntas centrais são:
+As questões de pesquisa incluem:
 
 - **Recuperabilidade:** qual é o menor erro garantível no pior cenário?
-- **Obstrução coletiva:** problemas envolvendo poucos cenários conseguem revelar a dificuldade global?
-- **Capacidade:** quanta informação precisa ser preservada por uma representação?
-- **Aquisição:** qual observação adquirir e quando parar?
-- **Robustez:** quais garantias permanecem quando o processo é incerto?
-- **Aprendibilidade:** quais kernels podem ser identificados e que incerteza permanece após a coleta de dados?
+- **Obstrução coletiva:** quanto da dificuldade global é invisível em análises de pequenas subfamílias?
+- **Capacidade representacional:** que informação precisa ser preservada por uma representação compartilhada?
+- **Aquisição e exploração:** quais observações devem ser adquiridas, em que ordem e sob quais restrições de recursos?
+- **Robustez e aprendibilidade:** o que permanece recuperável quando o kernel é desconhecido, muda no tempo ou reage ao agente?
+- **Decisão sequencial:** quanto desempenho se perde durante a aprendizagem e qual é a probabilidade de perdas extremas?
 
-O núcleo não pressupõe uma área de aplicação específica. As entradas são objetos matemáticos — matrizes estocásticas, alvos, escalas, perdas, kernels condicionais, recursos e conjuntos de ambiguidade. Os benchmarks distribuídos são exclusivamente abstratos e sintéticos.
+## Fundamentação matemática
 
-## Fundamentos matemáticos
+### Risco minimax e perfis de obstrução
 
-### Risco minimax e perfil de obstrução
-
-Considere uma matriz estocástica $K$, cenários $i\in I=\{1,\ldots,n\}$, resultados observáveis $v$, alvos escalares $g_i$ e escalas positivas $s_i$. O risco de um decodificador $a$ é
+Seja $K$ uma matriz estocástica, com cenários $i\in I=\{1,\ldots,n\}$ e resultados observáveis $v$. Dados alvos escalares $g_i$ e escalas positivas $s_i$, a perda absoluta normalizada de um decodificador $a$ é
 
 $$
 L_i(a)=\frac{1}{s_i}\sum_v K_{iv}|a_v-g_i|.
 $$
 
-Para uma subfamília não vazia $J\subseteq I$, define-se o risco minimax:
+Para uma subfamília não vazia $J\subseteq I$, define-se
 
 $$
 \mathcal S_J(K)=\inf_a\max_{i\in J}L_i(a).
 $$
 
-O **perfil cardinal de obstrução minimax** descreve como a dificuldade cresce com o número de cenários:
+O **perfil cardinal de obstrução minimax** descreve a dificuldade de compartilhar uma única regra de recuperação entre cenários:
 
 $$
 \mathfrak O_k(K)=\max_{1\le |J|\le k}\mathcal S_J(K),\qquad 1\le k\le n.
 $$
 
-A ordem crítica e o excesso coletivo são dados por
+A ordem crítica de saturação e o excesso coletivo (para $n\ge2$) são
 
 $$
 \kappa=\min\{k:\mathfrak O_k=\mathfrak O_n\},\qquad
-\Delta=\mathfrak O_n-\mathfrak O_2\quad(n\ge2).
+\Delta_{\mathrm{col}}=\mathfrak O_n-\mathfrak O_2.
 $$
 
-Um caso importante ocorre quando o risco pareado está abaixo de uma tolerância, mas o risco global a ultrapassa. Nesse caso, uma auditoria exclusivamente pareada não detecta toda a obstrução.
+Uma obstrução coletiva aparece quando a recuperação em conjunto é mais difícil do que a análise pareada permite perceber. Isso não significa que qualquer problema de recuperação tenha necessariamente excesso coletivo positivo.
 
-### Perfis adaptativos e robustos
-
-Quando a aquisição é uma decisão, a política $\pi$ pode escolher ações em função do histórico observado. Se o kernel $M$ pertence a uma classe de ambiguidade $\mathcal U$, a formulação robusta é
-
-$$
-V_{\mathcal U}(J)=\inf_{\pi\in\Pi_J}\max_{i\in J}\sup_{M\in\mathcal U}R_i(\pi,M),
-$$
-
-$$
-\mathfrak A_k(\mathcal U)=\max_{1\le |J|\le k} V_{\mathcal U}(J).
-$$
-
-O espaço $\Pi_J$ incorpora os contratos de aquisição e recursos do problema. O MOBS distingue ambiguidade persistente, retangular por linha e contínua não retangular, evitando tratá-las como equivalentes.
-
-### Leis cardinais
-
-A teoria relaciona obstruções de ordens diferentes. Para recuperação estática escalar sob perda absoluta, a lei cardinal é
+Na classe estática escalar sob perda absoluta, vale a lei cardinal
 
 $$
 \mathfrak O_k\ge\frac{k-1}{\ell-1}\mathfrak O_\ell,
 \qquad 2\le k\le\ell\le n.
 $$
 
-Na classe adaptativa robusta finita, com $q$ planos determinísticos de aquisição e parada, dimensão de ação $r$ e $d=q(r+1)$, a extensão binomial estabelece
+O núcleo estende essa investigação a perdas vetoriais, hipergráficos ponderados, perfis esparsos e algoritmos parametrizados por estrutura combinatória.
+
+### Aquisição adaptativa e ambiguidade
+
+Em processos de decisão parcialmente observáveis, a informação futura depende das ações escolhidas a partir do histórico disponível. Para uma classe de políticas admissíveis $\Pi_J$ e uma classe de kernels $\mathcal U$, consideramos
 
 $$
-\mathfrak A_k(\mathcal U)\ge
-\frac{\binom{k-1}{d-1}}{\binom{\ell-1}{d-1}}\mathfrak A_\ell(\mathcal U),
-\qquad d\le k\le\ell\le n.
+V_{\mathcal U}(J)=\inf_{\pi\in\Pi_J}\max_{i\in J}\sup_{M\in\mathcal U}R_i(\pi,M),
+\qquad
+\mathfrak A_k=\max_{1\le |J|\le k}V_{\mathcal U}(J).
 $$
 
-Para L1 separável, pode-se usar $d=2q$. A lei requer estrutura observacional comum, perdas convexas poliédricas não negativas, horizonte finito e políticas com recordação perfeita e aleatorização privada; a forma multiplicativa pura não pressupõe restrições adicionais de custo esperado por cenário. Para problemas com essas restrições, o projeto dispõe de correções duais específicas.
+Em classes com menu finito comum de $q$ planos de aquisição, dimensão de recuperação $r$ e perdas convexas, sob as hipóteses dos respectivos teoremas, obtêm-se leis binomiais da forma
 
-As demonstrações, contraexemplos e hipóteses detalhadas estão em [docs/](docs/), especialmente em [LEIS_CARDINAIS_ROBUSTAS.md](docs/LEIS_CARDINAIS_ROBUSTAS.md).
+$$
+\mathfrak A_k\ge
+\frac{\binom{k-1}{d-1}}{\binom{\ell-1}{d-1}}\mathfrak A_\ell,
+\qquad d\le k\le\ell\le n,\qquad d=q(r+1).
+$$
 
-## Recursos
+Para L1 separável, o limiar pode ser reduzido a $d=2q$. As condições de validade incluem estrutura comum de aquisição e, para a forma multiplicativa pura, ausência de restrições adicionais de custo esperado por cenário. Há extensões para horizonte infinito sem desconto com menus finitos de aquisição, além de correções duais para certas restrições de recursos. Consulte as demonstrações, em vez de aplicar a lei indiscriminadamente a qualquer processo.
 
-| Área | Funcionalidades |
+### Aprendizagem, regret e risco de cauda
+
+A aprendizagem introduz incerteza sobre os próprios kernels. O MOBS distingue identificação observacional, estimação estrutural e recuperação de estados ocultos. Modelos distintos podem ser observacionalmente equivalentes, ainda que suas dinâmicas internas sejam diferentes.
+
+Para uma perda acumulada aleatória $Z_i^H(\pi)$, o comparador que conhece o modelo, mas respeita as mesmas restrições de informação e aquisição, possui custo esperado ótimo
+
+$$
+C_i^H=\inf_{\pi'}\mathbb E_i[Z_i^H(\pi')].
+$$
+
+O regret esperado é $\mathbb E_i[Z_i^H(\pi)]-C_i^H$. A extensão probabilística considera também $R_i^H(\pi)=Z_i^H(\pi)-C_i^H$ e resolve, para o limiar $u$,
+
+$$
+T_H(u;J)=\inf_\pi\max_{i\in J}\Pr_i(R_i^H(\pi)>u),
+\qquad
+Q_H(\alpha;J)=\inf\{u:T_H(u;J)\le\alpha\}.
+$$
+
+Assim, limites de esperança, probabilidades de excedência e quantis são tratados como problemas distintos. Para adversários endógenos, o regret contrafactual avalia políticas diferentes diante da mesma regra causal adversarial, não diante de uma trajetória congelada de kernels.
+
+## Funcionalidades
+
+| Área de pesquisa | Capacidades implementadas |
 | --- | --- |
-| Obstrução minimax | Risco global, perfis cardinais, discordância pareado/global e ordens críticas |
-| Geometria vetorial | Perdas L1, L∞ e convexas poliédricas racionais; decomposições balanceadas e hipergrafos |
-| Representação e capacidade | Codificadores estocásticos compartilhados, múltiplas funções, fases e limites globais de capacidade |
-| Otimização combinatória | Seleção de observações, intervenção ideal, orçamento e geração de cortes |
-| Dinâmica e topologia | Obstruções multifásicas, filtrações, nervos e homologia persistente |
-| Aquisição adaptativa | Decisões condicionais, parada, estados ocultos variáveis e comparação com sequências fixas |
-| Recursos | Orçamento rígido, penalização de custo e restrições de custo esperado nos modelos suportados |
-| Horizonte infinito | Objetivo descontado, prefixos adaptativos e controladores de memória finita |
-| Robustez distribucional | Catálogos persistentes, incerteza retangular, TV, Wasserstein-1 e duas orientações de KL |
-| Ambiguidade contínua | Segmentos afins persistentes; certificados de Bernstein no horizonte finito e estabilidade descontada no infinito |
-| Aprendizagem | Estimação por contagens rotuladas, regiões de confiança, identificação de catálogos ocultos e equivalência observacional |
-| Complexidade parametrizada | Perfis esparsos por posto, poda por testemunhas e densidades hipergáficas por cobertura de vértices |
-| Certificação | Cotas primal-dual, provas de inviabilidade, testemunhas adversariais e verificação racional |
+| Perfis minimax | Risco global, perfis cardinais, ordem crítica, excesso coletivo e discordância pareado/global |
+| Geometria da recuperação | Perdas escalares, vetoriais poliédricas, L1, L∞, perdas convexas suaves e L2 nos contratos suportados |
+| Representação e capacidade | Codificadores estocásticos compartilhados, múltiplas funções, fases e otimização global certificada |
+| Estrutura combinatória | Seleção de observações, intervenções idealizadas, hipergrafos, perfis esparsos por posto e decomposições de largura de árvore |
+| Topologia | Nervos de compatibilidade, filtrações e homologia persistente |
+| Aquisição e recursos | Políticas adaptativas, parada, estados ocultos variáveis, orçamento rígido e restrições de custo esperado |
+| Robustez distribucional | Catálogos persistentes, ambiguidade retangular e não retangular, TV, Wasserstein-1 e divergência KL |
+| Geometria da incerteza | Famílias polinomiais multidimensionais, limites de Bernstein, matrizes de Gram e certificados de positividade sobre domínios semialgébricos |
+| Horizonte infinito | Risco descontado, controladores de memória finita, custo médio robusto, ganho e viés, distinção entre regimes Abel e Cesàro |
+| Aprendizagem ativa | Identificação de catálogos, desenho experimental maximin, exploração contínua, confiança sequencial e replanejamento |
+| Estimação de POMDPs | Kernels conjuntos finitos livres, EM com limites globais, classes de ordem desconhecida, equivalência observacional e posto preditivo |
+| Aprendizagem não estacionária | Orçamentos de mudança e deriva, filtragem de regimes, estimação temporal, suavização, previsão e rastreamento minimax |
+| Detecção de mudanças | Limites de impossibilidade, detecção minimax ativa, hipóteses nulas permutáveis, testes condicionais e varredura sequencial |
+| Regret | Regret esperado, dinâmico, descontado e contrafactual em jogos endógenos finitos |
+| Alta probabilidade | Distribuições de perdas ocultas, probabilidade de excedência, excesso esperado, quantis robustos e concentração martingal |
 
-As funcionalidades são modulares. A presença de dois recursos na tabela não significa que todas as combinações entre eles já tenham sido implementadas.
+As extensões são modulares. A presença de duas funcionalidades não significa que sua combinação geral já esteja disponível.
 
 ## Instalação
 
-**Requisitos:** Python 3.11 ou superior. As dependências diretas do solucionador na versão 1.6.13 são `numpy==2.3.5` e `scipy==1.17.0`.
+Requisitos: Python 3.11 ou superior. As dependências diretas do solucionador são `numpy==2.3.5` e `scipy==1.17.0`, conforme [pyproject.toml](pyproject.toml).
 
-Na raiz do repositório ou da distribuição extraída:
+Na raiz do repositório clonado ou da distribuição extraída:
 
 ```bash
 python -m venv .venv
-```
-
-Ative o ambiente virtual:
-
-```bash
-# Linux / macOS
-source .venv/bin/activate
-```
-
-```powershell
-# Windows PowerShell
-.venv\Scripts\Activate.ps1
-```
-
-Instale o pacote:
-
-```bash
+source .venv/bin/activate  # Linux / macOS
 python -m pip install .
 python -m mobs --help
 ```
 
-Alternativamente, na distribuição que contém o wheel:
+No Windows (PowerShell), use `.venv\Scripts\Activate.ps1` para ativar o ambiente. Alternativamente, se estiver utilizando a distribuição que contém o wheel:
 
 ```bash
-python -m pip install dist/mobs_minimax-1.6.13-py3-none-any.whl
+python -m pip install dist/mobs_minimax-1.6.29-py3-none-any.whl
 ```
 
-Não é necessário instalar NumPy ou SciPy para verificar a referência diretamente a partir da raiz do código-fonte com `python -S`.
+A compatibilidade das dependências fixadas com a versão específica de Python e a plataforma deve ser verificada na instalação. O verificador pode ser executado diretamente da raiz do código-fonte sem NumPy ou SciPy.
 
-## Exemplo rápido
+## Exemplos
 
-O exemplo a seguir usa três cenários, dois resultados observáveis e alvos binários. O primeiro cenário produz ambos os resultados com a mesma probabilidade; os outros dois são determinísticos.
+### 1. Uma obstrução coletiva invisível aos pares
+
+Três cenários, dois resultados observáveis e uma tolerância de $2/5$:
 
 ```python
 from mobs.engine import audit
 from mobs.verify import verify_job
 
-K = [
-    ["1/2", "1/2"],
-    [1, 0],
-    [0, 1],
-]
+K = [["1/2", "1/2"], [1, 0], [0, 1]]
 g = [0, 1, 1]
 
 job = audit(K, g, mode="full", threshold="2/5")
-report = verify_job(job)["summary"]
+r = verify_job(job)["summary"]
 
-print("Perfil:", [tuple(map(str, level)) for level in report["profile"]])
-print("Risco global:", tuple(map(str, report["risk"])))
-print("Ordem crítica:", report["kappa"])
-print("Excesso coletivo:", tuple(map(str, report["excess"])))
-print("Discordância:", report["discordance"])
+print([tuple(map(str, level)) for level in r["profile"]])
+print(r["kappa"], r["discordance"])
 ```
-
-Saída:
 
 ```text
-Perfil: [('0', '0'), ('1/3', '1/3'), ('1/2', '1/2')]
-Risco global: ('1/2', '1/2')
-Ordem crítica: 3
-Excesso coletivo: ('1/6', '1/6')
-Discordância: certified
+[('0', '0'), ('1/3', '1/3'), ('1/2', '1/2')]
+3 certified
 ```
 
-O risco pareado é $1/3$, mas o risco global é $1/2$. Assim, para a tolerância $2/5$, todos os pares são aceitáveis, enquanto o problema completo não é. O certificado demonstra uma obstrução coletiva, não apenas uma falha de um estimador particular.
+Cada par admite risco de no máximo $1/3$, mas o risco global é $1/2$. O excesso coletivo é $1/6$. Uma auditoria limitada a pares não detectaria a violação da tolerância global.
 
-### Exemplo robusto
+### 2. Regret minimax de alta probabilidade
+
+Dois modelos de bandit com médias intercambiáveis e quatro decisões:
 
 ```python
-from mobs.conditional import conditional_robust
-from mobs.conditional_benchmark import reveal
+from mobs.regret_benchmark import coin
+from mobs.tail_regret import tail_regret, quantile_regret
 from mobs.verify import verify_job
 
-job = conditional_robust(
-    [reveal()],
-    [[0], [1]],
-    ambiguity="tv",
-    radius="1/4",
-)
+models = [coin("3/4"), coin("1/4")]
 
-report = verify_job(job)
-print(tuple(map(str, report["bounds"])))
-# ('1/4', '1/4')
+tail = tail_regret(models, 4, threshold="1/2", compare_open_loop=True)
+quantile = quantile_regret(models, 4, alpha="1/4")
+
+print(tuple(map(str, verify_job(tail)["bounds"])))
+print(tuple(map(str, verify_job(quantile)["bounds"])))
 ```
 
-Nesse controle sintético, um kernel nominalmente perfeito passa a apresentar risco robusto minimax de $1/4$ devido à ambiguidade condicional.
+```text
+('1/4', '1/4')
+('1/2', '1/2')
+```
 
-## Interface de linha de comando
+O primeiro resultado certifica uma probabilidade minimax de excedência de 25% para regret estritamente superior a $1/2$. O segundo certifica o quantil minimax de 75% igual a $1/2$, no modelo de perdas declarado pelo controle.
 
-O MOBS aceita trabalhos JSON com entradas racionais representadas por inteiros ou strings, como `"1/4"`.
+### 3. Execução por linha de comando
 
 ```bash
-# Auditoria e exemplos básicos
 python -m mobs run examples/jobs.json --out resultado.json
+python -S -m mobs.verify resultado.json
 
-# Aquisição adaptativa e dinâmica de estados
-python -m mobs run examples/dynamic.json --out dinamico.json
-
-# Wasserstein e KL
-python -m mobs run examples/divergence.json --out divergencia.json
-
-# Leis cardinais robustas
-python -m mobs run examples/robust_cardinal.json --out leis.json
-
-# Verificar um resultado
-python -S -m mobs.verify leis.json
+python -m mobs run examples/tail_regret.json --out resultado_cauda.json
+python -S -m mobs.verify resultado_cauda.json
 ```
 
-Os caminhos de saída devem apontar para arquivos novos. Os exemplos completos e os contratos de entrada encontram-se em [examples/](examples/) e [docs/NUCLEO.md](docs/NUCLEO.md).
+Os arquivos em [examples/](examples/) utilizam o protocolo JSON `mobs-1.0`. A CLI também permite auditoria de tabelas CSV e importação de contagens. Use nomes de saída novos para não sobrescrever referências existentes. Os formatos e contratos estão em [docs/NUCLEO.md](docs/NUCLEO.md).
 
-## Reprodutibilidade e certificação
+## Certificação e reprodutibilidade
 
-A arquitetura separa a geração de propostas numéricas da verificação matemática. Os solucionadores podem utilizar programação linear, aproximações e reconstrução racional; o verificador reconstitui os limites e as condições de admissibilidade sem depender do solucionador numérico.
+A arquitetura separa a produção de candidatos da verificação matemática. Dependendo do módulo, o solucionador utiliza programação linear, programação dinâmica, EM, geração de testemunhas, relaxações ou subdivisão. O verificador reconstrói os limites a partir dos dados e certificados, em aritmética racional nos contratos suportados.
 
-Para um problema minimax, a certificação estabelece
+```mermaid
+flowchart TD
+    A[Modelo, perdas e restrições] --> B[Solucionador]
+    B --> C[Política candidata e testemunhas]
+    C --> D[Verificador racional]
+    A --> D
+    D --> E[Limites certificados]
+    E --> F[Perfil, diagnóstico ou garantia]
+```
 
-$$
-D\le V\le U.
-$$
+Para um problema de minimização, o contrato é da forma $D\le V^\star\le U$. A igualdade $D=U$ certifica o ótimo dentro do modelo especificado. Quando a busca não fecha o intervalo, o MOBS preserva a incerteza em vez de declarar optimalidade indevida. Alguns módulos também verificam inviabilidade, identidades algébricas ou desigualdades estatísticas.
 
-- **$D$**: limite inferior obtido de priors, testemunhas, relaxações ou argumentos duais.
-- **$U$**: limite superior obtido de uma solução admissível.
-- **$D=U$**: igualdade exata que certifica o ótimo do modelo.
-- **$D<U$**: intervalo certificado, preservado sem declarar um ótimo exato.
+### Referência da versão 1.6.29
 
-Em problemas restritos, inviabilidade demonstrada é distinta de ausência de uma solução factível certificada.
+| Indicador | Resultado registrado na distribuição |
+| --- | ---: |
+| Trabalhos computacionais | 640 |
+| Registros de certificação | 6.522 |
+| Registros classificados como exatos | 6.309 |
+| Testes automatizados aprovados | 1.022 |
+| Trabalhos herdados preservados e reverificados | 616 |
+
+Fonte: [verification.json](verification.json), [tests.log](tests.log) e [tail_regret_statistics.json](tail_regret_statistics.json). A regressão integral registrada executou 1.022 testes em 143,814 segundos. A contagem inclui certificados aninhados, subproblemas e cálculos exatos de cotas; não representa 6.522 experimentos científicos independentes. Exatidão de um certificado de desigualdade não significa que todo problema relacionado tenha ótimo fechado.
+
+### Reproduzir e verificar
 
 ```bash
-# Verificar a referência distribuída
+# Verificar a referência distribuída sem carregar bibliotecas de otimização
 python -S -m mobs.verify reference.json
 
-# Executar os testes automatizados
+# Executar toda a bateria de testes
 python -m unittest discover -s tests -v
 
-# Regenerar e verificar a referência
-python -m mobs benchmark --out referencia_nova.json
-python -S -m mobs.verify referencia_nova.json
-```
+# Gerar e verificar uma nova referência
+python -m mobs benchmark --out nova_referencia.json
+python -S -m mobs.verify nova_referencia.json
 
-Para verificar a integridade da distribuição original, em sistemas que disponham de `sha256sum`:
-
-```bash
+# Conferir o manifesto da distribuição original
 sha256sum -c SHA256SUMS
 ```
 
-O manifesto verifica integridade dos arquivos, não autoria, validade científica externa ou adequação do modelo. Se arquivos da distribuição forem alterados, incluindo este README, o manifesto original precisará ser atualizado para refletir a nova distribuição.
-
-### Referência computacional — versão 1.6.13
-
-| Indicador | Resultado registrado |
-| --- | ---: |
-| Trabalhos computacionais | **284** |
-| Registros de certificados | **4.008** |
-| Certificados com igualdade racional exata | **3.938** |
-| Testes automatizados aprovados | **438/438** |
-
-Fontes reproduzíveis: [reference.json](reference.json), [verification.json](verification.json), [tests.log](tests.log) e [robust_cardinal_statistics.json](robust_cardinal_statistics.json).
-
-Essas contagens incluem subproblemas e certificados relacionados. Não representam experimentos científicos independentes, validação empírica externa ou provas formais em Lean.
+O manifesto verifica integridade dos arquivos, não autoria, correção universal do software ou adequação empírica do modelo. Se qualquer arquivo da distribuição for modificado, inclusive este README, seu hash correspondente deve ser atualizado para que o manifesto descreva a nova distribuição.
 
 ## Estrutura do projeto
 
 ```text
-mobs/
-├── core.py                    # Minimax escalar e certificados
-├── engine.py                  # Composição de trabalhos
-├── vector.py                  # Geometria poliédrica
-├── combinatorial.py           # Seleção e intervenção
-├── global_capacity.py         # Capacidade representacional
-├── topology.py                # Obstruções multifásicas
-├── adaptive.py                # Aquisição adaptativa
-├── dynamic.py                 # Estados ocultos dinâmicos
-├── infinite.py                # Horizonte infinito descontado
-├── expected.py                # Restrições de custo esperado
-├── adaptive_profile.py        # Perfis cardinais adaptativos
-├── cardinal_law.py            # Leis cardinais
-├── vector_adaptive.py         # Recuperação adaptativa vetorial
-├── conditional.py             # Kernels condicionais incertos
-├── sparse_profile.py           # Perfis por posto e poda
-├── cover_profile.py            # Densidades hipergáficas
-├── nonrectangular.py          # Ambiguidade contínua persistente
-├── robust_infinite.py          # Horizonte infinito robusto
-├── learning.py                 # Aprendizagem e identificabilidade
-├── divergence.py               # Wasserstein e KL
-├── robust_cardinal.py          # Leis cardinais robustas
-├── verify.py                   # Entrada do verificador racional
-├── verify_*.py                 # Verificadores especializados
-├── *_contract.py               # Contratos matemáticos
-└── cli.py                      # Interface de linha de comando
-
-docs/                           # Teoria, provas e limitações
-examples/                       # Entradas reproduzíveis
-tests/                          # Testes automatizados
-reference.json                  # Referência computacional
-verification.json               # Relatório verificado
-tests.log                       # Registro dos testes
-pyproject.toml                  # Metadados do pacote
+mobs/                   Biblioteca Python e verificadores
+    core.py             Núcleo de otimização minimax
+    engine.py           Composição de trabalhos
+    common.py           Contratos básicos
+    verify.py           Verificação de certificados
+    protocol.py         Protocolo de serialização
+    cli.py              Interface de linha de comando
+    ...                 Extensões matemáticas e benchmarks
+examples/               Entradas reproduzíveis
+docs/                   Fundamentação, demonstrações e contratos
+tests/                  Testes automatizados
+reference.json          Referência computacional consolidada
+verification.json       Relatório de certificação
+tests.log               Registro da regressão
+pyproject.toml          Metadados e dependências
 ```
 
 ## Documentação matemática
 
-| Tema | Documento |
+A documentação é organizada por problema matemático, e não por área de aplicação.
+
+| Tema | Fundamentação e contratos |
 | --- | --- |
-| Núcleo, contratos e arquitetura | [Núcleo](docs/NUCLEO.md) · [Arquitetura](docs/ARQUITETURA.md) |
-| Aquisição, robustez e desenho | [Iteração 1](docs/ITERACAO_1.md) |
-| Geometria vetorial e hipergrafos | [Iteração 2](docs/ITERACAO_2.md) |
-| Otimização combinatória | [Iteração 3](docs/ITERACAO_3.md) |
-| Capacidade global | [Iteração 4](docs/ITERACAO_4.md) |
-| Dinâmica e topologia | [Iteração 5](docs/ITERACAO_5.md) |
-| Aquisição adaptativa | [Iteração 6](docs/ITERACAO_6.md) |
-| Estado oculto e horizonte infinito | [Estado dinâmico](docs/ESTADO_DINAMICO.md) · [Horizonte infinito](docs/HORIZONTE_INFINITO.md) |
-| Restrições de recursos | [Custo esperado](docs/CUSTO_ESPERADO.md) |
-| Perfis e leis adaptativas | [Perfis](docs/PERFIS_ADAPTATIVOS.md) · [Leis cardinais](docs/LEIS_CARDINAIS_ADAPTATIVAS.md) · [Perfis vetoriais](docs/PERFIS_ADAPTATIVOS_VETORIAIS.md) |
-| Robustez condicional | [Kernels incertos](docs/KERNELS_CONDICIONAIS_INCERTOS.md) |
-| Complexidade parametrizada | [Perfis subexponenciais](docs/PERFIS_SUBEXPONENCIAIS.md) |
-| Ambiguidade persistente contínua | [Ambiguidade não retangular](docs/AMBIGUIDADE_NAO_RETANGULAR.md) |
-| Processos infinitos incertos | [Horizonte infinito robusto](docs/HORIZONTE_INFINITO_ROBUSTO.md) |
-| Inferência e aprendizagem | [Aprendizagem de kernels](docs/APRENDIZAGEM_KERNELS.md) |
-| Geometria distribucional | [Wasserstein e KL](docs/WASSERSTEIN_KL.md) |
-| Leis robustas | [Leis cardinais robustas](docs/LEIS_CARDINAIS_ROBUSTAS.md) |
+| Núcleo e arquitetura | [Núcleo](docs/NUCLEO.md) · [Arquitetura](docs/ARQUITETURA.md) |
+| Aquisição, geometria e capacidade | [Aquisição e robustez](docs/ITERACAO_1.md) · [Geometria vetorial](docs/ITERACAO_2.md) · [Otimização combinatória](docs/ITERACAO_3.md) · [Capacidade global](docs/ITERACAO_4.md) · [Topologia](docs/ITERACAO_5.md) |
+| Processos adaptativos | [Aquisição adaptativa](docs/ITERACAO_6.md) · [Estado dinâmico](docs/ESTADO_DINAMICO.md) · [Custo esperado](docs/CUSTO_ESPERADO.md) · [Perfis adaptativos](docs/PERFIS_ADAPTATIVOS.md) · [Leis cardinais](docs/LEIS_CARDINAIS_ADAPTATIVAS.md) · [Perfis vetoriais](docs/PERFIS_ADAPTATIVOS_VETORIAIS.md) |
+| Robustez | [Kernels condicionais](docs/KERNELS_CONDICIONAIS_INCERTOS.md) · [Ambiguidade não retangular](docs/AMBIGUIDADE_NAO_RETANGULAR.md) · [Wasserstein e KL](docs/WASSERSTEIN_KL.md) · [Leis robustas](docs/LEIS_CARDINAIS_ROBUSTAS.md) |
+| Geometria e estrutura esparsa | [Perdas suaves](docs/PERDAS_VETORIAIS_SUAVES.md) · [Norma L2](docs/NORMA_L2_EXATA.md) · [Acoplamento de testemunhas](docs/ACOPLAMENTO_OTIMO_TESTEMUNHAS.md) · [Perfis subexponenciais](docs/PERFIS_SUBEXPONENCIAIS.md) · [Largura de árvore](docs/PERFIS_LARGURA_ARVORE.md) |
+| Incerteza algébrica | [Ambiguidade multidimensional](docs/AMBIGUIDADE_MULTIDIMENSIONAL.md) · [Geometria algébrica](docs/GEOMETRIA_ALGEBRICA_INCERTEZA.md) |
+| Regimes infinitos e assintóticos | [Horizonte infinito](docs/HORIZONTE_INFINITO.md) · [Horizonte infinito robusto](docs/HORIZONTE_INFINITO_ROBUSTO.md) · [Leis cardinais assintóticas](docs/LEIS_CARDINAIS_ASSINTOTICAS.md) |
+| Aprendizagem e exploração | [Aprendizagem de kernels](docs/APRENDIZAGEM_KERNELS.md) · [Aprendizagem ativa](docs/APRENDIZAGEM_ATIVA_ESTADOS_OCULTOS.md) · [Exploração contínua ótima](docs/EXPLORACAO_CONTINUA_OTIMA.md) · [Estimação de POMDPs](docs/ESTIMACAO_POMDP_IRRESTRITA.md) |
+| Transformações temporais | [Aprendizagem não estacionária](docs/APRENDIZAGEM_NAO_ESTACIONARIA.md) · [Detecção de mudanças](docs/DETECCAO_OTIMA_MUDANCAS.md) · [Estimação temporal de POMDPs](docs/ESTIMACAO_POMDP_NAO_ESTACIONARIA.md) |
+| Decisão e regret | [Minimização ótima de regret](docs/MINIMIZACAO_OTIMA_REGRET.md) · [Adversários endógenos](docs/ADVERSARIOS_ENDOGENOS.md) · [Regret de alta probabilidade](docs/REGRET_ALTA_PROBABILIDADE.md) |
 
 ## Escopo científico e limitações
 
-MOBS é software de pesquisa. Os resultados certificados são condicionais às hipóteses do modelo, à função de perda, à classe de políticas e aos conjuntos de incerteza declarados.
+MOBS é software de pesquisa, não uma solução universal para aprendizagem ou tomada de decisão. Toda garantia é condicional ao modelo, à perda, aos recursos, à classe de políticas e à incerteza especificados.
 
-- Os algoritmos não garantem fechamento exato de todos os problemas. Limites de busca e gaps são tratados explicitamente.
-- A enumeração de perfis completos pode ser exponencial; as reduções subexponenciais dependem de condições estruturais, como posto pequeno ou cobertura reduzida.
-- As garantias estatísticas pressupõem protocolos específicos de coleta e estacionariedade. A pertinência do kernel verdadeiro ao conjunto de confiança não é verificada pelo otimizador.
-- A incerteza retangular pode eliminar dependências persistentes importantes; a escolha da classe de ambiguidade é parte do modelo.
-- A avaliação de certas caudas robustas infinitas admite informação adversarial adicional e pode ser conservadora.
-- Perdas vetoriais gerais suaves, norma L2 exata, ambiguidade multidimensional geral, custo médio robusto e formalização Lean ainda não estão implementados.
-- A certificação racional não substitui revisão científica externa. Não se reivindica prioridade bibliográfica nem validação empírica externa.
+- Perfis completos e árvores de políticas podem crescer exponencialmente. Algoritmos esparsos e parametrizados dependem de propriedades estruturais específicas; não eliminam a complexidade geral.
+- A reconstrução racional e a busca por certificados algébricos podem não fechar o intervalo. A busca de Gram não constitui uma hierarquia SOS completa.
+- Estimação irrestrita significa kernels livres **dentro de dimensões finitas delimitadas**, não identificação universal de estados ocultos ou de qualquer processo estocástico. Equivalência observacional e deriva irrestrita podem tornar a recuperação impossível.
+- Garantias estatísticas exigem hipóteses explícitas de coleta, previsibilidade, independência, permutabilidade ou deriva, conforme o módulo. Ausência de alarme não demonstra ausência de mudança.
+- Ambiguidade persistente, retangular e causal são classes diferentes. Custo médio pontual, custo médio uniforme e limite descontado normalizado não são automaticamente equivalentes.
+- Regret esperado não implica regret sublinear de alta probabilidade. Um comparador independente não equivale a um comparador contrafactual que compartilha a mesma aleatoriedade.
+- Os benchmarks não constituem validação empírica externa. A revisão científica independente, a investigação de prioridade bibliográfica e a formalização em Lean permanecem pendentes.
 
 ## Direções de pesquisa
 
-- Acoplamento ótimo de testemunhas e coeficientes cardinais robustos mais fortes.
-- Perfis vetoriais e robustos esparsos; algoritmos parametrizados por largura de árvore.
-- Ambiguidade multidimensional e geometria algébrica da incerteza.
-- Leis cardinais em horizonte infinito e regimes assintóticos sem desconto.
-- Aprendizagem ativa de kernels, exploração informacional e estimação sob estados ocultos.
-- Formalização matemática e revisão independente dos certificados.
+A continuidade do projeto inclui otimização geral de CVaR, risco de cauda sob adversários endógenos, acoplamentos contrafactuais, garantias probabilísticas em horizonte infinito sem desconto, aprendizagem sobre classes irrestritas de processos, redução de complexidade e formalização dos certificados. São direções em aberto, não funcionalidades prometidas como concluídas.
 
-A evolução do Core procura incorporar resultados abstratos, acompanhados de hipóteses explícitas, demonstrações, implementação, verificação e regressão dos resultados anteriores.
-
-## Licença
+## Licença e citação
 
 MIT.

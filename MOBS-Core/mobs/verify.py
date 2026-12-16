@@ -67,6 +67,40 @@ def verify_screen(o):
     need(bool(refs),'empty catalog');lo=min(d for d,u in refs);hi=min(u for d,u in refs);return dict(candidates=len(refs),discarded=cuts,online_solves=len(refs)-cuts,exhaustive_bounds=[lo,hi],selected_upper=inc,optimal_certified=lo==inc,certificates=count,exact=exact)
 
 def verify_job(o):
+    if o['kind'] in ('tail_regret','quantile_regret','discounted_quantile_regret','nonstationary_tail_regret','regret_concentration','continuous_tail_regret'):
+        from .tail_regret_contract import verify
+        return verify(o)
+    if o['kind'] in ('fit_temporal_pomdp','temporal_pomdp_switch_scan','temporal_pomdp_recovery','temporal_pomdp_equivalence','temporal_pomdp_order_scan','temporal_bernoulli_rate'):
+        from .temporal_pomdp_contract import verify
+        return verify(o)
+    if o['kind'] in ('endogenous_game','endogenous_profile','endogenous_lockin'):
+        from .endogenous_contract import verify_endogenous
+        return verify_endogenous(o)
+    if o['kind'] in ('minimax_change_detection','exchangeable_change_detection'):
+        from .change_detection_contract import verify_change_detection,verify_exchangeable_detection
+        return {'minimax_change_detection':verify_change_detection,'exchangeable_change_detection':verify_exchangeable_detection}[o['kind']](o)
+    if o['kind'] in ('conditional_split_test','permutation_change_scan','change_scan_power'):
+        from .change_nonparametric import verify_nonparametric_change
+        return verify_nonparametric_change(o)
+    if o['kind']=='continuous_drift_regret':
+        from .nonstationary_continuous import verify_continuous_drift
+        return verify_continuous_drift(o)
+    if o['kind'] in ('nonstationary_regret','nonstationary_filter','nonstationary_replan','drift_windows','nonstationary_blocks','perfect_tracking'):
+        from .nonstationary_contract import verify_nonstationary
+        return verify_nonstationary(o)
+    if o['kind']=='discounted_regret':
+        from .regret_contract import verify_discounted_regret
+        return verify_discounted_regret(o)
+    if o['kind']=='minimax_regret':
+        from .regret_contract import verify_regret
+        return verify_regret(o)
+    if o['kind']=='continuous_regret':
+        from .regret_continuous import verify_continuous_regret
+        return verify_continuous_regret(o)
+    if o['kind'] in ('symmetric_bandit_regret','continuous_symmetric_bandit','bandit_regret_rate'):
+        from .regret_bandit import verify_symmetric_regret,verify_continuous_bandit,verify_bandit_rate
+        return {'symmetric_bandit_regret':verify_symmetric_regret,'continuous_symmetric_bandit':verify_continuous_bandit,'bandit_regret_rate':verify_bandit_rate}[o['kind']](o)
+
     from .verify_experiments import verify_robust,verify_repeated,verify_allocation
     from .verify_vector import verify_vector,verify_hypergraph
     from .verify_combinatorial import verify_combinatorial
@@ -87,7 +121,22 @@ def verify_job(o):
     from .verify_learning import verify_learning
     from .verify_divergence import verify_divergence
     from .verify_robust_cardinal import verify_robust_cardinal
-    return {'robust_cardinal_law':verify_robust_cardinal,'divergence_robust':verify_divergence,'learn_kernel':verify_learning,'learn_catalog':verify_learning,'robust_infinite':verify_robust_infinite,'nonrectangular_robust':verify_nonrectangular,'cover_density_profile':verify_cover_profile,'sparse_profile':verify_sparse_profile,'conditional_robust':verify_conditional,'vector_adaptive_profile':verify_vector_adaptive,'cardinal_law':verify_cardinal_law,'adaptive_profile':verify_profile,'expected_cost':verify_expected,'expected_discounted_cost':verify_expected,'infinite':verify_infinite,'dynamic':verify_dynamic,'adaptive':verify_adaptive,'topology':verify_topology,'global_capacity':verify_global,'combinatorial':verify_combinatorial,'vector':verify_vector,'hypergraph':verify_hypergraph,'robust':verify_robust,'repeated':verify_repeated,'allocation':verify_allocation,'audit':verify_audit,'temporal':verify_temporal,'capacity':verify_capacity,'sampling':verify_sampling,'catalog':verify_catalog,'screen':verify_screen}[o['kind']](o)
+    from .verify_smooth import verify_smooth
+    from .verify_l2 import verify_l2
+    from .verify_multidimensional import verify_multidimensional
+    from .verify_coupling import verify_coupling
+    from .sparse_robust import verify_sparse_robust
+    from .treewidth_profile import verify_treewidth_profile
+    from .treewidth_transfer import verify_treewidth_witness,verify_treewidth_vector
+    from .algebraic import verify_polynomial_bound
+    from .verify_asymptotic import verify_average,verify_asymptotic_profile
+    from .infinite_cardinal import verify_aggregation
+    from .verify_active_learning import verify_active_learning
+    from .hidden_parametric import verify_hidden_parametric
+    from .continuous_exploration_contract import verify_continuous_exploration
+    from .continuous_design import verify_continuous_design,verify_continuous_fit
+    from .pomdp_contract import verify_pomdp_fit,verify_pomdp_models,verify_pomdp_orders,verify_pomdp_recovery
+    return {'pomdp_recovery':verify_pomdp_recovery,'fit_pomdp':verify_pomdp_fit,'pomdp_model_analysis':verify_pomdp_models,'pomdp_order_scan':verify_pomdp_orders,'continuous_exploration':verify_continuous_exploration,'continuous_experiment_design':verify_continuous_design,'fit_continuous_design':verify_continuous_fit,'active_learn':verify_active_learning,'exploration_design':verify_active_learning,'learn_hidden_parametric':verify_hidden_parametric,'aggregate_infinite_policies':verify_aggregation,'robust_average':verify_average,'asymptotic_profile':verify_asymptotic_profile,'polynomial_bound':verify_polynomial_bound,'treewidth_witness_profile':verify_treewidth_witness,'treewidth_vector_profile':verify_treewidth_vector,'sparse_robust_profile':verify_sparse_robust,'treewidth_density_profile':verify_treewidth_profile,'optimal_witness_coupling':verify_coupling,'multidimensional_robust':verify_multidimensional,'l2_robust':verify_l2,'smooth_robust':verify_smooth,'robust_cardinal_law':verify_robust_cardinal,'divergence_robust':verify_divergence,'learn_kernel':verify_learning,'learn_catalog':verify_learning,'robust_infinite':verify_robust_infinite,'nonrectangular_robust':verify_nonrectangular,'cover_density_profile':verify_cover_profile,'sparse_profile':verify_sparse_profile,'conditional_robust':verify_conditional,'vector_adaptive_profile':verify_vector_adaptive,'cardinal_law':verify_cardinal_law,'adaptive_profile':verify_profile,'expected_cost':verify_expected,'expected_discounted_cost':verify_expected,'infinite':verify_infinite,'dynamic':verify_dynamic,'adaptive':verify_adaptive,'topology':verify_topology,'global_capacity':verify_global,'combinatorial':verify_combinatorial,'vector':verify_vector,'hypergraph':verify_hypergraph,'robust':verify_robust,'repeated':verify_repeated,'allocation':verify_allocation,'audit':verify_audit,'temporal':verify_temporal,'capacity':verify_capacity,'sampling':verify_sampling,'catalog':verify_catalog,'screen':verify_screen}[o['kind']](o)
 
 def verify_file(path,expected_sha=None):
     path=Path(path);need(expected_sha is None or sha(path)==expected_sha,'digest mismatch');o=json_read(path);need(o['schema']=='mobs-1.0' and bool(o['jobs']),'bundle schema');r={name:verify_job(job) for name,job in o['jobs'].items()};need(same(r,o['report']),'report mismatch');return dict(jobs=len(r),certificates=sum(x['certificates'] for x in r.values()),exact=sum(x['exact'] for x in r.values()),report=r)

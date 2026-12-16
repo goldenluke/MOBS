@@ -1,0 +1,287 @@
+{
+  "version": "1.6.15",
+  "jobs": 333,
+  "previous_jobs_identical": 310,
+  "certificates": 4153,
+  "exact": 4043,
+  "tests_passed": 495,
+  "new_jobs": 23,
+  "new_certificates": 65,
+  "new_rational_exact": 38,
+  "new_algebraic": 48,
+  "new_irrational_algebraic": 20,
+  "new_job_status": {
+    "optimal": 12,
+    "interval": 8,
+    "infeasible": 3
+  },
+  "results": {
+    "l2/acute-triangle": {
+      "status": "optimal",
+      "bounds": [
+        "13/6",
+        "13/6"
+      ],
+      "exact_squared_value": "169/36",
+      "algebraic_exact": true,
+      "certificates": 7,
+      "exact": 5,
+      "algebraic_certificates": 7
+    },
+    "l2/box-boundary": {
+      "status": "interval",
+      "bounds": [
+        "1414213562373/500000000000",
+        "2828427124747/1000000000000"
+      ],
+      "exact_squared_value": "8",
+      "algebraic_exact": true,
+      "certificates": 3,
+      "exact": 0,
+      "algebraic_certificates": 3
+    },
+    "l2/budget-infeasible": {
+      "status": "infeasible",
+      "bounds": null,
+      "exact_squared_value": null,
+      "algebraic_exact": false,
+      "certificates": 1,
+      "exact": 0,
+      "algebraic_certificates": 0
+    },
+    "l2/collective-budget": {
+      "status": "infeasible",
+      "bounds": null,
+      "exact_squared_value": null,
+      "algebraic_exact": false,
+      "certificates": 3,
+      "exact": 2,
+      "algebraic_certificates": 0
+    },
+    "l2/expected-budget": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "exact_squared_value": null,
+      "algebraic_exact": false,
+      "certificates": 1,
+      "exact": 1,
+      "algebraic_certificates": 0
+    },
+    "l2/hidden-mixture": {
+      "status": "interval",
+      "bounds": [
+        "500000000000/707106781187",
+        "707106781187/1000000000000"
+      ],
+      "exact_squared_value": null,
+      "algebraic_exact": false,
+      "certificates": 1,
+      "exact": 0,
+      "algebraic_certificates": 0
+    },
+    "l2/hidden-triple": {
+      "status": "interval",
+      "bounds": [
+        "26611330988540842000000000000/12350361692759531361692747181",
+        "6310496582481234341/2928711656250000000"
+      ],
+      "exact_squared_value": null,
+      "algebraic_exact": false,
+      "certificates": 1,
+      "exact": 0,
+      "algebraic_certificates": 0
+    },
+    "l2/irrational-pair": {
+      "status": "interval",
+      "bounds": [
+        "353553390593/500000000000",
+        "707106781187/1000000000000"
+      ],
+      "exact_squared_value": "1/2",
+      "algebraic_exact": true,
+      "certificates": 3,
+      "exact": 2,
+      "algebraic_certificates": 3
+    },
+    "l2/kl-forward": {
+      "status": "optimal",
+      "bounds": [
+        "0",
+        "0"
+      ],
+      "exact_squared_value": null,
+      "algebraic_exact": false,
+      "certificates": 1,
+      "exact": 1,
+      "algebraic_certificates": 0
+    },
+    "l2/kl-reverse": {
+      "status": "interval",
+      "bounds": [
+        "742221407534343/3355443200000000",
+        "11059960846429792853321/50000000000000000000000"
+      ],
+      "exact_squared_value": null,
+      "algebraic_exact": false,
+      "certificates": 1,
+      "exact": 0,
+      "algebraic_certificates": 0
+    },
+    "l2/noisy-reveal": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "exact_squared_value": null,
+      "algebraic_exact": false,
+      "certificates": 1,
+      "exact": 1,
+      "algebraic_certificates": 0
+    },
+    "l2/nominal-reveal": {
+      "status": "optimal",
+      "bounds": [
+        "0",
+        "0"
+      ],
+      "exact_squared_value": null,
+      "algebraic_exact": false,
+      "certificates": 1,
+      "exact": 1,
+      "algebraic_certificates": 0
+    },
+    "l2/obtuse-triangle": {
+      "status": "optimal",
+      "bounds": [
+        "2",
+        "2"
+      ],
+      "exact_squared_value": "4",
+      "algebraic_exact": true,
+      "certificates": 7,
+      "exact": 5,
+      "algebraic_certificates": 7
+    },
+    "l2/persistent": {
+      "status": "optimal",
+      "bounds": [
+        "0",
+        "0"
+      ],
+      "exact_squared_value": null,
+      "algebraic_exact": false,
+      "certificates": 1,
+      "exact": 1,
+      "algebraic_certificates": 0
+    },
+    "l2/pythagorean": {
+      "status": "optimal",
+      "bounds": [
+        "5/2",
+        "5/2"
+      ],
+      "exact_squared_value": "25/4",
+      "algebraic_exact": true,
+      "certificates": 3,
+      "exact": 3,
+      "algebraic_certificates": 3
+    },
+    "l2/rectangular": {
+      "status": "optimal",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "exact_squared_value": null,
+      "algebraic_exact": false,
+      "certificates": 1,
+      "exact": 1,
+      "algebraic_certificates": 0
+    },
+    "l2/right-triangle": {
+      "status": "optimal",
+      "bounds": [
+        "5/2",
+        "5/2"
+      ],
+      "exact_squared_value": "25/4",
+      "algebraic_exact": true,
+      "certificates": 7,
+      "exact": 7,
+      "algebraic_certificates": 7
+    },
+    "l2/segment": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "exact_squared_value": null,
+      "algebraic_exact": false,
+      "certificates": 1,
+      "exact": 1,
+      "algebraic_certificates": 0
+    },
+    "l2/structural-infeasible": {
+      "status": "infeasible",
+      "bounds": null,
+      "exact_squared_value": null,
+      "algebraic_exact": false,
+      "certificates": 1,
+      "exact": 0,
+      "algebraic_certificates": 0
+    },
+    "l2/tetrahedron": {
+      "status": "interval",
+      "bounds": [
+        "108253175473/62500000000",
+        "1732050807569/1000000000000"
+      ],
+      "exact_squared_value": "3",
+      "algebraic_exact": true,
+      "certificates": 15,
+      "exact": 4,
+      "algebraic_certificates": 15
+    },
+    "l2/tv-vector": {
+      "status": "interval",
+      "bounds": [
+        "250000000000/707106781187",
+        "707106781187/2000000000000"
+      ],
+      "exact_squared_value": null,
+      "algebraic_exact": false,
+      "certificates": 1,
+      "exact": 0,
+      "algebraic_certificates": 0
+    },
+    "l2/wasserstein": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "exact_squared_value": null,
+      "algebraic_exact": false,
+      "certificates": 1,
+      "exact": 1,
+      "algebraic_certificates": 0
+    },
+    "l2/weighted-pair": {
+      "status": "interval",
+      "bounds": [
+        "471404520791/1000000000000",
+        "58925565099/125000000000"
+      ],
+      "exact_squared_value": "2/9",
+      "algebraic_exact": true,
+      "certificates": 3,
+      "exact": 2,
+      "algebraic_certificates": 3
+    }
+  }
+}

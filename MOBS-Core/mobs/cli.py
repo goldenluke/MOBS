@@ -97,7 +97,39 @@ def benchmark(out):
     jobs.update(divergence_jobs())
     from .robust_cardinal_benchmark import jobs as rc_jobs
     jobs.update(rc_jobs())
-    return publish(out,jobs,dict(protocol='abstract-reference-6.13',scope='synthetic only',python=platform.python_version(),numpy=numpy.__version__,scipy=scipy.__version__,generation_seconds=time.perf_counter()-t))
+    from .smooth_benchmark import jobs as smooth_jobs
+    jobs.update(smooth_jobs())
+    from .l2_benchmark import jobs as l2_jobs
+    jobs.update(l2_jobs())
+    from .multidimensional_benchmark import jobs as multidimensional_jobs
+    jobs.update(multidimensional_jobs())
+    from .coupling_benchmark import jobs as coupling_jobs
+    jobs.update(coupling_jobs())
+    from .treewidth_benchmark import jobs as treewidth_jobs
+    jobs.update(treewidth_jobs())
+    from .algebraic_benchmark import jobs as algebraic_jobs
+    jobs.update(algebraic_jobs())
+    from .asymptotic_benchmark import jobs as asymptotic_jobs
+    jobs.update(asymptotic_jobs())
+    from .active_learning_benchmark import jobs as active_learning_jobs
+    jobs.update(active_learning_jobs())
+    from .continuous_exploration_benchmark import jobs as continuous_jobs
+    jobs.update(continuous_jobs())
+    from .pomdp_benchmark import jobs as pomdp_jobs
+    jobs.update(pomdp_jobs())
+    from .regret_benchmark import jobs as regret_jobs
+    jobs.update(regret_jobs())
+    from .nonstationary_benchmark import jobs as nonstationary_jobs
+    jobs.update(nonstationary_jobs())
+    from .change_detection_benchmark import jobs as change_detection_jobs
+    jobs.update(change_detection_jobs())
+    from .endogenous_benchmark import jobs as endogenous_jobs
+    jobs.update(endogenous_jobs())
+    from .temporal_pomdp_benchmark import jobs as temporal_pomdp_jobs
+    jobs.update(temporal_pomdp_jobs())
+    from .tail_regret_benchmark import jobs as tail_jobs
+    jobs.update(tail_jobs())
+    return publish(out,jobs,dict(protocol='abstract-reference-6.29',scope='synthetic only',python=platform.python_version(),numpy=numpy.__version__,scipy=scipy.__version__,generation_seconds=time.perf_counter()-t))
 
 def main():
     p=argparse.ArgumentParser();s=p.add_subparsers(dest='cmd',required=True)
@@ -131,5 +163,30 @@ def main():
     from .learning import learn_kernel,learn_catalog
     from .divergence import divergence_robust
     from .robust_cardinal import robust_cardinal_law
-    doc=json_read(args.source);allowed={'robust_cardinal_law':robust_cardinal_law,'divergence_robust':divergence_robust,'learn_kernel':learn_kernel,'learn_catalog':learn_catalog,'robust_infinite':robust_infinite,'nonrectangular_robust':nonrectangular_robust,'cover_density_profile':density_profile,'sparse_profile':sparse_profile,'conditional_robust':conditional_robust,'vector_adaptive_profile':vector_adaptive_profile,'cardinal_law':cardinal_law,'adaptive_profile':adaptive_profile,'expected_cost':expected_cost,'expected_discounted_cost':expected_discounted_cost,'infinite':infinite,'dynamic':dynamic,'adaptive':adaptive,'topology':topology,'global_capacity':global_capacity,'combinatorial':optimize,'vector':vector_audit,'hypergraph':hypergraph,'robust':robust,'repeated':repeated,'allocation':allocation,'audit':engine.audit,'temporal':engine.temporal,'capacity':engine.capacity,'sampling':engine.sampling,'catalog':engine.catalog,'screen':engine.screen};jobs={name:allowed[v['kind']](**{k:x for k,x in v.items() if k!='kind'}) for name,v in doc['jobs'].items()};publish(args.out,jobs,dict(source=args.source.name,source_sha256=sha(args.source)))
+    from .smooth import smooth_robust
+    from .l2 import l2_robust
+    from .multidimensional import multidimensional_robust
+    from .coupling import optimal_witness_coupling
+    from .sparse_robust import sparse_robust_profile
+    from .treewidth_profile import treewidth_density_profile
+    from .treewidth_transfer import treewidth_witness_profile,treewidth_vector_profile
+    from .algebraic import algebraic_robust,polynomial_bound
+    from .asymptotic import robust_average,asymptotic_profile
+    from .infinite_cardinal import aggregate_policies
+    from .active_learning import active_learn,exploration_design
+    from .hidden_parametric import learn_hidden_parametric
+    from .continuous_exploration import continuous_exploration
+    from .continuous_design import continuous_experiment_design,fit_continuous_design
+    from .pomdp import fit_pomdp,pomdp_model_analysis,pomdp_order_scan,pomdp_recovery
+    from .regret import minimax_regret,discounted_regret
+    from .regret_continuous import continuous_regret
+    from .regret_bandit import symmetric_bandit_regret,continuous_symmetric_bandit,bandit_rate
+    from .nonstationary import nonstationary_regret,nonstationary_filter,nonstationary_replan,drift_windows,nonstationary_blocks,perfect_tracking
+    from .nonstationary_continuous import continuous_drift_regret
+    from .change_detection import minimax_change_detection,exchangeable_change_detection
+    from .change_nonparametric import conditional_split_test,permutation_change_scan,change_scan_power
+    from .endogenous import endogenous_game,endogenous_profile,endogenous_lockin
+    from .temporal_pomdp import fit_temporal_pomdp,temporal_pomdp_switch_scan,temporal_pomdp_recovery,temporal_pomdp_equivalence,temporal_pomdp_order_scan,temporal_bernoulli_rate
+    from .tail_regret import tail_regret,quantile_regret,discounted_quantile_regret,nonstationary_tail_regret,regret_concentration,continuous_tail_regret
+    doc=json_read(args.source);allowed={'tail_regret':tail_regret,'quantile_regret':quantile_regret,'discounted_quantile_regret':discounted_quantile_regret,'nonstationary_tail_regret':nonstationary_tail_regret,'regret_concentration':regret_concentration,'continuous_tail_regret':continuous_tail_regret,'temporal_pomdp_order_scan':temporal_pomdp_order_scan,'temporal_bernoulli_rate':temporal_bernoulli_rate,'fit_temporal_pomdp':fit_temporal_pomdp,'temporal_pomdp_switch_scan':temporal_pomdp_switch_scan,'temporal_pomdp_recovery':temporal_pomdp_recovery,'temporal_pomdp_equivalence':temporal_pomdp_equivalence,'endogenous_game':endogenous_game,'endogenous_profile':endogenous_profile,'endogenous_lockin':endogenous_lockin,'minimax_change_detection':minimax_change_detection,'exchangeable_change_detection':exchangeable_change_detection,'conditional_split_test':conditional_split_test,'permutation_change_scan':permutation_change_scan,'change_scan_power':change_scan_power,'continuous_drift_regret':continuous_drift_regret,'perfect_tracking':perfect_tracking,'nonstationary_regret':nonstationary_regret,'nonstationary_filter':nonstationary_filter,'nonstationary_replan':nonstationary_replan,'drift_windows':drift_windows,'nonstationary_blocks':nonstationary_blocks,'discounted_regret':discounted_regret,'minimax_regret':minimax_regret,'continuous_regret':continuous_regret,'symmetric_bandit_regret':symmetric_bandit_regret,'continuous_symmetric_bandit':continuous_symmetric_bandit,'bandit_regret_rate':bandit_rate,'pomdp_recovery':pomdp_recovery,'fit_pomdp':fit_pomdp,'pomdp_model_analysis':pomdp_model_analysis,'pomdp_order_scan':pomdp_order_scan,'continuous_exploration':continuous_exploration,'continuous_experiment_design':continuous_experiment_design,'fit_continuous_design':fit_continuous_design,'active_learn':active_learn,'exploration_design':exploration_design,'learn_hidden_parametric':learn_hidden_parametric,'aggregate_infinite_policies':aggregate_policies,'robust_average':robust_average,'asymptotic_profile':asymptotic_profile,'algebraic_robust':algebraic_robust,'polynomial_bound':polynomial_bound,'treewidth_witness_profile':treewidth_witness_profile,'treewidth_vector_profile':treewidth_vector_profile,'sparse_robust_profile':sparse_robust_profile,'treewidth_density_profile':treewidth_density_profile,'optimal_witness_coupling':optimal_witness_coupling,'multidimensional_robust':multidimensional_robust,'l2_robust':l2_robust,'smooth_robust':smooth_robust,'robust_cardinal_law':robust_cardinal_law,'divergence_robust':divergence_robust,'learn_kernel':learn_kernel,'learn_catalog':learn_catalog,'robust_infinite':robust_infinite,'nonrectangular_robust':nonrectangular_robust,'cover_density_profile':density_profile,'sparse_profile':sparse_profile,'conditional_robust':conditional_robust,'vector_adaptive_profile':vector_adaptive_profile,'cardinal_law':cardinal_law,'adaptive_profile':adaptive_profile,'expected_cost':expected_cost,'expected_discounted_cost':expected_discounted_cost,'infinite':infinite,'dynamic':dynamic,'adaptive':adaptive,'topology':topology,'global_capacity':global_capacity,'combinatorial':optimize,'vector':vector_audit,'hypergraph':hypergraph,'robust':robust,'repeated':repeated,'allocation':allocation,'audit':engine.audit,'temporal':engine.temporal,'capacity':engine.capacity,'sampling':engine.sampling,'catalog':engine.catalog,'screen':engine.screen};jobs={name:allowed[v['kind']](**{k:x for k,x in v.items() if k!='kind'}) for name,v in doc['jobs'].items()};publish(args.out,jobs,dict(source=args.source.name,source_sha256=sha(args.source)))
 if __name__=='__main__':main()

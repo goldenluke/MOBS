@@ -3,7 +3,7 @@ from fractions import Fraction as Q
 from functools import lru_cache
 from .protocol import need
 from .adaptive_contract import rat
-from .conditional_contract import prepare, rows, row, rebuild
+from .conditional_contract import terminal_losses,prepare, rows, row, rebuild
 from .vector_contract import value
 from .verify_expected import dot
 
@@ -108,8 +108,10 @@ def witness(spec,ts,proof):
 
 def evaluate_policy(spec,ts,a,policy,J,objective,proof=None,oracle=None):
     base=rows(ts)[0];n=len(spec['g']);kind=spec['ambiguity'];need(len(policy)==len(base),'policy coverage')
-    L=[[value(d,g,F)/s for g,F,s in zip(spec['g'],spec['facets'],spec['s'])] for d in a];V=[None]*len(base);out=[];it=iter(proof or [])
+    V=[None]*len(base);out=[];it=iter(proof or [])
+    L0=terminal_losses(spec,a)
     for h in reversed(range(len(base))):
+        L=terminal_losses(spec,a,h) if "node_loss_table" in spec else L0
         node=base[h];k=len(a) if node['stop'] else 0;p=simplex(policy[h],k+len(node['actions']))
         z=[sum(p[j]*L[j][x] for j in range(k)) if objective=='risk' else Q(0) for x in range(n)]
         for j,(name,(cost,ch)) in enumerate(node['actions'].items(),k):

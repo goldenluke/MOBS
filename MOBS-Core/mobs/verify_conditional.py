@@ -2,7 +2,7 @@
 from fractions import Fraction as Q
 from .protocol import need,canonical
 from .adaptive_contract import rat
-from .conditional_contract import prepare,master,rows,row,max_tv,tv,rebuild,admissible
+from .conditional_contract import terminal_losses,prepare,master,rows,row,max_tv,tv,rebuild,admissible
 from .vector_adaptive_contract import maxpath
 from .vector_contract import value
 from .verify_expected import evaluate,policy_values,dot
@@ -26,9 +26,10 @@ def adversary(spec,ts,a,policy,J,objective):
     """
     need(objective in ('risk','cost'),'adversary objective')
     n=len(spec['g']);ss=rows(ts);base=ss[0];need(isinstance(policy,list) and len(policy)==len(base),'policy node coverage')
-    L=[[value(d,g,F)/s for g,F,s in zip(spec['g'],spec['facets'],spec['s'])] for d in a]
     V=[None]*len(base);assignment={}
+    L0=terminal_losses(spec,a)
     for h in reversed(range(len(base))):
+        L=terminal_losses(spec,a,h) if "node_loss_table" in spec else L0
         node=base[h];p=list(map(rat,policy[h]));k=len(a) if node['stop'] else 0
         need(len(p)==k+len(node['actions']) and min(p)>=0 and sum(p)==1,'robust policy simplex')
         z=[sum(p[j]*L[j][x] for j in range(k)) if objective=='risk' else Q(0) for x in range(n)]

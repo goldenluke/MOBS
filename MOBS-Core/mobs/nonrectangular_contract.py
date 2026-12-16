@@ -3,7 +3,7 @@ from fractions import Fraction as Q
 from math import comb
 from .protocol import need,canonical
 from .adaptive_contract import rat
-from .conditional_contract import prepare,rows,row,rebuild
+from .conditional_contract import terminal_losses,prepare,rows,row,rebuild
 from .vector_contract import value
 
 
@@ -27,12 +27,13 @@ def mix(ts,t):
 def polynomials(spec,ts,a,policy,J):
     """Power coefficients of risk and cost, independently of numeric master."""
     ss=rows(ts);base=ss[0];n=len(spec['g']);need(isinstance(policy,list) and len(policy)==len(base),'policy node coverage')
-    L=[[value(d,g,F)/s for g,F,s in zip(spec['g'],spec['facets'],spec['s'])] for d in a]
     V=[None]*len(base);C=[None]*len(base)
     def add(z,p,w):
         if len(z)<len(p):z.extend([Q(0)]*(len(p)-len(z)))
         for j,v in enumerate(p):z[j]+=w*v
+    L0=terminal_losses(spec,a)
     for h in reversed(range(len(base))):
+        L=terminal_losses(spec,a,h) if "node_loss_table" in spec else L0
         node=base[h];k=len(a) if node['stop'] else 0;p=list(map(rat,policy[h]));need(len(p)==k+len(node['actions']) and min(p)>=0 and sum(p)==1,'policy simplex')
         R=[[sum(p[j]*L[j][x] for j in range(k))] for x in range(n)];K=[[Q(0)] for x in range(n)]
         for j,(name,(c,ch)) in enumerate(node['actions'].items(),k):

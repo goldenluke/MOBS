@@ -1,0 +1,142 @@
+{
+  "prior_jobs": 408,
+  "new_jobs": 15,
+  "identical_jobs": 408,
+  "identical_reports": 408,
+  "new_certificates": 22,
+  "new_exact": 19,
+  "results": {
+    "algebraic/poly-dense-gram": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "certificates": 1,
+      "exact": 1
+    },
+    "algebraic/poly-disconnected": {
+      "status": "optimal",
+      "bounds": [
+        "3/16",
+        "3/16"
+      ],
+      "certificates": 1,
+      "exact": 1
+    },
+    "algebraic/poly-irrational-maximum": {
+      "status": "interval",
+      "bounds": [
+        "413283345/1073741824",
+        "2421587/6291456"
+      ],
+      "certificates": 1,
+      "exact": 0
+    },
+    "algebraic/poly-line-variety": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "certificates": 1,
+      "exact": 1
+    },
+    "algebraic/poly-parabolic-ideal": {
+      "status": "optimal",
+      "bounds": [
+        "0",
+        "0"
+      ],
+      "certificates": 1,
+      "exact": 1
+    },
+    "algebraic/poly-quartic-square": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "certificates": 1,
+      "exact": 1
+    },
+    "algebraic/poly-three-parameters": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "certificates": 1,
+      "exact": 1
+    },
+    "algebraic/poly-triangle": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "certificates": 1,
+      "exact": 1
+    },
+    "algebraic/robust-budget-infeasible": {
+      "status": "infeasible",
+      "bounds": null,
+      "certificates": 2,
+      "exact": 0
+    },
+    "algebraic/robust-budget-tight": {
+      "status": "optimal",
+      "bounds": [
+        "0",
+        "0"
+      ],
+      "certificates": 2,
+      "exact": 2
+    },
+    "algebraic/robust-line": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "certificates": 2,
+      "exact": 2
+    },
+    "algebraic/robust-parabola": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "certificates": 2,
+      "exact": 2
+    },
+    "algebraic/robust-signed-ideal-kernel": {
+      "status": "optimal",
+      "bounds": [
+        "0",
+        "0"
+      ],
+      "certificates": 2,
+      "exact": 2
+    },
+    "algebraic/robust-triangle": {
+      "status": "optimal",
+      "bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "certificates": 2,
+      "exact": 2
+    },
+    "algebraic/robust-vector-line": {
+      "status": "optimal",
+      "bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "certificates": 2,
+      "exact": 2
+    }
+  }
+}

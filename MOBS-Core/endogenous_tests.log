@@ -1,0 +1,41 @@
+test_analytic_lockin (test_endogenous.EndogenousTests.test_analytic_lockin) ... ok
+test_bad_information (test_endogenous.EndogenousTests.test_bad_information) ... ok
+test_bad_mode (test_endogenous.EndogenousTests.test_bad_mode) ... ok
+test_bad_prior (test_endogenous.EndogenousTests.test_bad_prior) ... ok
+test_bad_summary (test_endogenous.EndogenousTests.test_bad_summary) ... ok
+test_bad_switch_off_path (test_endogenous.EndogenousTests.test_bad_switch_off_path) ... ok
+test_discount (test_endogenous.EndogenousTests.test_discount) ... ok
+test_hidden_state (test_endogenous.EndogenousTests.test_hidden_state) ... ok
+test_history_adaptivity (test_endogenous.EndogenousTests.test_history_adaptivity) ... ok
+test_infeasible_budget (test_endogenous.EndogenousTests.test_infeasible_budget) ... ok
+test_interrupted_bounds (test_endogenous.EndogenousTests.test_interrupted_bounds) ... ok
+test_invalid_initial (test_endogenous.EndogenousTests.test_invalid_initial) ... ok
+test_lockin_discount (test_endogenous.EndogenousTests.test_lockin_discount) ... ok
+test_lockin_oblivious (test_endogenous.EndogenousTests.test_lockin_oblivious) ... ok
+test_lockin_post (test_endogenous.EndogenousTests.test_lockin_post) ... ok
+test_lockin_pre (test_endogenous.EndogenousTests.test_lockin_pre) ... ok
+test_missing_branch (test_endogenous.EndogenousTests.test_missing_branch) ... ok
+test_oblivious (test_endogenous.EndogenousTests.test_oblivious) ... ok
+test_oblivious_policy_regret (test_endogenous.EndogenousTests.test_oblivious_policy_regret) ... ok
+test_oblivious_state (test_endogenous.EndogenousTests.test_oblivious_state) ... ok
+test_one_step_exhaustive (test_endogenous.EndogenousTests.test_one_step_exhaustive) ... ok
+test_plan_limit (test_endogenous.EndogenousTests.test_plan_limit) ... ok
+test_post (test_endogenous.EndogenousTests.test_post) ... ok
+test_post_policy_regret (test_endogenous.EndogenousTests.test_post_policy_regret) ... ok
+test_pre (test_endogenous.EndogenousTests.test_pre) ... ok
+test_pre_policy_regret (test_endogenous.EndogenousTests.test_pre_policy_regret) ... ok
+test_profile (test_endogenous.EndogenousTests.test_profile) ... ok
+test_profile_missing_subset (test_endogenous.EndogenousTests.test_profile_missing_subset) ... ok
+test_serialization (test_endogenous.EndogenousTests.test_serialization) ... ok
+test_signed_oracle (test_endogenous.EndogenousTests.test_signed_oracle) ... ok
+test_state_budget (test_endogenous.EndogenousTests.test_state_budget) ... ok
+test_state_info_signed (test_endogenous.EndogenousTests.test_state_info_signed) ... ok
+test_state_information (test_endogenous.EndogenousTests.test_state_information) ... ok
+test_two_step_exhaustive (test_endogenous.EndogenousTests.test_two_step_exhaustive) ... ok
+test_variation (test_endogenous.EndogenousTests.test_variation) ... ok
+test_zero_learner_budget (test_endogenous.EndogenousTests.test_zero_learner_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.770s
+
+OK
