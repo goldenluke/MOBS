@@ -1,0 +1,112 @@
+{
+  "base_release": "1.6.54",
+  "base_zip_sha256": "bef70fb08ae2532dd0b06519408de3f99c42cdfc3f15e2b68f25cd97bd1ef866",
+  "csv_example": {
+    "certificates": 7,
+    "exact": 7,
+    "jobs": 1,
+    "status": "passed"
+  },
+  "environment": {
+    "dependencies": {
+      "native_z3": "4.13.3.0",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "setuptools": "82.0.1",
+      "sympy": "1.14.0"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "pythonhashseed": 0,
+    "thread_limits": {
+      "MKL_NUM_THREADS": 1,
+      "OMP_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1
+    }
+  },
+  "examples": {
+    "certificates": 2202,
+    "exact": 2112,
+    "files": 61,
+    "jobs": 346,
+    "seconds_sum": 349.377,
+    "status": "passed"
+  },
+  "limitations": [
+    "Reproduction of existing certificates, not independent mathematical or clinical validation.",
+    "Historical algebraic routes use native Z3; CAD uses SymPy.",
+    "Full regression executed in two disjoint unittest runs, not a single combined run.",
+    "CLI examples and portable jobs are replay evidence, not additional reference jobs.",
+    "No new mathematical contracts. No full formalization in Lean.",
+    "The archive hash is reported separately; no signature or authenticity claim.",
+    "For the --zip option pass the absolute extracted root; a literal dot path triggers ZIP root name mismatch. Static audit without --zip accepts dot."
+  ],
+  "orchestrator_smoke": {
+    "fixture_jobs": 1,
+    "scope": "Reduced fixture; full release checks executed as separate commands",
+    "status": "passed"
+  },
+  "portable_verification": {
+    "certificates": 31,
+    "exact": 29,
+    "jobs": 25,
+    "python_no_site": true,
+    "status": "passed"
+  },
+  "preserved_historical_reports": {
+    "previous_partial_test_log": "tests_partial_1.6.54.log",
+    "stale_1.6.53_reports": [
+      "verification_assembled_1.6.53.json",
+      "wheel_verification_assembled_1.6.53.json"
+    ]
+  },
+  "purpose": "Consolidation; no new mathematical jobs",
+  "reference": {
+    "certificates": 10089,
+    "exact": 9729,
+    "jobs": 1373,
+    "kinds": 247,
+    "preserved_byte_for_byte": true,
+    "sha256": "da293bfdc35d5d9aa00a4e67d619ecd33cbf350488c110f50a2d0471c0b458a2"
+  },
+  "release": "1.6.55",
+  "source_verification": {
+    "certificates": 10089,
+    "exact": 9729,
+    "jobs": 1373,
+    "sha256": "b05acb5fbf39f669ef805da0793091e9222c9192f570a7b10f85084dec14341e",
+    "status": "passed"
+  },
+  "source_wheel_reports_byte_equal": true,
+  "tests": {
+    "failed": 0,
+    "historical": {
+      "count": 2241,
+      "seconds": 426.387,
+      "status": "passed"
+    },
+    "new_release_audit": {
+      "count": 35,
+      "seconds": 0.04,
+      "status": "passed"
+    },
+    "skipped": 0,
+    "total_passed": 2276
+  },
+  "wheel": {
+    "python_modules": 230,
+    "sha256": "53602a08eba6c459ace30e0ed09f1cd9a969fe608c10cdb4a92dd7dd3dac684c",
+    "version": "1.6.55"
+  },
+  "wheel_origin": [
+    "/mnt/data/MOBS-Core-1.6.55/dist/mobs_minimax-1.6.55-py3-none-any.whl/mobs/__init__.py",
+    "1.6.55"
+  ],
+  "wheel_verification": {
+    "certificates": 10089,
+    "exact": 9729,
+    "jobs": 1373,
+    "sha256": "b05acb5fbf39f669ef805da0793091e9222c9192f570a7b10f85084dec14341e",
+    "status": "passed"
+  }
+}

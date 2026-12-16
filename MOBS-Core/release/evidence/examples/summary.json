@@ -1,0 +1,490 @@
+{
+  "active_learning.json": {
+    "certificates": 33,
+    "exact": 33,
+    "jobs": 4,
+    "returncode": 0,
+    "seconds": 66.776,
+    "status": "passed"
+  },
+  "adaptive.json": {
+    "certificates": 2,
+    "exact": 2,
+    "jobs": 1,
+    "returncode": 0,
+    "seconds": 1.789,
+    "status": "passed"
+  },
+  "adaptive_profile.json": {
+    "certificates": 30,
+    "exact": 30,
+    "jobs": 1,
+    "returncode": 0,
+    "seconds": 2.639,
+    "status": "passed"
+  },
+  "algebraic.json": {
+    "certificates": 6,
+    "exact": 6,
+    "jobs": 4,
+    "returncode": 0,
+    "seconds": 2.802,
+    "status": "passed"
+  },
+  "asymptotic.json": {
+    "certificates": 11,
+    "exact": 11,
+    "jobs": 3,
+    "returncode": 0,
+    "seconds": 3.13,
+    "status": "passed"
+  },
+  "automatic_algebraic.json": {
+    "certificates": 19,
+    "exact": 18,
+    "jobs": 9,
+    "returncode": 0,
+    "seconds": 13.532,
+    "status": "passed"
+  },
+  "cad.json": {
+    "certificates": 11,
+    "exact": 10,
+    "jobs": 10,
+    "returncode": 0,
+    "seconds": 6.295,
+    "status": "passed"
+  },
+  "cardinal_law.json": {
+    "certificates": 172,
+    "exact": 159,
+    "jobs": 4,
+    "returncode": 0,
+    "seconds": 11.197,
+    "status": "passed"
+  },
+  "causal_factor.json": {
+    "certificates": 24,
+    "exact": 21,
+    "jobs": 11,
+    "returncode": 0,
+    "seconds": 1.609,
+    "status": "passed"
+  },
+  "change_detection.json": {
+    "certificates": 12,
+    "exact": 12,
+    "jobs": 5,
+    "returncode": 0,
+    "seconds": 1.672,
+    "status": "passed"
+  },
+  "combinatorial.json": {
+    "certificates": 12,
+    "exact": 12,
+    "jobs": 2,
+    "returncode": 0,
+    "seconds": 1.521,
+    "status": "passed"
+  },
+  "conditional.json": {
+    "certificates": 24,
+    "exact": 21,
+    "jobs": 4,
+    "returncode": 0,
+    "seconds": 2.023,
+    "status": "passed"
+  },
+  "continuous_exploration.json": {
+    "certificates": 7,
+    "exact": 6,
+    "jobs": 5,
+    "returncode": 0,
+    "seconds": 3.264,
+    "status": "passed"
+  },
+  "controller_synthesis.json": {
+    "certificates": 23,
+    "exact": 21,
+    "jobs": 9,
+    "returncode": 0,
+    "seconds": 1.879,
+    "status": "passed"
+  },
+  "counterfactual.json": {
+    "certificates": 23,
+    "exact": 23,
+    "jobs": 8,
+    "returncode": 0,
+    "seconds": 2.27,
+    "status": "passed"
+  },
+  "coupling.json": {
+    "certificates": 20,
+    "exact": 20,
+    "jobs": 1,
+    "returncode": 0,
+    "seconds": 2.472,
+    "status": "passed"
+  },
+  "cvar.json": {
+    "certificates": 13,
+    "exact": 11,
+    "jobs": 6,
+    "returncode": 0,
+    "seconds": 6.499,
+    "status": "passed"
+  },
+  "divergence.json": {
+    "certificates": 24,
+    "exact": 21,
+    "jobs": 4,
+    "returncode": 0,
+    "seconds": 2.875,
+    "status": "passed"
+  },
+  "dynamic.json": {
+    "certificates": 4,
+    "exact": 4,
+    "jobs": 3,
+    "returncode": 0,
+    "seconds": 1.729,
+    "status": "passed"
+  },
+  "dynamic_causal.json": {
+    "certificates": 28,
+    "exact": 23,
+    "jobs": 10,
+    "returncode": 0,
+    "seconds": 2.495,
+    "status": "passed"
+  },
+  "endogenous.json": {
+    "certificates": 10,
+    "exact": 10,
+    "jobs": 4,
+    "returncode": 0,
+    "seconds": 2.087,
+    "status": "passed"
+  },
+  "endogenous_tail.json": {
+    "certificates": 21,
+    "exact": 20,
+    "jobs": 8,
+    "returncode": 0,
+    "seconds": 2.331,
+    "status": "passed"
+  },
+  "exact_real.json": {
+    "certificates": 24,
+    "exact": 23,
+    "jobs": 10,
+    "returncode": 0,
+    "seconds": 3.124,
+    "status": "passed"
+  },
+  "expected_cost.json": {
+    "certificates": 2,
+    "exact": 2,
+    "jobs": 2,
+    "returncode": 0,
+    "seconds": 2.308,
+    "status": "passed"
+  },
+  "global_average.json": {
+    "certificates": 51,
+    "exact": 47,
+    "jobs": 9,
+    "returncode": 0,
+    "seconds": 2.829,
+    "status": "passed"
+  },
+  "global_capacity.json": {
+    "certificates": 56,
+    "exact": 56,
+    "jobs": 2,
+    "returncode": 0,
+    "seconds": 2.524,
+    "status": "passed"
+  },
+  "infeasibility.json": {
+    "certificates": 20,
+    "exact": 19,
+    "jobs": 14,
+    "returncode": 0,
+    "seconds": 7.798,
+    "status": "passed"
+  },
+  "infinite.json": {
+    "certificates": 1,
+    "exact": 1,
+    "jobs": 1,
+    "returncode": 0,
+    "seconds": 2.481,
+    "status": "passed"
+  },
+  "infinite_endogenous.json": {
+    "certificates": 233,
+    "exact": 233,
+    "jobs": 9,
+    "returncode": 0,
+    "seconds": 2.846,
+    "status": "passed"
+  },
+  "iteration.json": {
+    "certificates": 42,
+    "exact": 42,
+    "jobs": 3,
+    "returncode": 0,
+    "seconds": 1.73,
+    "status": "passed"
+  },
+  "jobs.json": {
+    "certificates": 14,
+    "exact": 14,
+    "jobs": 3,
+    "returncode": 0,
+    "seconds": 1.775,
+    "status": "passed"
+  },
+  "joint_cvar.json": {
+    "certificates": 14,
+    "exact": 13,
+    "jobs": 9,
+    "returncode": 0,
+    "seconds": 2.313,
+    "status": "passed"
+  },
+  "joint_structural.json": {
+    "certificates": 51,
+    "exact": 46,
+    "jobs": 9,
+    "returncode": 0,
+    "seconds": 5.531,
+    "status": "passed"
+  },
+  "l2.json": {
+    "certificates": 11,
+    "exact": 7,
+    "jobs": 3,
+    "returncode": 0,
+    "seconds": 1.682,
+    "status": "passed"
+  },
+  "learning.json": {
+    "certificates": 6,
+    "exact": 6,
+    "jobs": 2,
+    "returncode": 0,
+    "seconds": 1.596,
+    "status": "passed"
+  },
+  "multidimensional.json": {
+    "certificates": 12,
+    "exact": 11,
+    "jobs": 4,
+    "returncode": 0,
+    "seconds": 1.972,
+    "status": "passed"
+  },
+  "nested_cvar.json": {
+    "certificates": 16,
+    "exact": 16,
+    "jobs": 9,
+    "returncode": 0,
+    "seconds": 2.387,
+    "status": "passed"
+  },
+  "nonrectangular.json": {
+    "certificates": 4,
+    "exact": 3,
+    "jobs": 2,
+    "returncode": 0,
+    "seconds": 1.526,
+    "status": "passed"
+  },
+  "nonstationary.json": {
+    "certificates": 10,
+    "exact": 8,
+    "jobs": 5,
+    "returncode": 0,
+    "seconds": 1.876,
+    "status": "passed"
+  },
+  "partial_cad.json": {
+    "certificates": 10,
+    "exact": 9,
+    "jobs": 10,
+    "returncode": 0,
+    "seconds": 7.523,
+    "status": "passed"
+  },
+  "policy_parameter.json": {
+    "certificates": 47,
+    "exact": 47,
+    "jobs": 11,
+    "returncode": 0,
+    "seconds": 47.637,
+    "status": "passed"
+  },
+  "polynomial_average.json": {
+    "certificates": 11,
+    "exact": 10,
+    "jobs": 11,
+    "returncode": 0,
+    "seconds": 23.324,
+    "status": "passed"
+  },
+  "pomdp.json": {
+    "certificates": 8,
+    "exact": 7,
+    "jobs": 4,
+    "returncode": 0,
+    "seconds": 2.836,
+    "status": "passed"
+  },
+  "random_comparator.json": {
+    "certificates": 312,
+    "exact": 309,
+    "jobs": 8,
+    "returncode": 0,
+    "seconds": 2.882,
+    "status": "passed"
+  },
+  "rational_kernel.json": {
+    "certificates": 18,
+    "exact": 15,
+    "jobs": 11,
+    "returncode": 0,
+    "seconds": 25.586,
+    "status": "passed"
+  },
+  "reactive_history.json": {
+    "certificates": 26,
+    "exact": 25,
+    "jobs": 11,
+    "returncode": 0,
+    "seconds": 2.678,
+    "status": "passed"
+  },
+  "regret.json": {
+    "certificates": 8,
+    "exact": 4,
+    "jobs": 5,
+    "returncode": 0,
+    "seconds": 2.232,
+    "status": "passed"
+  },
+  "robust_cardinal.json": {
+    "certificates": 2,
+    "exact": 2,
+    "jobs": 1,
+    "returncode": 0,
+    "seconds": 1.622,
+    "status": "passed"
+  },
+  "robust_infinite.json": {
+    "certificates": 1,
+    "exact": 1,
+    "jobs": 1,
+    "returncode": 0,
+    "seconds": 2.134,
+    "status": "passed"
+  },
+  "smooth.json": {
+    "certificates": 6,
+    "exact": 6,
+    "jobs": 2,
+    "returncode": 0,
+    "seconds": 2.479,
+    "status": "passed"
+  },
+  "sparse_profile.json": {
+    "certificates": 41,
+    "exact": 41,
+    "jobs": 2,
+    "returncode": 0,
+    "seconds": 1.875,
+    "status": "passed"
+  },
+  "structural_multiworld.json": {
+    "certificates": 104,
+    "exact": 100,
+    "jobs": 10,
+    "returncode": 0,
+    "seconds": 4.609,
+    "status": "passed"
+  },
+  "tail_regret.json": {
+    "certificates": 28,
+    "exact": 26,
+    "jobs": 7,
+    "returncode": 0,
+    "seconds": 2.223,
+    "status": "passed"
+  },
+  "temporal_pomdp.json": {
+    "certificates": 9,
+    "exact": 8,
+    "jobs": 5,
+    "returncode": 0,
+    "seconds": 1.275,
+    "status": "passed"
+  },
+  "temporal_structural.json": {
+    "certificates": 55,
+    "exact": 51,
+    "jobs": 11,
+    "returncode": 0,
+    "seconds": 7.809,
+    "status": "passed"
+  },
+  "topology.json": {
+    "certificates": 7,
+    "exact": 7,
+    "jobs": 1,
+    "returncode": 0,
+    "seconds": 1.424,
+    "status": "passed"
+  },
+  "treewidth.json": {
+    "certificates": 222,
+    "exact": 222,
+    "jobs": 3,
+    "returncode": 0,
+    "seconds": 2.94,
+    "status": "passed"
+  },
+  "undiscounted.json": {
+    "certificates": 17,
+    "exact": 9,
+    "jobs": 8,
+    "returncode": 0,
+    "seconds": 2.977,
+    "status": "passed"
+  },
+  "unlimited_comparator.json": {
+    "certificates": 26,
+    "exact": 24,
+    "jobs": 9,
+    "returncode": 0,
+    "seconds": 2.23,
+    "status": "passed"
+  },
+  "vector.json": {
+    "certificates": 22,
+    "exact": 22,
+    "jobs": 2,
+    "returncode": 0,
+    "seconds": 1.521,
+    "status": "passed"
+  },
+  "vector_adaptive.json": {
+    "certificates": 126,
+    "exact": 126,
+    "jobs": 1,
+    "returncode": 0,
+    "seconds": 10.377,
+    "status": "passed"
+  }
+}

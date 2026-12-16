@@ -37,9 +37,9 @@ def reorder(raw,ordering):
         order[start+i:start+j]=sorted(order[start+i:start+j],key=key);i=j
     return order,qs
 
-def run(raw,strategy='zero_first',pruning=True,ordering='input'):
+def run(raw,strategy='zero_first',pruning=True,ordering='input',_factory=CAD):
     settings(strategy,pruning,ordering);order,qs=reorder(raw,ordering)
-    d=raw['dimension'];free=len(raw['free_variables']);cad=CAD(d,order,options(raw['limits']))
+    d=raw['dimension'];free=len(raw['free_variables']);cad=_factory(d,order,options(raw['limits']))
     stats=dict(stacks=0,planned_children=0,visited_children=0,skipped_siblings=0,constant_fibres=0,terminal_evaluations=0,atom_evaluations=0)
     def combine(op,vs):
         if op=='and':return False if False in vs else True if all(v is True for v in vs) else None
@@ -96,12 +96,16 @@ def run(raw,strategy='zero_first',pruning=True,ordering='input'):
             if v is not None:
                 stats['constant_fibres']+=1;nodes.append(dict(parent=parent,level=k,reason='constant',truth=v));return v
         roots=set();polys=levels[k]
-        for p in polys:
-            r=cad._roots(p,base)
-            if r is None:cad.nullifications+=1
-            else:
-                roots.update(r);cad.degree_drops+=int(cad.specialized(p,base).degree()<cad.s.Poly(p,cad.x[k]).degree())
-        roots=sorted(roots,key=cmp_to_key(cad.compare));indices=list(range(2*len(roots)+1))
+        reduced=k==d-1 and hasattr(cad,'equational_roots')
+        if reduced:
+            roots=cad.equational_roots(base)
+        else:
+            for p in polys:
+                r=cad._roots(p,base)
+                if r is None:cad.nullifications+=1
+                else:
+                    roots.update(r);cad.degree_drops+=int(cad.specialized(p,base).degree()<cad.s.Poly(p,cad.x[k]).degree())
+        roots=sorted(roots,key=cmp_to_key(cad.compare));indices=list(range(1,2*len(roots),2)) if reduced else list(range(2*len(roots)+1))
         def sample(i):
             if i%2:return roots[i//2]
             j=i//2;return cad.between(roots[j-1] if j else None,roots[j] if j<len(roots) else None)
@@ -114,12 +118,14 @@ def run(raw,strategy='zero_first',pruning=True,ordering='input'):
                 indices.sort(key=lambda i:(i!=zero,not i%2,i))
         stats['stacks']+=1;stats['planned_children']+=len(indices)
         node=dict(parent=parent,level=k,reason='stack',roots=[encode(r) for r in roots],visited=[],truth=None);nodes.append(node)
+        if reduced:node.update(reason='equational_sections',outside_truth=qs[k-free]=='forall',omitted_sectors=len(roots)+1)
         seen=set();values=[]
         for i in indices:
             cad.tick()
             if len(cad.cells)>=cad.limits['max_cells']:raise CADLimit('cell cap')
             c=sample(i);coords=base+(c,);sg=tuple(cad._sign(p,coords) for p in polys)
-            need(sg not in seen,'partial CAD signatures not distinct');seen.add(sg)
+            if not reduced:need(sg not in seen,'partial CAD signatures not distinct')
+            seen.add(sg)
             idx=len(cad.cells);cell=dict(parent=parent,level=k+1,index=i,section=bool(i%2),sample=encode(c),signs=list(sg),truth=None);cad.cells.append(cell);cad.stack_count[k]+=1;stats['visited_children']+=1;node['visited'].append(i)
             ans=walk(coords,signs+sg,idx);cell['truth']=ans;values.append(ans)
             if k+1==free:cad.free_cells.append((signs+sg,ans,coords))
@@ -142,9 +148,9 @@ def run(raw,strategy='zero_first',pruning=True,ordering='input'):
     except CADLimit as exc:
         return dict(status='unknown',reason=str(exc),truth=None,formula=None,free_variables=raw['free_variables'],statistics=stats,work=cad.work,certificates=1,exact=0),None,None
 
-def endpoint(raw,sense,**opts):
+def endpoint(raw,sense,_runner=run,**opts):
     need(sense in ('min','max') and len(raw['free_variables'])==1,'endpoint contract')
-    r,c,C=run(raw,**opts);out=dict(status='unknown',sense=sense,value=None,attainment='undetermined',certificates=1,exact=0,elimination=r)
+    r,c,C=_runner(raw,**opts);out=dict(status='unknown',sense=sense,value=None,attainment='undetermined',certificates=1,exact=0,elimination=r)
     if C is None:return out|{'reason':r['reason']},c
     fc=C.free_cells;ids=[i for i,(_,v,_) in enumerate(fc) if v]
     if not ids:return out|dict(status='infeasible',exact=1),c

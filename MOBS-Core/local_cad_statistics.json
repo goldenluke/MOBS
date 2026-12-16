@@ -1,0 +1,52 @@
+{
+  "version": "1.6.57",
+  "reference": {
+    "jobs": 1462,
+    "certificates": 10190,
+    "exact": 9824,
+    "kinds": 256
+  },
+  "extension": {
+    "jobs": 47,
+    "certificates": 53,
+    "exact": 50,
+    "kinds": 5
+  },
+  "inherited_jobs_preserved": 1415,
+  "source_verified": {
+    "jobs": 1462,
+    "certificates": 10190,
+    "exact": 9824
+  },
+  "wheel_verified": {
+    "jobs": 1462,
+    "certificates": 10190,
+    "exact": 9824
+  },
+  "source_wheel_byte_equal": true,
+  "tests": {
+    "historical_passed_in_1.6.56": 2320,
+    "new_passed_in_1.6.57": 63,
+    "cad_regression_passed_in_1.6.57_including_new": 189,
+    "historical_cad_retested": 126,
+    "accumulated_distinct_passed": 2383,
+    "full_historical_regression_this_release": false
+  },
+  "examples": {
+    "files": 1,
+    "jobs": 11,
+    "certificates": 17,
+    "exact": 16
+  },
+  "comparison": {
+    "completed_agreements": 26,
+    "baseline_unknown_local_conclusive": 1,
+    "baseline_cells": 397,
+    "local_cells": 500,
+    "baseline_projection": 120,
+    "local_projection": 120,
+    "baseline_seconds": 2.965076,
+    "local_seconds": 5.606085,
+    "scope": "reported cells of completed decomposition(s), including final one-dimensional endpoint; not discarded EC attempts"
+  }
+}

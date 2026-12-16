@@ -1,0 +1,51 @@
+test_all_unknown (test_adaptive_cad.AdaptiveCAD.test_all_unknown) ... ok
+test_attempt_cap (test_adaptive_cad.AdaptiveCAD.test_attempt_cap) ... ok
+test_budget_bounds (test_adaptive_cad.AdaptiveCAD.test_budget_bounds) ... ok
+test_circle (test_adaptive_cad.AdaptiveCAD.test_circle) ... ok
+test_collective (test_adaptive_cad.AdaptiveCAD.test_collective) ... ok
+test_empty (test_adaptive_cad.AdaptiveCAD.test_empty) ... ok
+test_equational (test_adaptive_cad.AdaptiveCAD.test_equational) ... ok
+test_escalation (test_adaptive_cad.AdaptiveCAD.test_escalation) ... ok
+test_exists_forall_false (test_adaptive_cad.AdaptiveCAD.test_exists_forall_false) ... ok
+test_features (test_adaptive_cad.AdaptiveCAD.test_features) ... ok
+test_feedback_cells (test_adaptive_cad.AdaptiveCAD.test_feedback_cells) ... ok
+test_feedback_projection (test_adaptive_cad.AdaptiveCAD.test_feedback_projection) ... ok
+test_forced (test_adaptive_cad.AdaptiveCAD.test_forced) ... ok
+test_free_order (test_adaptive_cad.AdaptiveCAD.test_free_order) ... ok
+test_full_fallback (test_adaptive_cad.AdaptiveCAD.test_full_fallback) ... ok
+test_guarded (test_adaptive_cad.AdaptiveCAD.test_guarded) ... ok
+test_infinity (test_adaptive_cad.AdaptiveCAD.test_infinity) ... ok
+test_integral (test_adaptive_cad.AdaptiveCAD.test_integral) ... ok
+test_invalid_attempt (test_adaptive_cad.AdaptiveCAD.test_invalid_attempt) ... ok
+test_invalid_budget (test_adaptive_cad.AdaptiveCAD.test_invalid_budget) ... ok
+test_invalid_fallback (test_adaptive_cad.AdaptiveCAD.test_invalid_fallback) ... ok
+test_invalid_route (test_adaptive_cad.AdaptiveCAD.test_invalid_route) ... ok
+test_lazy (test_adaptive_cad.AdaptiveCAD.test_lazy) ... ok
+test_local (test_adaptive_cad.AdaptiveCAD.test_local) ... ok
+test_local_fallback (test_adaptive_cad.AdaptiveCAD.test_local_fallback) ... ok
+test_no_eq (test_adaptive_cad.AdaptiveCAD.test_no_eq) ... ok
+test_no_z3 (test_adaptive_cad.AdaptiveCAD.test_no_z3) ... ok
+test_nul (test_adaptive_cad.AdaptiveCAD.test_nul) ... ok
+test_open (test_adaptive_cad.AdaptiveCAD.test_open) ... ok
+test_partial (test_adaptive_cad.AdaptiveCAD.test_partial) ... ok
+test_profile (test_adaptive_cad.AdaptiveCAD.test_profile) ... ok
+test_quantified_optimum (test_adaptive_cad.AdaptiveCAD.test_quantified_optimum) ... ok
+test_replay (test_adaptive_cad.AdaptiveCAD.test_replay) ... ok
+test_route_duplicates (test_adaptive_cad.AdaptiveCAD.test_route_duplicates) ... ok
+test_sparse (test_adaptive_cad.AdaptiveCAD.test_sparse) ... ok
+test_tamper_formula (test_adaptive_cad.AdaptiveCAD.test_tamper_formula) ... ok
+test_tamper_model (test_adaptive_cad.AdaptiveCAD.test_tamper_model) ... ok
+test_tamper_proof (test_adaptive_cad.AdaptiveCAD.test_tamper_proof) ... ok
+test_tamper_route (test_adaptive_cad.AdaptiveCAD.test_tamper_route) ... ok
+test_tamper_trace (test_adaptive_cad.AdaptiveCAD.test_tamper_trace) ... ok
+test_tamper_unknown (test_adaptive_cad.AdaptiveCAD.test_tamper_unknown) ... ok
+test_three_blocks (test_adaptive_cad.AdaptiveCAD.test_three_blocks) ... ok
+test_tower (test_adaptive_cad.AdaptiveCAD.test_tower) ... ok
+test_unbounded (test_adaptive_cad.AdaptiveCAD.test_unbounded) ... ok
+test_universal_false (test_adaptive_cad.AdaptiveCAD.test_universal_false) ... ok
+test_universal_true (test_adaptive_cad.AdaptiveCAD.test_universal_true) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 5.275s
+
+OK

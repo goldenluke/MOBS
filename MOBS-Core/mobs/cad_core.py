@@ -80,8 +80,8 @@ class CAD:
                 e=s.Matrix(rows).det(method='domain-ge')
             self.add(e)
             if e!=0 and not e.free_symbols:break # gcd degree cannot exceed this index
-    def project(self):
-        for k in range(self.n-1,-1,-1):
+    def project(self,top=None):
+        for k in range(self.n-1 if top is None else top,-1,-1):
             self.closure(k)
             if k==0:continue
             polys=self.ordered(k);tr=[self.truncations(p,k) for p in polys];seen=set()

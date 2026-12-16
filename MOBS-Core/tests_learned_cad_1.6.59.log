@@ -1,0 +1,48 @@
+test_boolean_cost (test_learned_cad.TestLearning.test_boolean_cost) ... ok
+test_budget_mismatch (test_learned_cad.TestLearning.test_budget_mismatch) ... ok
+test_canonical_training (test_learned_cad.TestLearning.test_canonical_training) ... ok
+test_cold_start (test_learned_cad.TestLearning.test_cold_start) ... ok
+test_collect (test_learned_cad.TestLearning.test_collect) ... ok
+test_configuration_mismatch (test_learned_cad.TestLearning.test_configuration_mismatch) ... ok
+test_distance (test_learned_cad.TestLearning.test_distance) ... ok
+test_duplicate (test_learned_cad.TestLearning.test_duplicate) ... ok
+test_empty_model (test_learned_cad.TestLearning.test_empty_model) ... ok
+test_extra_field (test_learned_cad.TestLearning.test_extra_field) ... ok
+test_failure_penalty (test_learned_cad.TestLearning.test_failure_penalty) ... ok
+test_fallback (test_learned_cad.TestLearning.test_fallback) ... ok
+test_frozen_hash (test_learned_cad.TestLearning.test_frozen_hash) ... ok
+test_historical_training (test_learned_cad.TestLearning.test_historical_training) ... ok
+test_incomplete_limits (test_learned_cad.TestLearning.test_incomplete_limits) ... ok
+test_inconsistent_group (test_learned_cad.TestLearning.test_inconsistent_group) ... ok
+test_invalid_metric (test_learned_cad.TestLearning.test_invalid_metric) ... ok
+test_invalid_solved (test_learned_cad.TestLearning.test_invalid_solved) ... ok
+test_invalid_vector (test_learned_cad.TestLearning.test_invalid_vector) ... ok
+test_irrational_optimization (test_learned_cad.TestLearning.test_irrational_optimization) ... ok
+test_missing_route (test_learned_cad.TestLearning.test_missing_route) ... ok
+test_negative_cost (test_learned_cad.TestLearning.test_negative_cost) ... ok
+test_no_z3 (test_learned_cad.TestLearning.test_no_z3) ... ok
+test_noncanonical (test_learned_cad.TestLearning.test_noncanonical) ... ok
+test_ood_abstention (test_learned_cad.TestLearning.test_ood_abstention) ... ok
+test_ordered_override (test_learned_cad.TestLearning.test_ordered_override) ... ok
+test_preferred_each (test_learned_cad.TestLearning.test_preferred_each) ... ok
+test_profile (test_learned_cad.TestLearning.test_profile) ... ok
+test_quantified_optimization (test_learned_cad.TestLearning.test_quantified_optimization) ... ok
+test_serialization (test_learned_cad.TestLearning.test_serialization) ... ok
+test_subset_routes (test_learned_cad.TestLearning.test_subset_routes) ... ok
+test_success_bounds (test_learned_cad.TestLearning.test_success_bounds) ... ok
+test_tampered_proof (test_learned_cad.TestLearning.test_tampered_proof) ... ok
+test_tampered_rank (test_learned_cad.TestLearning.test_tampered_rank) ... ok
+test_tampered_snapshot (test_learned_cad.TestLearning.test_tampered_snapshot) ... ok
+test_tampered_truth (test_learned_cad.TestLearning.test_tampered_truth) ... ok
+test_task_mismatch (test_learned_cad.TestLearning.test_task_mismatch) ... ok
+test_unknown (test_learned_cad.TestLearning.test_unknown) ... ok
+test_update (test_learned_cad.TestLearning.test_update) ... ok
+test_update_failed_attempt (test_learned_cad.TestLearning.test_update_failed_attempt) ... ok
+test_update_wrong_cost_count (test_learned_cad.TestLearning.test_update_wrong_cost_count) ... ok
+test_update_wrong_snapshot (test_learned_cad.TestLearning.test_update_wrong_snapshot) ... ok
+test_wrong_schema (test_learned_cad.TestLearning.test_wrong_schema) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 2.127s
+
+OK

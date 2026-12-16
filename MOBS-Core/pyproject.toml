@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "mobs-minimax"
-version = "1.6.54"
+version = "1.6.59"
 description = "Research toolkit for finite minimax obstruction, recovery, and representational capacity"
 requires-python = ">=3.11"
 dependencies = ["numpy==2.3.5", "scipy==1.17.0"]

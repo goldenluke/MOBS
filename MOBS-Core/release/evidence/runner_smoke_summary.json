@@ -1,0 +1,101 @@
+{
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "setuptools": "82.0.1",
+    "sympy": "1.14.0",
+    "z3-solver": null
+  },
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "reference_sha256": "84de88faf5ce1c148d20d830e52591f164291f17d181284d777877cd862fe1b3",
+  "source_wheel_reference_equal": true,
+  "steps": {
+    "examples": {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "/tmp/mobs55/runner-smoke/release/run_examples.py",
+        "--root",
+        "/tmp/mobs55/runner-smoke",
+        "--out",
+        "/tmp/mobs55/runner-smoke-out/examples"
+      ],
+      "returncode": 0,
+      "seconds": 3.174,
+      "status": "passed"
+    },
+    "portable": {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-S",
+        "-m",
+        "mobs.verify",
+        "/tmp/mobs55/runner-smoke/infeasibility_portable.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.266,
+      "status": "passed"
+    },
+    "source": {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "mobs.verify",
+        "/tmp/mobs55/runner-smoke/reference.json"
+      ],
+      "returncode": 0,
+      "seconds": 1.571,
+      "status": "passed"
+    },
+    "static_audit": {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "mobs.release_audit",
+        "/tmp/mobs55/runner-smoke"
+      ],
+      "returncode": 0,
+      "seconds": 0.968,
+      "status": "passed"
+    },
+    "tests": {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "seconds": 0.844,
+      "status": "passed"
+    },
+    "wheel": {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "mobs.verify",
+        "/tmp/mobs55/runner-smoke/reference.json"
+      ],
+      "returncode": 0,
+      "seconds": 2.172,
+      "status": "passed"
+    },
+    "wheel_origin": {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-c",
+        "import mobs; print(mobs.__file__); print(mobs.__version__)"
+      ],
+      "returncode": 0,
+      "seconds": 2.273,
+      "status": "passed"
+    }
+  },
+  "success": true,
+  "tests_count": 1,
+  "tests_passed_without_skips": true,
+  "wheel_origin_confirmed": true,
+  "wheel_sha256": "53602a08eba6c459ace30e0ed09f1cd9a969fe608c10cdb4a92dd7dd3dac684c"
+}

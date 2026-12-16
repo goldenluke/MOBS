@@ -67,6 +67,22 @@ def verify_screen(o):
     need(bool(refs),'empty catalog');lo=min(d for d,u in refs);hi=min(u for d,u in refs);return dict(candidates=len(refs),discarded=cuts,online_solves=len(refs)-cuts,exhaustive_bounds=[lo,hi],selected_upper=inc,optimal_certified=lo==inc,certificates=count,exact=exact)
 
 def verify_job(o):
+    from .learned_cad_contract import KINDS as learned_cad_kinds
+    if o["kind"] in learned_cad_kinds:
+        from .learned_cad_contract import verify
+        return verify(o)
+    from .adaptive_cad_contract import KINDS as adaptive_cad_kinds
+    if o["kind"] in adaptive_cad_kinds:
+        from .adaptive_cad_contract import verify
+        return verify(o)
+    from .local_cad_contract import KINDS as local_cad_kinds
+    if o["kind"] in local_cad_kinds:
+        from .local_cad_contract import verify
+        return verify(o)
+    from .equational_cad_contract import KINDS as equational_cad_kinds
+    if o["kind"] in equational_cad_kinds:
+        from .equational_cad_contract import verify
+        return verify(o)
     from .partial_cad_contract import KINDS as partial_cad_kinds
     if o["kind"] in partial_cad_kinds:
         from .partial_cad_contract import verify
