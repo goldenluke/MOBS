@@ -337,9 +337,6 @@ MOBS/
 │   ├── check_repository.py       # Preserved-file verification
 │   ├── preserved_files.json
 │   └── original_release.json
-├── .github/workflows/ci.yml
-├── .gitignore
-├── .gitattributes
 ├── pyproject.toml
 ├── requirements.txt
 ├── reference.json
