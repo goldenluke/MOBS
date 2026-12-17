@@ -1,0 +1,65 @@
+{
+  "analytic_crosschecks": 60,
+  "cad_regression_passed": true,
+  "cad_regression_tests": 321,
+  "cli_example_replay_identical": true,
+  "environment": {
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "setuptools": "82.0.1",
+      "sympy": "1.14.0",
+      "z3-solver": null
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]"
+  },
+  "full_suite_passed": true,
+  "full_suite_tests": 2638,
+  "inherited_jobs_unchanged": 1611,
+  "new_certificates": 23,
+  "new_controls_source_wheel_reports_byte_identical": true,
+  "new_exact": 21,
+  "new_jobs": 23,
+  "new_tests": 17,
+  "new_tests_passed": true,
+  "reference": {
+    "certificates": 10894,
+    "exact": 10519,
+    "jobs": 1634,
+    "kinds": 283
+  },
+  "regression_groups": [
+    {
+      "completed": true,
+      "group": 0,
+      "log": "regression_1.6.67_group_0.log",
+      "passed": true,
+      "tests": 660
+    },
+    {
+      "completed": true,
+      "group": 1,
+      "log": "regression_1.6.67_group_1.log",
+      "passed": true,
+      "tests": 660
+    },
+    {
+      "completed": true,
+      "group": 2,
+      "log": "regression_1.6.67_group_2.log",
+      "passed": true,
+      "tests": 659
+    },
+    {
+      "completed": true,
+      "group": 3,
+      "log": "regression_1.6.67_group_3.log",
+      "passed": true,
+      "tests": 659
+    }
+  ],
+  "scope": "Full consolidated reference replay, new controls and CAD regression. Full suite status from group logs. No external validation, no standalone archived example replay; instrumented partial CAD only. Work units abstract; not runtime. Shared algebraic engine.",
+  "source_wheel_reports_byte_identical": true,
+  "version": "1.6.67"
+}

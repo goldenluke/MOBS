@@ -1,0 +1,20 @@
+{
+  "scope": "Internal synthetic controls and source provenance; not independent empirical validation.",
+  "sha256": {
+    "docs/AQUISICAO_INTERNA_CAD.md": "9b135f69cebe5809dfdfada0a4a783558c5976e084a2ce9815dcfcbe06ed6f5a",
+    "examples/internal_cad_acquisition.json": "237cb4f4601cf5416890168017ee97fdbe69a5061cf55e56f21fa4d25b67740c",
+    "internal_cad_cli_results.json": "e56d40bbf4ac3f67c3d9f69e90fd67510902f8186fe66f000747795202bc0798",
+    "internal_cad_cli_verification.json": "af1c734f0784c6991069878fcb664d6bd768f773db022b39bdde4d614b715e3c",
+    "internal_cad_comparison.json": "279cdc368c3ce818b88774b2116d01de8a37e9eb337f040a090d48d5466a695e",
+    "internal_cad_controls.json": "be182a7226ddb2e03aa29f5e4a9fd8e7eeb9f4c3095aa69a2ce1ae17f158f146",
+    "internal_cad_controls.py": "df946dd0a5f431639923715254595e14ad8e25f5588fe0570d3c25a76a2be72b",
+    "internal_cad_crosscheck.json": "9214a5eb4c96625babc102a0bcb1cd960e7c96ad5040e5be8aa59841a9b42448",
+    "internal_cad_crosscheck.py": "1420744aaea395bb8f0ad208903909bd6fd4131d17c1c18b03b10e5732e9a097",
+    "internal_cad_source_verification.json": "af1c734f0784c6991069878fcb664d6bd768f773db022b39bdde4d614b715e3c",
+    "internal_cad_tests.log": "527ace8f109124e40f269293a459676b3c659b356f3cdb0f3ff0f758463c7cce",
+    "internal_cad_wheel_verification.json": "af1c734f0784c6991069878fcb664d6bd768f773db022b39bdde4d614b715e3c",
+    "mobs/internal_cad_acquisition.py": "3a91d7a02bbaa50b51b6bc6d44c1a1afb8dcc1c5a0b44f4d9423e98927d50b94",
+    "mobs/partial_cad_contract.py": "c92d912973010531ec40dba89be807679680f7f9b033179469926dbbd72a2615",
+    "tests/test_internal_cad_acquisition.py": "9aae67115c42c652c40882adfed779c60b07a193fd5b3449ac90122ef4cedb9d"
+  }
+}

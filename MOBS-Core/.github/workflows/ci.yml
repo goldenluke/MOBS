@@ -1,0 +1,26 @@
+name: MOBS Core CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install '.[cad]'
+      - run: python -m unittest discover -s tests -v
+      - run: python -m mobs.verify release/evidence/hierarchical_1.7.7/controls.json
+      - name: Full reference replay
+        if: github.event_name == 'workflow_dispatch'
+        run: python -m mobs.verify reference.json > /tmp/mobs-verification.json

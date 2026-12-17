@@ -1,0 +1,1 @@
+{"dimension": 1, "formula": {"op": "atom", "poly": [{"coefficient": "1", "powers": [2]}, {"coefficient": "-2", "powers": [0]}], "relation": "eq"}, "route": "integral"}

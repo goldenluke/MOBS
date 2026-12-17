@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/mnt/data/work177/MOBS-Core-1.7.7/release/evidence/hierarchical_1.7.7/physical_controls.py", line 16, in <module>
+    if p.poll() is not None:raise RuntimeError('supervisor exited early')
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: supervisor exited early

@@ -162,8 +162,8 @@ def assume(f,g,value):
 
 
 class Local:
-    def __init__(self,raw,opts):
-        self.raw=raw;self.d=raw['dimension'];self.opts=opts;self.limits=options(raw['limits']);self.cache={};self.events=[]
+    def __init__(self,raw,opts,controller=None):
+        self.controller=controller;self.raw=raw;self.d=raw['dimension'];self.opts=opts;self.limits=options(raw['limits']);self.cache={};self.events=[]
         self.stats=dict(local_projections=0,cache_hits=0,clauses=0,regions=0,independent_splits=0,distribution_splits=0,vacuous_variables=0,decisive_clauses=0,boolean_short_circuits=0,unresolved_local=0,cells=0,projection_polynomials=0,work=0,max_local_dimension=0)
     def check(self,f):
         if size(f)>self.opts['max_nodes'] or depth(f)>64:raise LocalLimit('local formula size/depth cap')
@@ -188,7 +188,7 @@ class Local:
             if self.stats['local_projections']>=self.opts['max_subproblems']:raise LocalLimit('local projection cap')
             self.stats['local_projections']+=1;self.stats['max_local_dimension']=max(self.stats['max_local_dimension'],m)
             run=equational if self.opts['backend']=='equational' else partial
-            r,c,_=run(sub);idx=len(self.events)
+            r,c,_=(run(sub) if self.controller is None else self.controller.backend_run(sub,self.opts['backend']));idx=len(self.events)
             self.record('projection',coordinates=ids,problem=sub,summary=r,certificate=c)
             self.cache[key]=(r,c,idx)
             self.stats['cells']+=sum(r.get('cells_per_level',[]));self.stats['projection_polynomials']+=r.get('projection_polynomials',0);self.stats['work']+=r.get('work',0)
@@ -213,24 +213,26 @@ class Local:
         cs=components(f,bound)
         if len(cs)>1:
             self.stats['independent_splits']+=1;self.record('components',connective=op,count=len(cs))
-            return self.merge(op,(self.solve(a,qs) for a in cs))
+            return self.merge(op,(self.solve(a,qs) for a in self.schedule(cs,'components')))
         # Quantifier distributes over disjunction (exists) or conjunction (forall).
         if all(q==qs[0][1] for _,q in qs) and op==('or' if qs[0][1]=='exists' else 'and'):
             self.stats['distribution_splits']+=1;self.record('distribution',connective=op,count=len(f['args']))
-            return self.merge(op,(self.solve(a,qs) for a in f['args']))
+            return self.merge(op,(self.solve(a,qs) for a in self.schedule(f['args'],'distribution')))
         # Innermost homogeneous block. Eliminate it locally before outer blocks.
         j=len(qs)-1
         while j and qs[j-1][1]==qs[-1][1]:j-=1
         inner=qs[j:];outer=qs[:j]
         g=self.block(f,inner)
         return None if g is None else self.solve(g,outer)
+    def schedule(self,fs,phase):
+        return fs if self.controller is None else self.controller.local_order(fs,phase)
     def block(self,f,qs):
         live={i for i,q in qs};q=qs[-1][1]
         # Partition the retained coordinates by an exact sign predicate.
         # On each region, simplify the matrix BEFORE any projection.
         gs=guard_candidates(f,live)
         if gs and self.stats['regions']<self.opts['max_regions']:
-            g=min(gs,key=canonical);self.stats['regions']+=1;self.record('guard',predicate=g)
+            g=(min(gs,key=canonical) if self.controller is None else self.controller.local_order(sorted(gs,key=canonical),'guard')[0]);self.stats['regions']+=1;self.record('guard',predicate=g)
             pieces=[]
             for v in (True,False):
                 a=assume(f,g,v);r=self.solve(a,qs)
@@ -249,7 +251,7 @@ class Local:
             cs=components(a,{i for i,_ in exists})
             if len(cs)>1:
                 self.stats['independent_splits']+=1;self.record('clause-components',count=len(cs))
-                r=self.merge('and',(self.call(b,exists) for b in cs))
+                r=self.merge('and',(self.call(b,exists) for b in self.schedule(cs,'clause_components')))
             else:r=self.call(a,exists)
             if r==T:
                 self.record('decisive-clause');self.stats['decisive_clauses']+=1
@@ -262,8 +264,8 @@ class Local:
         return self.check(r if q=='exists' else nnf(r,self.d,True))
 
 
-def run(raw,**opts):
-    opts=settings(**opts);order,qs=layout(raw);d=raw['dimension'];free=raw['free_variables'];L=Local(raw,opts);fallback_reason=None
+def run(raw,_controller=None,**opts):
+    opts=settings(**opts);order,qs=layout(raw);d=raw['dimension'];free=raw['free_variables'];L=Local(raw,opts,_controller);fallback_reason=None
     try:
         f=L.solve(nnf(raw['formula'],d),list(zip(order[len(free):],qs)))
         if f is None:fallback_reason='unresolved local projection'
@@ -275,7 +277,7 @@ def run(raw,**opts):
     except LocalLimit as e:fallback_reason=str(e)
     # Exact fallback is separate; no inference from an unfinished local tree.
     if opts['fallback']:
-        r,c,C=partial(raw)
+        r,c,C=partial(raw) if _controller is None else _controller.backend_run(raw,'partial')
         return r|dict(mode='fallback',local_statistics=L.stats,fallback_reason=fallback_reason),dict(events=L.events,fallback=c),C
     return dict(status='unknown',reason=fallback_reason,formula=None,truth=None,free_variables=free,statistics=L.stats,mode='local',certificates=1,exact=0),dict(events=L.events),None
 

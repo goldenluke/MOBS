@@ -1,0 +1,1446 @@
+{
+  "cases": 144,
+  "agreement": 144,
+  "results": [
+    {
+      "mode": "prepare",
+      "horizon": 0,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 0,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 0,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 0,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 0,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 0,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 0,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 0,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 0,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 0,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 0,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 0,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 1,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 1,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 1,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 1,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 1,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 3,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 1,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 3,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 1,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 1,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 1,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 3,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 1,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 3,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 1,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 1,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 2,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 2,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 2,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 2,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 2,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 3,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 2,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 3,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 2,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 2,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 2,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 74,
+      "distinct_vectors": 7,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 2,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 74,
+      "distinct_vectors": 7,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 2,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 74,
+      "distinct_vectors": 17,
+      "agree": true
+    },
+    {
+      "mode": "prepare",
+      "horizon": 2,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 74,
+      "distinct_vectors": 17,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 0,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 0,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 0,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 0,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 0,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 0,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 0,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 0,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 0,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 0,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 0,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 0,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 1,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 1,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 1,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 1,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 1,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 3,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 1,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 3,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 1,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 1,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 1,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 3,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 1,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 3,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 1,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 1,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 2,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 2,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 2,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 2,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 2,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 3,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 2,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 3,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 2,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 2,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 2,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 74,
+      "distinct_vectors": 9,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 2,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 74,
+      "distinct_vectors": 9,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 2,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 74,
+      "distinct_vectors": 21,
+      "agree": true
+    },
+    {
+      "mode": "repeat",
+      "horizon": 2,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 74,
+      "distinct_vectors": 21,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 0,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 0,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 0,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 0,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 0,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 0,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 0,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 0,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 0,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 0,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 0,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 0,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 1,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 1,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 1,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 1,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 1,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 4,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 1,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 4,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 1,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 6,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 1,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 6,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 1,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 4,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 1,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 4,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 1,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 6,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 1,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 6,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 2,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 2,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 2,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 2,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 2,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 4,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 2,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 4,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 2,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 6,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 2,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 6,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 2,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 74,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 2,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 74,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 2,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 74,
+      "distinct_vectors": 19,
+      "agree": true
+    },
+    {
+      "mode": "destroy",
+      "horizon": 2,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 74,
+      "distinct_vectors": 19,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 0,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 0,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 0,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 0,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 0,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 0,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 0,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 0,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 0,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 0,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 0,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 0,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 1,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 1,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 1,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 1,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 1,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 3,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 1,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 3,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 1,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 1,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 1,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 3,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 1,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 3,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 1,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 1,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 2,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 2,
+      "budget": 0,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 2,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 2,
+      "budget": 0,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 2,
+      "distinct_vectors": 2,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 2,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 3,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 2,
+      "budget": 1,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 3,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 2,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 8,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 2,
+      "budget": 1,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 8,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 2,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": false,
+      "raw_trees": 74,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 2,
+      "budget": 2,
+      "eta": 0,
+      "uncertain": true,
+      "raw_trees": 74,
+      "distinct_vectors": 5,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 2,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": false,
+      "raw_trees": 74,
+      "distinct_vectors": 15,
+      "agree": true
+    },
+    {
+      "mode": "frozen",
+      "horizon": 2,
+      "budget": 2,
+      "eta": 1,
+      "uncertain": true,
+      "raw_trees": 74,
+      "distinct_vectors": 15,
+      "agree": true
+    }
+  ]
+}

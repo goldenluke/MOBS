@@ -1,0 +1,79 @@
+{
+  "version": "1.7.2",
+  "inherited_jobs_unchanged": 1738,
+  "reference": {
+    "jobs": 1759,
+    "certificates": 11019,
+    "exact": 10634,
+    "kinds": 290
+  },
+  "new_jobs": 21,
+  "new_certificates": 21,
+  "new_exact": 20,
+  "new_inconclusive": 1,
+  "new_tests": 25,
+  "new_tests_passed": true,
+  "full_suite_tests": 2760,
+  "full_suite_passed": true,
+  "regression_groups": [
+    {
+      "group": 0,
+      "tests": 690,
+      "passed": true,
+      "log": "regression_1.7.2_group_0.log"
+    },
+    {
+      "group": 1,
+      "tests": 690,
+      "passed": true,
+      "log": "regression_1.7.2_group_1.log"
+    },
+    {
+      "group": 2,
+      "tests": 690,
+      "passed": true,
+      "log": "regression_1.7.2_group_2.log"
+    },
+    {
+      "group": 3,
+      "tests": 690,
+      "passed": true,
+      "log": "regression_1.7.2_group_3_final.log"
+    }
+  ],
+  "initial_regression_metadata_errors": 2,
+  "metadata_fix": "Updated mobs.__version__ from 1.7.1 to 1.7.2; rebuilt wheel; repeated entire group 3 and release integrity tests (35/35); repeated full source and wheel reference verification after fix.",
+  "source_wheel_reports_byte_identical": true,
+  "controls_source_wheel_reports_byte_identical": true,
+  "controls": {
+    "directed_route_pairs": 12,
+    "primitive_hits": 125,
+    "logical_work_reused": 151,
+    "explicit_transitions": 29,
+    "exact": 20,
+    "inconclusive": 1
+  },
+  "wheel": {
+    "version": "1.7.2",
+    "python_modules": 262,
+    "sha256": "ad61ccae7f95c5afaf5dc56e18c2594bda3e9ddbbfb38ea1d90e1c3e2bb08390"
+  },
+  "environment": {
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "sympy": "1.14.0",
+      "setuptools": "82.0.1",
+      "z3-solver": null
+    }
+  },
+  "limitations": [
+    "Explicit migration only through compatible insertion/projection prefixes and pristine lifting boundary. Local and instrumented routes use primitive bank.",
+    "Only factor/sign/roots primitives reused; PSC deltas, explored cells and logical conclusions are not transferred.",
+    "Identical raw problem and limits required; no global cross-engine work budget or mid-primitive migration.",
+    "No measured net speedup; logical costs charged in full. Cold verification recomputes both sides and shares existing algebraic primitives.",
+    "No independent external validation or individual reexecution of every archived example; Z3 absent."
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "version": "1.7",
+  "inherited_jobs_unchanged": 1704,
+  "reference": {
+    "jobs": 1720,
+    "certificates": 10980,
+    "exact": 10599,
+    "kinds": 287
+  },
+  "new_jobs": 16,
+  "new_certificates": 16,
+  "new_exact": 15,
+  "new_inconclusive": 1,
+  "new_tests": 25,
+  "new_tests_passed": true,
+  "full_suite_tests": 2712,
+  "full_suite_passed": true,
+  "regression_groups": [
+    {
+      "group": 0,
+      "tests": 678,
+      "passed": true,
+      "log": "regression_1.7_group_0.log"
+    },
+    {
+      "group": 1,
+      "tests": 678,
+      "passed": true,
+      "log": "regression_1.7_group_1.log"
+    },
+    {
+      "group": 2,
+      "tests": 678,
+      "passed": true,
+      "log": "regression_1.7_group_2.log"
+    },
+    {
+      "group": 3,
+      "tests": 678,
+      "passed": true,
+      "log": "regression_1.7_group_3.log"
+    }
+  ],
+  "source_wheel_reports_byte_identical": true,
+  "controls_source_wheel_reports_byte_identical": true,
+  "checkpoint_controls": {
+    "continuous_segmented_byte_identical": 16,
+    "conventional_result_matches": 15,
+    "operation_records": 335,
+    "reused_operation_occurrences": 972,
+    "total_slices": 80,
+    "separate_process_cli_verified": true
+  },
+  "wheel": {
+    "version": "1.7",
+    "python_modules": 260,
+    "sha256": "aeb59b136cb5d224cfdbaa4cfdc280754b7b19a718baf8c673d351eefc75222f"
+  },
+  "environment": {
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "sympy": "1.14.0",
+      "setuptools": "82.0.1",
+      "z3-solver": null
+    }
+  },
+  "limitations": [
+    "Journal replay reconstructs control flow; not a Python stack or full-memory snapshot",
+    "Final verification reexecutes all recorded operations without trusting the stored values",
+    "Work counters differ from conventional CAD because the opt-in journal changes primitive caching",
+    "No measured net runtime speedup; each slice has an operation-count cap, not wall-clock or memory cap",
+    "Only elimination interfaces; no persistence of learning or minimax synthesis state",
+    "No continuation after terminal hard resource limit without starting a new problem configuration",
+    "No global work cap across local/EC fallback subproblems",
+    "No external solver validation; Z3 unavailable; archived intermediate examples not individually reexecuted"
+  ]
+}

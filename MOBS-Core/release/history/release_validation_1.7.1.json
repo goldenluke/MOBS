@@ -1,0 +1,77 @@
+{
+  "version": "1.7.1",
+  "inherited_jobs_unchanged": 1720,
+  "reference": {
+    "jobs": 1738,
+    "certificates": 10998,
+    "exact": 10614,
+    "kinds": 288
+  },
+  "new_jobs": 18,
+  "new_certificates": 18,
+  "new_exact": 15,
+  "new_inconclusive": 3,
+  "new_tests": 23,
+  "new_tests_passed": true,
+  "full_suite_tests": 2735,
+  "full_suite_passed": true,
+  "regression_groups": [
+    {
+      "group": 0,
+      "tests": 683,
+      "passed": true,
+      "log": "regression_1.7.1_group_0.log"
+    },
+    {
+      "group": 1,
+      "tests": 684,
+      "passed": true,
+      "log": "regression_1.7.1_group_1.log"
+    },
+    {
+      "group": 2,
+      "tests": 684,
+      "passed": true,
+      "log": "regression_1.7.1_group_2.log"
+    },
+    {
+      "group": 3,
+      "tests": 684,
+      "passed": true,
+      "log": "regression_1.7.1_group_3.log"
+    }
+  ],
+  "source_wheel_reports_byte_identical": true,
+  "controls_source_wheel_reports_byte_identical": true,
+  "controls": {
+    "continuous_segmented_identical": 18,
+    "baseline_equal": 15,
+    "transitions": 387,
+    "slices": 136,
+    "verified_boundaries": 405
+  },
+  "wheel": {
+    "version": "1.7.1",
+    "python_modules": 261,
+    "sha256": "5b101b98252d7aa9e5c7f43f27050b40a3165d6e3a9b3567ed7ae51e3f6c4f54"
+  },
+  "environment": {
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "sympy": "1.14.0",
+      "setuptools": "82.0.1",
+      "z3-solver": null
+    }
+  },
+  "limitations": [
+    "Explicit continuation covers conventional integral, partial and equational QE, not local scheduler or instrumented/learned controllers; prior journal retained",
+    "Primitive operation in flight, field caches, isolation caches and Python memory not persisted",
+    "Cold verification shares the state machine and algebraic primitives; not a separate formal proof",
+    "No measured net runtime improvement, wall-clock or memory cap per transition",
+    "No cross-engine migration or globally shared work budget; EC fallback starts new state",
+    "No external independent validation or separate replay of every archived example"
+  ]
+}

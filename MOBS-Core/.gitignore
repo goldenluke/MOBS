@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local execution outputs (committed evidence is not ignored)
+/outputs/
+/results/
+/artifacts/
+/checkpoints/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+/*.log
+/*.exit
+/*.stderr
+/*.err
+/*.whl
+/*.zip
+
+# Local config and editors
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.DS_Store

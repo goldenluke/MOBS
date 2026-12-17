@@ -1,0 +1,70 @@
+{
+  "cli_example_replay_identical": true,
+  "environment": {
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "setuptools": "82.0.1",
+      "sympy": "1.14.0",
+      "z3-solver": null
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]"
+  },
+  "exact_bernoulli_crosschecks": 5,
+  "full_suite_passed": true,
+  "full_suite_tests": 2621,
+  "inherited_jobs_unchanged": 1604,
+  "new_certificates": 176,
+  "new_controls_source_wheel_reports_byte_identical": true,
+  "new_exact": 176,
+  "new_jobs": 7,
+  "new_tests": 20,
+  "new_tests_passed": true,
+  "reference": {
+    "certificates": 10871,
+    "exact": 10498,
+    "jobs": 1611,
+    "kinds": 282
+  },
+  "regression_groups": [
+    {
+      "completed": true,
+      "group": 0,
+      "log": "regression_1.6.66_group_0.log",
+      "passed": true,
+      "tests": 656
+    },
+    {
+      "completed": true,
+      "group": 1,
+      "log": "regression_1.6.66_group_1.log",
+      "passed": true,
+      "tests": 655
+    },
+    {
+      "completed": true,
+      "group": 2,
+      "log": "regression_1.6.66_group_2.log",
+      "passed": true,
+      "tests": 655
+    },
+    {
+      "completed": true,
+      "group": 3,
+      "log": "regression_1.6.66_group_3.log",
+      "passed": true,
+      "tests": 655
+    }
+  ],
+  "scope": "Full reference replay and new controls replay with python -S; grouped regression logs reflect actual runs; five exact finite Bernoulli crossing checks. No external empirical validation, no controlled trajectory inference, no archived standalone example replay.",
+  "source_full_replay": true,
+  "source_wheel_reports_byte_identical": true,
+  "version": "1.6.66",
+  "wheel": {
+    "python_modules": 255,
+    "sha256": "0a1c81cbc5c54efbee0808eb6f54a0e09485bd7fcbbec02b05e0bec6a2efb062",
+    "version": "1.6.66"
+  },
+  "wheel_full_replay": true
+}

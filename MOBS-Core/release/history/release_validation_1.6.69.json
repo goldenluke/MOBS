@@ -1,0 +1,75 @@
+{
+  "derived_profile_separate": {
+    "certificates": 7,
+    "collective_excess": "1",
+    "critical_order": 3,
+    "exact": 7,
+    "profile": [
+      "0",
+      "24/5",
+      "29/5"
+    ]
+  },
+  "environment": {
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "setuptools": "82.0.1",
+      "sympy": "1.14.0",
+      "z3-solver": null
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]"
+  },
+  "full_suite_passed": true,
+  "full_suite_tests": 2668,
+  "inherited_jobs_unchanged": 1668,
+  "limitations": [
+    "Stationary context maps only; exhaustive coverage is restricted to declared instances and actions",
+    "No external validation or real-time speed claims",
+    "CAD replay shares algebraic engine",
+    "No separate replay of every archived intermediate example",
+    "Failure penalty is not a lexicographic completion constraint",
+    "Z3 not installed"
+  ],
+  "new_certificates": 6,
+  "new_controls_source_wheel_cli_reports_byte_identical": true,
+  "new_exact": 6,
+  "new_jobs": 6,
+  "new_tests": 16,
+  "new_tests_passed": true,
+  "reference": {
+    "certificates": 10934,
+    "exact": 10558,
+    "jobs": 1674,
+    "kinds": 285
+  },
+  "regression_groups": [
+    {
+      "group": 0,
+      "log": "regression_1.6.69_group_0.log",
+      "passed": true,
+      "tests": 667
+    },
+    {
+      "group": 1,
+      "log": "regression_1.6.69_group_1.log",
+      "passed": true,
+      "tests": 667
+    },
+    {
+      "group": 2,
+      "log": "regression_1.6.69_group_2.log",
+      "passed": true,
+      "tests": 667
+    },
+    {
+      "group": 3,
+      "log": "regression_1.6.69_group_3.log",
+      "passed": true,
+      "tests": 667
+    }
+  ],
+  "source_wheel_reports_byte_identical": true,
+  "version": "1.6.69"
+}

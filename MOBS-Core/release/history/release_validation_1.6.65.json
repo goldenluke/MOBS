@@ -1,0 +1,46 @@
+{
+  "crosscheck_cases": 144,
+  "crosscheck_exact_agreement": 144,
+  "environment": {
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "setuptools": "82.0.1",
+      "sympy": "1.14.0",
+      "z3-solver": null
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]"
+  },
+  "full_suite_passed": true,
+  "full_suite_tests": 2601,
+  "inherited_jobs_unchanged": 1596,
+  "new_certificates": 8,
+  "new_controls_source_wheel_reports_byte_identical": true,
+  "new_exact": 8,
+  "new_jobs": 8,
+  "new_tests": 19,
+  "new_tests_passed": true,
+  "reference": {
+    "certificates": 10695,
+    "exact": 10322,
+    "jobs": 1604,
+    "kinds": 281
+  },
+  "regression_groups": [
+    704,
+    679,
+    656,
+    562
+  ],
+  "scope": "Full distributed unittest suite in four groups; replay of consolidated reference using source and wheel; new controls replayed with python -S; separate exhaustive tree enumeration in 144 finite controls. No external empirical validation or replay of every archived standalone example.",
+  "source_full_replay": true,
+  "source_wheel_reports_byte_identical": true,
+  "version": "1.6.65",
+  "wheel": {
+    "python_modules": 254,
+    "sha256": "1d78729b7504ef308be1be0ef5ae8313719d3e63f11ae0d017da1c1d44288089",
+    "version": "1.6.65"
+  },
+  "wheel_full_replay": true
+}

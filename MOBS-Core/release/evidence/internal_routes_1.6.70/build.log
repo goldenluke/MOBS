@@ -1,0 +1,32 @@
+internal-routes-equational-square-root-qe eliminated 4
+internal-routes-equational-quadratic-parameters eliminated 15
+internal-routes-equational-nullification eliminated 17
+internal-routes-equational-degree-drop eliminated 4
+internal-routes-equational-repeated-roots eliminated 8
+internal-routes-equational-common-root eliminated 6
+internal-routes-equational-conjugate-filter eliminated 3
+internal-routes-equational-irrational-tower eliminated 3
+internal-routes-equational-forall-exists-false eliminated 4
+internal-routes-equational-forall-exists-true eliminated 5
+internal-routes-equational-unprotected-disjunction eliminated 3
+internal-routes-equational-nullification-required unknown 2
+internal-routes-equational-budget unknown 2
+internal-routes-equational-content-nullification eliminated 6
+internal-routes-equational-non-ec-degree-drop eliminated 8
+internal-routes-equational-univariate-no-real-root eliminated 2
+internal-routes-local-square-root-qe eliminated 4
+internal-routes-local-guarded-connected eliminated 6
+internal-routes-local-guarded-connected-universal eliminated 5
+internal-routes-local-shared-parameter-five eliminated 5
+internal-routes-local-independent-six eliminated 3
+internal-routes-local-lazy-seven eliminated 3
+internal-routes-local-alternating-independent eliminated 3
+internal-routes-local-alternating-dependent eliminated 5
+internal-routes-local-lazy-dnf eliminated 6
+internal-routes-local-safe-fallback eliminated 13
+internal-routes-local-local-budget unknown 7
+internal-routes-local-clause-budget unknown 4
+internal-routes-local-partial-backend eliminated 8
+internal-routes-local-vacuous eliminated 2
+inherited 1674
+{'jobs': 1704, 'certificates': 10964, 'exact': 10584, 'kinds': 286}

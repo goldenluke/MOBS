@@ -1,0 +1,82 @@
+{
+  "cad_regression_passed": true,
+  "cad_regression_tests": 335,
+  "environment": {
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "setuptools": "82.0.1",
+      "sympy": "1.14.0",
+      "z3-solver": null
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]"
+  },
+  "full_suite_passed": true,
+  "full_suite_tests": 2652,
+  "inherited_jobs_unchanged": 1634,
+  "limitations": [
+    "Synthetic controls only; no external validation",
+    "No separate replay of every archived intermediate example",
+    "Z3 not installed",
+    "Work is abstract, not measured time or memory",
+    "CAD replay shares inherited algebraic engine",
+    "No proof of optimal sequential learning or regret bound"
+  ],
+  "new_certificates": 34,
+  "new_controls_source_wheel_cli_reports_byte_identical": true,
+  "new_exact": 33,
+  "new_jobs": 34,
+  "new_tests": 14,
+  "new_tests_passed": true,
+  "reference": {
+    "certificates": 10928,
+    "exact": 10552,
+    "jobs": 1668,
+    "kinds": 284
+  },
+  "regression_groups": [
+    {
+      "group": 0,
+      "log": "regression_1.6.68_group_0.log",
+      "passed": true,
+      "tests": 663
+    },
+    {
+      "group": 1,
+      "log": "regression_1.6.68_group_1.log",
+      "passed": true,
+      "tests": 663
+    },
+    {
+      "group": 2,
+      "log": "regression_1.6.68_group_2.log",
+      "passed": true,
+      "tests": 663
+    },
+    {
+      "group": 3,
+      "log": "regression_1.6.68_group_3.log",
+      "passed": true,
+      "tests": 663
+    }
+  ],
+  "source_wheel_reports_byte_identical": true,
+  "training_chain_audit": {
+    "frozen_holdout_verified": true,
+    "holdout": 11,
+    "totals": {
+      "heuristic_cells": 23,
+      "heuristic_work": 162,
+      "known_decisions": 5,
+      "learned_cells": 25,
+      "learned_work": 166,
+      "partial_cells": 25,
+      "partial_work": 150,
+      "queries": 16
+    },
+    "training": 21,
+    "training_chain_verified": true
+  },
+  "version": "1.6.68"
+}

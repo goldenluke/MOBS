@@ -1,0 +1,2 @@
+/mnt/data/work64/MOBS-Core-1.6.63/dist/mobs_minimax-1.6.64-py3-none-any.whl/mobs/__init__.py
+1.6.64

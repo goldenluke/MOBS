@@ -1,0 +1,39 @@
+{
+  "all_tests_passed_without_skips": true,
+  "environment": {
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "setuptools": "82.0.1",
+      "sympy": "1.14.0",
+      "z3-solver": null
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]"
+  },
+  "inherited_jobs_unchanged": 1567,
+  "inherited_tests": 2523,
+  "new_certificates": 40,
+  "new_controls_portable_reports_equal": true,
+  "new_exact": 40,
+  "new_jobs": 8,
+  "new_tests": 19,
+  "reference": {
+    "certificates": 10653,
+    "exact": 10281,
+    "jobs": 1575,
+    "kinds": 273
+  },
+  "scope": "Complete consolidated reference replay and full distributed unittest suite; new controls verified without numerical dependencies; historical archived bundles and all external examples not separately replayed. Exact certificates refer to finite optimization, not population identification.",
+  "source_full_replay": true,
+  "source_wheel_reports_byte_identical": true,
+  "test_seconds": 270.439,
+  "total_tests": 2542,
+  "version": "1.6.62",
+  "wheel": {
+    "python_modules": 250,
+    "sha256": "3024f461d405a44a4a6464aeead3d8a5ba736026bc6c83c4c1dbda18b5ab0309",
+    "version": "1.6.62"
+  },
+  "wheel_full_replay": true
+}

@@ -1,0 +1,1 @@
+{"frozen_holdout_verified": true, "holdout": 11, "totals": {"heuristic_cells": 23, "heuristic_work": 162, "known_decisions": 5, "learned_cells": 25, "learned_work": 166, "partial_cells": 25, "partial_work": 150, "queries": 16}, "training": 21, "training_chain_verified": true}

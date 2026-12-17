@@ -1,0 +1,4 @@
+# Preserve original bytes of scientific evidence and source.
+* -text
+*.py diff=python
+*.md diff=markdown

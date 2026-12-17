@@ -17,7 +17,8 @@ def main():
         row={'status':'failed'}
         try:
             with (out/(src.stem+'.log')).open('w') as log:
-                c=subprocess.run([sys.executable,'-m','mobs','run',str(src),'--out',str(dest)],cwd=root,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=a.timeout)
+                command={'internal_cad_acquisition.json':'internal-cad','internal_cad_learning.json':'learned-internal-cad'}.get(src.name,'run')
+                c=subprocess.run([sys.executable,'-m','mobs',command,str(src),'--out',str(dest)],cwd=root,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=a.timeout)
             row['returncode']=c.returncode
             if c.returncode==0:
                 report=json.loads(dest.read_text())['report']

@@ -1,0 +1,48 @@
+{
+  "additional_new_tests_after_full_discovery": 3,
+  "distinct_tests_passed": 2560,
+  "environment": {
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "setuptools": "82.0.1",
+      "sympy": "1.14.0",
+      "z3-solver": null
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]"
+  },
+  "full_suite_passed": true,
+  "full_suite_seconds": 269.218,
+  "full_suite_tests": 2557,
+  "inherited_jobs_unchanged": 1575,
+  "new_certificates": 21,
+  "new_controls_source_wheel_reports_byte_identical": true,
+  "new_exact": 20,
+  "new_jobs": 10,
+  "new_tests": 18,
+  "new_tests_passed": true,
+  "pilot": {
+    "conclusive": 108,
+    "divergences": 0,
+    "exact": 108,
+    "independent": false,
+    "runs": 120
+  },
+  "reference": {
+    "certificates": 10674,
+    "exact": 10301,
+    "jobs": 1585,
+    "kinds": 277
+  },
+  "scope": "Full regression on 2557 discovered tests plus targeted final 18-test suite (15 overlapping); all consolidated reference jobs replayed from source and wheel; pilot separate; no external independent prospective validation or separately replayed archived historical examples.",
+  "source_full_replay": true,
+  "source_wheel_reports_byte_identical": true,
+  "version": "1.6.63",
+  "wheel": {
+    "python_modules": 252,
+    "sha256": "8913c4fea2bc756ef7670b2f7e1448eb70a8f878f5c72e3355aaafbaf824aa62",
+    "version": "1.6.63"
+  },
+  "wheel_full_replay": true
+}

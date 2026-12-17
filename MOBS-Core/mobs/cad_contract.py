@@ -24,8 +24,8 @@ def raw_eliminate(dimension,formula,quantifiers=None,free_variables=None,limits=
     free=[] if free_variables is None else list(free_variables);qs=([{'kind':'exists','variables':[i for i in range(dimension) if i not in free]}] if len(free)<dimension else []) if quantifiers is None else quantifiers
     raw=dict(dimension=dimension,formula=formula,quantifiers=qs,free_variables=free,limits=options(limits or {}));layout(raw);return raw
 
-def run(raw):
-    order,qs=layout(raw);limits=options(raw['limits']);d=raw['dimension'];f=raw['formula'];free=len(raw['free_variables']);cad=CAD(d,order,limits)
+def run(raw,_factory=CAD):
+    order,qs=layout(raw);limits=options(raw['limits']);d=raw['dimension'];f=raw['formula'];free=len(raw['free_variables']);cad=_factory(d,order,limits)
     def convert(node):
         op=node['op']
         if op=='atom':

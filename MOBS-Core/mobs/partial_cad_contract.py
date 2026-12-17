@@ -37,7 +37,7 @@ def reorder(raw,ordering):
         order[start+i:start+j]=sorted(order[start+i:start+j],key=key);i=j
     return order,qs
 
-def run(raw,strategy='zero_first',pruning=True,ordering='input',_factory=CAD):
+def run(raw,strategy='zero_first',pruning=True,ordering='input',_factory=CAD,_controller=None):
     settings(strategy,pruning,ordering);order,qs=reorder(raw,ordering)
     d=raw['dimension'];free=len(raw['free_variables']);cad=_factory(d,order,options(raw['limits']))
     stats=dict(stacks=0,planned_children=0,visited_children=0,skipped_siblings=0,constant_fibres=0,terminal_evaluations=0,atom_evaluations=0)
@@ -109,9 +109,13 @@ def run(raw,strategy='zero_first',pruning=True,ordering='input',_factory=CAD):
         def sample(i):
             if i%2:return roots[i//2]
             j=i//2;return cad.between(roots[j-1] if j else None,roots[j] if j<len(roots) else None)
+        chosen_strategy=strategy
+        if _controller is not None and k>=free and pruning:
+            chosen_strategy=_controller.lifting(cad,k,roots,qs[k-free],parent,polys)
         if k>=free and pruning:
-            if strategy=='sections_first':indices.sort(key=lambda i:(not i%2,i))
-            elif strategy=='zero_first':
+            if chosen_strategy=='sectors_first':indices.sort(key=lambda i:(i%2,i))
+            elif chosen_strategy=='sections_first':indices.sort(key=lambda i:(not i%2,i))
+            elif chosen_strategy=='zero_first':
                 # Locate zero's section/sector without generating all sector samples.
                 zero=next((2*j+1 for j,r in enumerate(roots) if r==0),None)
                 if zero is None:zero=2*sum(cad.compare(r,cad.s.S.Zero)<0 for r in roots)
@@ -130,6 +134,7 @@ def run(raw,strategy='zero_first',pruning=True,ordering='input',_factory=CAD):
             ans=walk(coords,signs+sg,idx);cell['truth']=ans;values.append(ans)
             if k+1==free:cad.free_cells.append((signs+sg,ans,coords))
             if pruning and k>=free and ans==(qs[k-free]=='exists'):
+                if _controller is not None:_controller.decisive(k,i,ans)
                 stats['skipped_siblings']+=len(indices)-len(values);node['truth']=ans;return ans
         if k>=free:node['truth']=any(values) if qs[k-free]=='exists' else all(values);return node['truth']
         return None

@@ -67,6 +67,53 @@ def verify_screen(o):
     need(bool(refs),'empty catalog');lo=min(d for d,u in refs);hi=min(u for d,u in refs);return dict(candidates=len(refs),discarded=cuts,online_solves=len(refs)-cuts,exhaustive_bounds=[lo,hi],selected_upper=inc,optimal_certified=lo==inc,certificates=count,exact=exact)
 
 def verify_job(o):
+    if o["kind"] in ("cad_schedule_minimax", "cad_schedule_learning"):
+        from .cad_hierarchical import verify_schedule, verify_learning
+        return (verify_schedule if o["kind"]=="cad_schedule_minimax" else verify_learning)(o)
+    if o["kind"] == "cad_adaptive_migration":
+        from .cad_adaptive_migration import verify_adaptive_job
+        return verify_adaptive_job(o)
+    if o["kind"] == "cad_global_budget":
+        from .cad_global_budget import verify_budget_job
+        return verify_budget_job(o)
+    if o["kind"] == "cad_interengine_transfer":
+        from .cad_transfer import verify_transfer_job
+        return verify_transfer_job(o)
+    if o["kind"] == "cad_explicit_transfer":
+        from .cad_transfer import verify_explicit_transfer
+        return verify_explicit_transfer(o)
+    if o["kind"] == "cad_state_eliminate":
+        from .cad_state import verify_state_job
+        return verify_state_job(o)
+    if o["kind"] == "cad_checkpoint_eliminate":
+        from .cad_checkpoint import verify_checkpoint_job
+        return verify_checkpoint_job(o)
+    if o["kind"] == "internal_cad_routes":
+        from .internal_cad_routes import verify_internal_cad_routes
+        return verify_internal_cad_routes(o)
+    if o["kind"] == "internal_cad_minimax":
+        from .internal_cad_minimax import verify_internal_cad_minimax
+        return verify_internal_cad_minimax(o)
+    if o["kind"] == "internal_cad_learning":
+        from .internal_cad_learning import verify_learned_internal_cad
+        return verify_learned_internal_cad(o)
+    if o["kind"] == "internal_cad_acquisition":
+        from .internal_cad_acquisition import verify_internal_cad
+        return verify_internal_cad(o)
+    if o["kind"] == "selection_acquisition_cad_probe":
+        from .acquisition_cad import verify_acquisition_cad_probe
+        return verify_acquisition_cad_probe(o)
+    if o["kind"] == "selection_acquisition_cad":
+        from .acquisition_cad import verify_acquisition_cad
+        return verify_acquisition_cad(o)
+    if o["kind"].startswith("selection_obstruction_"):
+        from .selection_obstruction import verify_selection_job
+        return verify_selection_job(o)
+    if o["kind"].startswith('contextual_cad_'):
+        from .contextual_cad_contract import KINDS as contextual_cad_kinds
+        need(o["kind"] in contextual_cad_kinds,'contextual CAD kind')
+        from .contextual_cad_contract import verify
+        return verify(o)
     from .learned_cad_contract import KINDS as learned_cad_kinds
     if o["kind"] in learned_cad_kinds:
         from .learned_cad_contract import verify

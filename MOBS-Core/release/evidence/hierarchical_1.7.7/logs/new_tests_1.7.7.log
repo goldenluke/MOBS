@@ -1,0 +1,30 @@
+test_deploy_on_new_formula (test_cad_hierarchical.Frozen.test_deploy_on_new_formula) ... ok
+test_automatic_recovery_on_admission (test_cad_hierarchical.Managed.test_automatic_recovery_on_admission) ... ok
+test_boundary_recovery (test_cad_hierarchical.Managed.test_boundary_recovery) ... ok
+test_cgroup_bad_limit (test_cad_hierarchical.Managed.test_cgroup_bad_limit) ... ok
+test_duplicate_legacy_marker (test_cad_hierarchical.Managed.test_duplicate_legacy_marker) ... ok
+test_fake_cgroup (test_cad_hierarchical.Managed.test_fake_cgroup) ... ok
+test_inherited_lease (test_cad_hierarchical.Managed.test_inherited_lease) ... ok
+test_lease_busy_then_recover (test_cad_hierarchical.Managed.test_lease_busy_then_recover) ... ok
+test_managed_normal (test_cad_hierarchical.Managed.test_managed_normal) ... ok
+test_managed_parallel (test_cad_hierarchical.Managed.test_managed_parallel) ... ok
+test_missing_marker_fail_closed (test_cad_hierarchical.Managed.test_missing_marker_fail_closed) ... ok
+test_unmanaged_untouched (test_cad_hierarchical.Managed.test_unmanaged_untouched) ... ok
+test_checkpoint_bytes_cost (test_cad_hierarchical.Synthesis.test_checkpoint_bytes_cost) ... ok
+test_checkpoint_cost (test_cad_hierarchical.Synthesis.test_checkpoint_cost) ... ok
+test_dual_tamper (test_cad_hierarchical.Synthesis.test_dual_tamper) ... ok
+test_duplicate_option (test_cad_hierarchical.Synthesis.test_duplicate_option) ... ok
+test_failure_cost (test_cad_hierarchical.Synthesis.test_failure_cost) ... ok
+test_learning_frozen (test_cad_hierarchical.Synthesis.test_learning_frozen) ... ok
+test_learning_probabilities (test_cad_hierarchical.Synthesis.test_learning_probabilities) ... ok
+test_learning_tamper (test_cad_hierarchical.Synthesis.test_learning_tamper) ... ok
+test_matrix_tamper (test_cad_hierarchical.Synthesis.test_matrix_tamper) ... ok
+test_negative_cost (test_cad_hierarchical.Synthesis.test_negative_cost) ... ok
+test_raw_cost (test_cad_hierarchical.Synthesis.test_raw_cost) ... ok
+test_regret (test_cad_hierarchical.Synthesis.test_regret) ... ok
+test_zero_budget (test_cad_hierarchical.Synthesis.test_zero_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 8.511s
+
+OK

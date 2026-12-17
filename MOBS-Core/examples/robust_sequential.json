@@ -1,0 +1,1 @@
+{"jobs":{"ambiguous-signal":{"kind":"selection_obstruction_robust_acquisition","outcomes":[[0],[1]],"models":[[{"kernel":["3/4","1/4"],"losses":[0,1]},{"kernel":["1/4","3/4"],"losses":[0,1]}],[{"kernel":["1/4","3/4"],"losses":[1,0]},{"kernel":["3/4","1/4"],"losses":[1,0]}]],"costs":[0],"budget":0}}}

@@ -1,0 +1,222 @@
+{
+  "contexts": 7,
+  "holdout_instances": 11,
+  "model": {
+    "episodes": 21,
+    "schema": "mobs-internal-policy-1",
+    "table": {
+      "lifting|[0, 1, 0, \"exists\", 1, 0, 0, \"-\"]": {
+        "sections_first": {
+          "loss": "9/200",
+          "n": 3
+        },
+        "sectors_first": {
+          "loss": "21/200",
+          "n": 3
+        },
+        "zero_first": {
+          "loss": "1/20",
+          "n": 2
+        }
+      },
+      "lifting|[0, 1, 0, \"forall\", 1, 0, 0, \"-\"]": {
+        "sections_first": {
+          "loss": "3/50",
+          "n": 4
+        },
+        "sectors_first": {
+          "loss": "9/200",
+          "n": 3
+        },
+        "zero_first": {
+          "loss": "3/200",
+          "n": 1
+        }
+      },
+      "lifting|[0, 1, 1, \"exists\", 1, 0, 0, \"-\"]": {
+        "sections_first": {
+          "loss": "3/200",
+          "n": 1
+        }
+      },
+      "lifting|[0, 1, 1, \"forall\", 1, 0, 0, \"-\"]": {
+        "sections_first": {
+          "loss": "3/200",
+          "n": 1
+        }
+      },
+      "lifting|[0, 2, 1, \"exists\", 2, 0, 0, \"-\"]": {
+        "sections_first": {
+          "loss": "41/200",
+          "n": 3
+        }
+      },
+      "lifting|[1, 1, 0, \"exists\", 1, 0, 0, \"-\"]": {
+        "sectors_first": {
+          "loss": "7/200",
+          "n": 1
+        },
+        "zero_first": {
+          "loss": "1/20",
+          "n": 2
+        }
+      },
+      "projection|[1, 1, 1, 1, 1]": {
+        "canonical": {
+          "loss": "39/200",
+          "n": 2
+        },
+        "degree_first": {
+          "loss": "1/10",
+          "n": 1
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "case": "quadratic-eq--2",
+      "heuristic_cells": 3,
+      "heuristic_work": 15,
+      "known_decisions": 0,
+      "learned_cells": 3,
+      "learned_work": 15,
+      "partial_cells": 3,
+      "partial_work": 14,
+      "queries": 1,
+      "truth": false
+    },
+    {
+      "case": "quadratic-eq-0",
+      "heuristic_cells": 1,
+      "heuristic_work": 7,
+      "known_decisions": 1,
+      "learned_cells": 1,
+      "learned_work": 7,
+      "partial_cells": 1,
+      "partial_work": 6,
+      "queries": 1,
+      "truth": true
+    },
+    {
+      "case": "quadratic-eq-1",
+      "heuristic_cells": 1,
+      "heuristic_work": 10,
+      "known_decisions": 0,
+      "learned_cells": 1,
+      "learned_work": 10,
+      "partial_cells": 2,
+      "partial_work": 13,
+      "queries": 1,
+      "truth": true
+    },
+    {
+      "case": "quadratic-eq-4",
+      "heuristic_cells": 1,
+      "heuristic_work": 10,
+      "known_decisions": 0,
+      "learned_cells": 1,
+      "learned_work": 10,
+      "partial_cells": 2,
+      "partial_work": 13,
+      "queries": 1,
+      "truth": true
+    },
+    {
+      "case": "quadratic-gt--2",
+      "heuristic_cells": 3,
+      "heuristic_work": 15,
+      "known_decisions": 0,
+      "learned_cells": 3,
+      "learned_work": 15,
+      "partial_cells": 3,
+      "partial_work": 14,
+      "queries": 1,
+      "truth": true
+    },
+    {
+      "case": "quadratic-gt-0",
+      "heuristic_cells": 1,
+      "heuristic_work": 7,
+      "known_decisions": 1,
+      "learned_cells": 1,
+      "learned_work": 7,
+      "partial_cells": 1,
+      "partial_work": 6,
+      "queries": 1,
+      "truth": false
+    },
+    {
+      "case": "quadratic-gt-1",
+      "heuristic_cells": 2,
+      "heuristic_work": 14,
+      "known_decisions": 0,
+      "learned_cells": 2,
+      "learned_work": 14,
+      "partial_cells": 1,
+      "partial_work": 9,
+      "queries": 1,
+      "truth": false
+    },
+    {
+      "case": "quadratic-gt-4",
+      "heuristic_cells": 2,
+      "heuristic_work": 14,
+      "known_decisions": 0,
+      "learned_cells": 2,
+      "learned_work": 14,
+      "partial_cells": 1,
+      "partial_work": 9,
+      "queries": 1,
+      "truth": false
+    },
+    {
+      "case": "coupled-quadratic--1",
+      "heuristic_cells": 3,
+      "heuristic_work": 18,
+      "known_decisions": 1,
+      "learned_cells": 3,
+      "learned_work": 18,
+      "partial_cells": 3,
+      "partial_work": 16,
+      "queries": 2,
+      "truth": false
+    },
+    {
+      "case": "coupled-quadratic-1",
+      "heuristic_cells": 3,
+      "heuristic_work": 26,
+      "known_decisions": 1,
+      "learned_cells": 4,
+      "learned_work": 28,
+      "partial_cells": 4,
+      "partial_work": 25,
+      "queries": 3,
+      "truth": true
+    },
+    {
+      "case": "coupled-quadratic-4",
+      "heuristic_cells": 3,
+      "heuristic_work": 26,
+      "known_decisions": 1,
+      "learned_cells": 4,
+      "learned_work": 28,
+      "partial_cells": 4,
+      "partial_work": 25,
+      "queries": 3,
+      "truth": true
+    }
+  ],
+  "totals": {
+    "heuristic_cells": 23,
+    "heuristic_work": 162,
+    "known_decisions": 5,
+    "learned_cells": 25,
+    "learned_work": 166,
+    "partial_cells": 25,
+    "partial_work": 150,
+    "queries": 16
+  },
+  "training_actions": 27,
+  "training_instances": 21
+}

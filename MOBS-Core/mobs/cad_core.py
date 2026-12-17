@@ -6,10 +6,14 @@ All resource aborts are explicit; no partial decomposition is reported as exact.
 from fractions import Fraction as Q
 from functools import lru_cache,cmp_to_key
 from itertools import combinations
+from contextvars import ContextVar
 from .protocol import need
 from .exact_real_backend import isolate,sturm_count
 
 class CADLimit(Exception):pass
+
+# Opt-in session-wide meter; ordinary engines keep their historical semantics.
+GLOBAL_WORK_METER = ContextVar("cad_global_work_meter", default=None)
 
 def rational(x):return Q(int(x.p),int(x.q))
 
@@ -22,6 +26,8 @@ class CAD:
         import sympy as sp
         self.s=sp;self.n=dimension;self.x=sp.symbols('c0:'+str(dimension));self.order=order;self.limits=limits;self.levels=[set() for _ in range(dimension)];self.work=0;self.cells=[];self.stack_count=[0]*dimension;self.nullifications=0;self.degree_drops=0;self._field=lru_cache(maxsize=256)(self.field);self._interval=lru_cache(maxsize=4096)(self.interval);self._sign=lru_cache(maxsize=8192)(self.sign);self._roots=lru_cache(maxsize=1024)(self.roots);self._factors=lru_cache(maxsize=4096)(self.factors)
     def tick(self,n=1):
+        meter = GLOBAL_WORK_METER.get()
+        if meter is not None: meter.charge(n)
         self.work+=n
         if self.work>self.limits['max_work']:raise CADLimit('work cap')
     def check_poly(self,p):

@@ -58,7 +58,11 @@ class EquationalCAD(CAD):
         self.add(self.guard)
         ec={p for p in self._factors(self.guard) if x in p.free_symbols}
         need(bool(ec),'EC must depend on innermost coordinate')
-        ps=self.ordered(k);tr={p:self.truncations(p,k) for p in ps};seen=set()
+        ps=self.ordered(k)
+        controller=getattr(self,'controller',None)
+        if controller is not None:
+            ps=controller.ec_projection(self,k,ps,ec)
+        tr={p:self.truncations(p,k) for p in ps};seen=set()
         def pair(p,q):
             key=tuple(sorted((p,q),key=s.default_sort_key))
             if key not in seen:
@@ -77,6 +81,9 @@ class EquationalCAD(CAD):
         omitted+=sum(len(tr[p]) for p in ps if p not in ec)
         self.ec_stats.update(top_polynomials=len(ps),ec_factors=len(ec),psc_pairs=len(seen),omitted_pairs=omitted)
         # Full derivative closure and full PSC projection at every lower level.
+        if controller is not None:
+            from .internal_cad_acquisition import InstrumentedCAD
+            return InstrumentedCAD.project(self,top=k-1)
         return super().project(top=k-1)
 
     def equational_roots(self,base):
@@ -100,7 +107,7 @@ def ec_options(strategy='zero_first',pruning=True,ordering='input',fallback=True
     return settings(strategy,pruning,ordering)|{'fallback':fallback}
 
 
-def run(raw,strategy='zero_first',pruning=True,ordering='input',fallback=True):
+def run(raw,strategy='zero_first',pruning=True,ordering='input',fallback=True,_controller=None,_checkpoint_factory=None):
     ec_options(strategy,pruning,ordering,fallback)
     opts=dict(strategy=strategy,pruning=pruning,ordering=ordering)
     order,qs=reorder(raw,ordering);d=raw['dimension'];chosen=None
@@ -113,9 +120,11 @@ def run(raw,strategy='zero_first',pruning=True,ordering='input',fallback=True):
         details['guard']=ser(chosen)
         holder=[]
         def factory(*a):
-            C=EquationalCAD(*a,chosen);holder.append(C);return C
+            C=EquationalCAD(*a,chosen) if _checkpoint_factory is None else _checkpoint_factory(EquationalCAD,*a,chosen);holder.append(C)
+            if _controller is not None:C.controller=_controller
+            return C
         try:
-            r,c,C=full_run(raw,**opts,_factory=factory)
+            r,c,C=full_run(raw,**opts,_factory=factory,_controller=_controller)
             details.update(mode='reduced',statistics=holder[0].ec_stats)
             return r|{'equational':details},c,C
         except ECNullification as e:
@@ -123,7 +132,13 @@ def run(raw,strategy='zero_first',pruning=True,ordering='input',fallback=True):
     details['fallback_reason']=reason
     if not fallback:
         return dict(status='unknown',reason=reason,truth=None,formula=None,free_variables=raw['free_variables'],certificates=1,exact=0,equational=details|{'mode':'unresolved'}),None,None
-    r,c,C=full_run(raw,**opts)
+    if _controller is None:
+        r,c,C=full_run(raw,**opts) if _checkpoint_factory is None else full_run(raw,**opts,_factory=lambda *a:_checkpoint_factory(CAD,*a))
+    else:
+        from .internal_cad_acquisition import InstrumentedCAD
+        _controller.previous.clear()
+        _controller.attempt+=1
+        r,c,C=full_run(raw,**opts,_factory=lambda d,o,l:(InstrumentedCAD(d,o,l,_controller) if _checkpoint_factory is None else _checkpoint_factory(InstrumentedCAD,d,o,l,_controller)),_controller=_controller)
     return r|{'equational':details},c,C
 
 

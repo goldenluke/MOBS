@@ -4,7 +4,7 @@ from pathlib import Path
 from fractions import Fraction as Q
 from collections import defaultdict
 
-VERSION='1.6.59'
+VERSION='1.7.7'
 TOL=Q(1,100)
 REPS=('coarse','auxiliary','joint')
 MAX_BYTES=64*1024*1024

@@ -1,0 +1,319 @@
+{
+  "version": "1.7.4",
+  "inherited_jobs_unchanged": 1776,
+  "reference": {
+    "jobs": 1788,
+    "certificates": 11048,
+    "exact": 10655,
+    "kinds": 292
+  },
+  "new_jobs": 12,
+  "new_certificates": 12,
+  "new_exact": 8,
+  "new_nonexact": 4,
+  "new_tests": 34,
+  "new_tests_passed": true,
+  "full_suite_tests": 2822,
+  "full_suite_passed": true,
+  "regression_groups": [
+    {
+      "group": 0,
+      "tests": 705,
+      "seconds": 172.606,
+      "passed": true,
+      "log": "regression_1.7.4_group_0.log"
+    },
+    {
+      "group": 1,
+      "tests": 706,
+      "seconds": 78.257,
+      "passed": true,
+      "log": "regression_1.7.4_group_1.log"
+    },
+    {
+      "group": 2,
+      "tests": 705,
+      "seconds": 139.648,
+      "passed": true,
+      "log": "regression_1.7.4_group_2.log"
+    },
+    {
+      "group": 3,
+      "tests": 706,
+      "seconds": 140.226,
+      "passed": true,
+      "log": "regression_1.7.4_group_3.log"
+    }
+  ],
+  "source_wheel_reports_byte_identical": true,
+  "controls_source_wheel_reports_byte_identical": true,
+  "physical_receipt_reports_byte_identical": true,
+  "physical_receipts": 19,
+  "physical_control_summary": {
+    "adaptive": {
+      "exact": 1,
+      "ledger": {
+        "active": 0,
+        "attempts": 6,
+        "denials": 0,
+        "events": 26,
+        "peak_reserved_memory_bytes": 268435456,
+        "peak_workers": 1,
+        "refusals": 0,
+        "remaining": 985,
+        "reserved_cpu_seconds_total": 72,
+        "reserved_memory_bytes": 0,
+        "spent": 15
+      },
+      "physical_telemetry_authenticated": false,
+      "receipts": [
+        {
+          "exact": 0,
+          "mathematical": true,
+          "spent": 1,
+          "verified": true
+        },
+        {
+          "exact": 0,
+          "mathematical": true,
+          "spent": 1,
+          "verified": true
+        },
+        {
+          "exact": 0,
+          "mathematical": true,
+          "spent": 8,
+          "verified": true
+        },
+        {
+          "exact": 0,
+          "mathematical": true,
+          "spent": 4,
+          "verified": true
+        },
+        {
+          "exact": 0,
+          "mathematical": true,
+          "spent": 1,
+          "verified": true
+        },
+        {
+          "exact": 1,
+          "mathematical": true,
+          "spent": 0,
+          "verified": true
+        }
+      ],
+      "stop": "certifiable_result"
+    },
+    "cpu-quota": {
+      "ledger": {
+        "active": 0,
+        "attempts": 1,
+        "denials": 0,
+        "events": 3,
+        "peak_reserved_memory_bytes": 268435456,
+        "peak_workers": 1,
+        "refusals": 1,
+        "remaining": 1000,
+        "reserved_cpu_seconds_total": 12,
+        "reserved_memory_bytes": 0,
+        "spent": 0
+      },
+      "receipts": [
+        {
+          "exact": 0,
+          "mathematical": false,
+          "spent": 0,
+          "verified": true
+        },
+        {
+          "exact": 0,
+          "mathematical": false,
+          "verified": true
+        }
+      ],
+      "statuses": [
+        "returned",
+        "reservation_refused"
+      ]
+    },
+    "global-deadline": {
+      "ledger": {
+        "active": 0,
+        "attempts": 1,
+        "denials": 0,
+        "events": 3,
+        "peak_reserved_memory_bytes": 268435456,
+        "peak_workers": 1,
+        "refusals": 1,
+        "remaining": 1000,
+        "reserved_cpu_seconds_total": 12,
+        "reserved_memory_bytes": 0,
+        "spent": 0
+      },
+      "receipts": [
+        {
+          "exact": 0,
+          "mathematical": false,
+          "spent": 0,
+          "verified": true
+        },
+        {
+          "exact": 0,
+          "mathematical": false,
+          "verified": true
+        }
+      ],
+      "statuses": [
+        "wall_timeout",
+        "reservation_refused"
+      ]
+    },
+    "parallel-four": {
+      "ledger": {
+        "active": 0,
+        "attempts": 4,
+        "denials": 0,
+        "events": 76,
+        "peak_reserved_memory_bytes": 536870912,
+        "peak_workers": 2,
+        "refusals": 0,
+        "remaining": 912,
+        "reserved_cpu_seconds_total": 48,
+        "reserved_memory_bytes": 0,
+        "spent": 88
+      },
+      "receipts": [
+        {
+          "exact": 1,
+          "mathematical": true,
+          "spent": 35,
+          "verified": true
+        },
+        {
+          "exact": 1,
+          "mathematical": true,
+          "spent": 15,
+          "verified": true
+        },
+        {
+          "exact": 1,
+          "mathematical": true,
+          "spent": 19,
+          "verified": true
+        },
+        {
+          "exact": 1,
+          "mathematical": true,
+          "spent": 19,
+          "verified": true
+        }
+      ],
+      "statuses": [
+        "returned",
+        "returned",
+        "returned",
+        "returned"
+      ]
+    },
+    "physical": {
+      "ledger": {
+        "active": 0,
+        "attempts": 3,
+        "denials": 0,
+        "events": 6,
+        "peak_reserved_memory_bytes": 268435456,
+        "peak_workers": 1,
+        "refusals": 0,
+        "remaining": 1000,
+        "reserved_cpu_seconds_total": 25,
+        "reserved_memory_bytes": 0,
+        "spent": 0
+      },
+      "receipts": [
+        {
+          "exact": 0,
+          "mathematical": false,
+          "spent": 0,
+          "verified": true
+        },
+        {
+          "exact": 0,
+          "mathematical": false,
+          "spent": 0,
+          "verified": true
+        },
+        {
+          "exact": 0,
+          "mathematical": false,
+          "spent": 0,
+          "verified": true
+        }
+      ],
+      "statuses": [
+        "wall_timeout",
+        "memory_limit",
+        "signal"
+      ]
+    },
+    "tight": {
+      "ledger": {
+        "active": 0,
+        "attempts": 2,
+        "denials": 2,
+        "events": 15,
+        "peak_reserved_memory_bytes": 536870912,
+        "peak_workers": 2,
+        "refusals": 0,
+        "remaining": 0,
+        "reserved_cpu_seconds_total": 24,
+        "reserved_memory_bytes": 0,
+        "spent": 10
+      },
+      "receipts": [
+        {
+          "exact": 0,
+          "mathematical": false,
+          "spent": 10,
+          "verified": true
+        },
+        {
+          "exact": 0,
+          "mathematical": false,
+          "spent": 0,
+          "verified": true
+        }
+      ],
+      "statuses": [
+        "budget_exhausted",
+        "budget_exhausted"
+      ]
+    }
+  },
+  "wheel": {
+    "version": "1.7.4",
+    "python_modules": 266,
+    "sha256": "403880a18013fa206020790db8a56e125d09c6be1a1dc8fd64b8cc6bdbead991"
+  },
+  "environment": {
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "sympy": "1.14.0",
+      "setuptools": "82.0.1",
+      "z3-solver": null
+    }
+  },
+  "limitations": [
+    "Linux prlimit and POSIX worker isolation; RLIMIT_AS is address space not aggregate RSS, no cgroup isolation.",
+    "CPU reservations are conservative and not actual measured CPU; SIGKILL is ambiguous. Wall watchdog can have scheduling/cleanup latency.",
+    "Parent supervisor, cold verification, and storage are outside worker caps.",
+    "Atomic SQLite single-host trusted storage; crash leaves orphan reservations fail-closed; no recovery of incomplete slices, rollback or administrator-tamper protection.",
+    "Adaptive policy is deterministic heuristic; automatic direct migration integral to conventional partial only; incompatible routes restart.",
+    "Physical receipt replay checks accounting and algebraic results, not authenticity of OS telemetry.",
+    "No external independent validation, no performance superiority claim; Z3 absent if environment entry null."
+  ]
+}

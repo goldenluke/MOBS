@@ -1,0 +1,70 @@
+{
+  "version": "1.7.3",
+  "inherited_jobs_unchanged": 1759,
+  "reference": {
+    "jobs": 1776,
+    "certificates": 11036,
+    "exact": 10647,
+    "kinds": 291
+  },
+  "new_jobs": 17,
+  "new_certificates": 17,
+  "new_exact": 13,
+  "new_inconclusive": 4,
+  "new_tests": 28,
+  "new_tests_passed": true,
+  "full_suite_tests": 2788,
+  "full_suite_passed": true,
+  "regression_groups": [
+    {
+      "group": 0,
+      "tests": 697,
+      "passed": true,
+      "log": "regression_1.7.3_group_0.log"
+    },
+    {
+      "group": 1,
+      "tests": 697,
+      "passed": true,
+      "log": "regression_1.7.3_group_1.log"
+    },
+    {
+      "group": 2,
+      "tests": 697,
+      "passed": true,
+      "log": "regression_1.7.3_group_2.log"
+    },
+    {
+      "group": 3,
+      "tests": 697,
+      "passed": true,
+      "log": "regression_1.7.3_group_3.log"
+    }
+  ],
+  "source_wheel_reports_byte_identical": true,
+  "controls_source_wheel_reports_byte_identical": true,
+  "prefix_crosscheck": 226,
+  "wheel": {
+    "version": "1.7.3",
+    "python_modules": 263,
+    "sha256": "2c99508da3422c268e27ee3f359b3bfd4a9bcec074e88af5e7c51452334dd80a"
+  },
+  "environment": {
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "sympy": "1.14.0",
+      "setuptools": "82.0.1",
+      "z3-solver": null
+    }
+  },
+  "limitations": [
+    "Global cap covers CAD.tick units only, not wall time, memory, all algebraic work or verification.",
+    "Single serial lineage; no concurrency, crash-safe accounting of in-flight work or rollback protection.",
+    "Explicit state mode for conventional integral, partial and equational; journal mode for all four routes including instrumented.",
+    "Exhaustion discards incomplete slice but retains authorized debits; terminal session.",
+    "No independent external validation or individual reexecution of every archived example; Z3 absent."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "additional_new_tests_after_full_discovery": 3,
+  "crosscheck_cases": 48,
+  "crosscheck_exact_agreement": 48,
+  "distinct_tests_passed": 2582,
+  "environment": {
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "setuptools": "82.0.1",
+      "sympy": "1.14.0",
+      "z3-solver": null
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]"
+  },
+  "full_suite_passed": true,
+  "full_suite_seconds": 284.553,
+  "full_suite_tests": 2579,
+  "inherited_jobs_unchanged": 1585,
+  "new_certificates": 13,
+  "new_controls_source_wheel_reports_byte_identical": true,
+  "new_exact": 13,
+  "new_jobs": 11,
+  "new_tests": 22,
+  "new_tests_passed": true,
+  "reference": {
+    "certificates": 10687,
+    "exact": 10314,
+    "jobs": 1596,
+    "kinds": 280
+  },
+  "scope": "Full regression plus 3 targeted tests added after discovery; consolidated reference replay from source and wheel; new controls verified without numerical dependencies; independent small tree enumeration with shared LP verifier; no external validation or separately replayed archived examples.",
+  "source_full_replay": true,
+  "source_wheel_reports_byte_identical": true,
+  "version": "1.6.64",
+  "wheel": {
+    "python_modules": 253,
+    "sha256": "3ee15618c6162a7d60fcd87272002bb6a5377920122a9203b5a40f6865f4485d",
+    "version": "1.6.64"
+  },
+  "wheel_full_replay": true
+}

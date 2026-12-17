@@ -1,0 +1,43 @@
+{
+  "all_tests_passed_without_skips": true,
+  "environment": {
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "setuptools": "82.0.1",
+      "sympy": "1.14.0",
+      "z3-solver": null
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]"
+  },
+  "inherited_jobs_unchanged": 1548,
+  "inherited_tests": 2498,
+  "new_certificates": 313,
+  "new_exact": 313,
+  "new_jobs": 19,
+  "new_tests": 25,
+  "reference": {
+    "certificates": 10613,
+    "exact": 10241,
+    "jobs": 1567,
+    "kinds": 271
+  },
+  "scope": "Full consolidated reference replay (not every archived intermediate historical bundle); complete inherited unittest suite and new module; optional z3 not installed, portable verifier replayed; historical examples outside reference not all rerun separately.",
+  "source_full_replay": true,
+  "source_provenance": {
+    "jobs": 12,
+    "scope": "Recorded costs only; fixed first-attempt cap/penalty, no population inference.",
+    "sha256": "dd74212a24ead470010e6e40ee70eff46108190217fe3aa24b52125c4a9eac0b"
+  },
+  "source_wheel_reports_byte_identical": true,
+  "test_execution": "full inherited unittest discovery plus new module separately; disjoint logs",
+  "total_tests": 2523,
+  "version": "1.6.61",
+  "wheel": {
+    "python_modules": 249,
+    "sha256": "eccb4dff67a2aeea17e970b29e392a0fdc04fa8fd503556f4d7eaaf5269f9b36",
+    "version": "1.6.61"
+  },
+  "wheel_full_replay": true
+}

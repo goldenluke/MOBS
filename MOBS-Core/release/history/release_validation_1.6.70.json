@@ -1,0 +1,66 @@
+{
+  "conclusive_equivalence": 26,
+  "environment": {
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "setuptools": "82.0.1",
+      "sympy": "1.14.0",
+      "z3-solver": null
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]"
+  },
+  "full_suite_passed": true,
+  "full_suite_tests": 2687,
+  "inconclusive_controls": 4,
+  "inherited_jobs_unchanged": 1674,
+  "limitations": [
+    "Elimination only; no learned policy or new projection operator",
+    "Query cap shared, not global algebraic work or wall-clock budget",
+    "Work counters may exclude discarded attempts and local scheduling overhead",
+    "CAD replay shares the algebraic engine; no external validation",
+    "Z3 unavailable",
+    "Archived intermediate examples not individually replayed"
+  ],
+  "new_certificates": 30,
+  "new_controls_source_wheel_cli_jobs_reports_match": true,
+  "new_exact": 26,
+  "new_jobs": 30,
+  "new_tests": 19,
+  "new_tests_passed": true,
+  "reference": {
+    "certificates": 10964,
+    "exact": 10584,
+    "jobs": 1704,
+    "kinds": 286
+  },
+  "regression_groups": [
+    {
+      "group": 0,
+      "log": "regression_1.6.70_group_0.log",
+      "passed": true,
+      "tests": 671
+    },
+    {
+      "group": 1,
+      "log": "regression_1.6.70_group_1.log",
+      "passed": true,
+      "tests": 672
+    },
+    {
+      "group": 2,
+      "log": "regression_1.6.70_group_2.log",
+      "passed": true,
+      "tests": 672
+    },
+    {
+      "group": 3,
+      "log": "regression_1.6.70_group_3.log",
+      "passed": true,
+      "tests": 672
+    }
+  ],
+  "source_wheel_reports_byte_identical": true,
+  "version": "1.6.70"
+}

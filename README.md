@@ -1,472 +1,390 @@
-# MOBS — Minimax Obstruction Benchmark Suite
+# Minimax Obstruction Benchmark Suite
 
-O MOBS é uma biblioteca de pesquisa matemática baseada na **Teoria Matemática dos Perfis de Obstrução Minimax (POM)**. Seu propósito é investigar o que pode ser recuperado, representado ou decidido quando diferentes funções, cenários ou mecanismos precisam compartilhar recursos informacionais e regras de decisão.
+A research infrastructure for minimax obstructions, the limits of information representation, and certified computational optimization.
 
-A questão central não é apenas quanto um algoritmo consegue recuperar, mas **qual é o melhor desempenho que qualquer estratégia admissível pode garantir sob um contrato matemático explícito**. O projeto distingue limitações do algoritmo, da representação, da informação disponível e da estrutura do próprio problema.
+MOBS Core investigates a fundamental question: **what limitations arise when different problems must be solved using a shared representation, set of resources, or strategy?**
 
-O Core é independente de domínio. Reúne modelos abstratos, solucionadores, verificadores de certificados, contraexemplos e benchmarks sintéticos. Não constitui um produto aplicado validado nem uma biblioteca de propósito geral para todos os problemas de otimização.
+The project combines game theory, robust optimization, mathematical programming, statistical inference, and computational algebraic geometry. Its infrastructure supports the quantification of incompatibilities, the identification of obstruction witnesses, the synthesis of minimax strategies, and the verification of bounds through reproducible mathematical certificates.
 
-[Fundamentação](#fundamentação-matemática) · [Capacidades](#capacidades-do-core) · [CAD e aprendizagem](#cad-adaptativa-e-aprendizagem-de-desempenho) · [Instalação](#instalação) · [Exemplos](#exemplos-reproduzíveis) · [Validação](#validação-e-reprodutibilidade) · [Documentação](#documentação) · [Limitações](#escopo-e-limitações)
+The 1.7 series extends this investigation to the solving process itself: solvers can persist states, share algebraic knowledge, compete for resources within a global budget, and learn scheduling policies.
 
-## O problema científico
+> **Scientific status:** experimental research software. Certification of an instance under stated assumptions does not imply population-level validation, general performance superiority, or suitability for safety-critical applications.
 
-Uma representação pode ser suficiente para recuperar cada informação isoladamente e, ainda assim, ser inadequada quando várias informações precisam ser recuperadas por uma regra compartilhada. Uma política pode funcionar em cada mecanismo conhecido e falhar quando precisa agir sem identificar qual mecanismo está em vigor. Uma sequência de decisões pode ser localmente viável e globalmente incompatível.
+## Table of contents
 
-O MOBS investiga essas situações por meio de problemas de otimização e certificados que procuram responder a perguntas como:
+- [Mathematical foundations](#mathematical-foundations)
+- [MOBS Core capabilities](#mobs-core-capabilities)
+- [Architecture](#architecture)
+- [What's new in version 1.7.7](#whats-new-in-version-177)
+- [Installation](#installation)
+- [Getting started](#getting-started)
+- [Policy synthesis and checkpoints](#policy-synthesis-and-checkpoints)
+- [Validation and reproducibility](#validation-and-reproducibility)
+- [Applications and research directions](#applications-and-research-directions)
+- [Repository structure](#repository-structure)
+- [Limitations and roadmap](#limitations-and-roadmap)
+- [Citation and contributions](#citation-and-contributions)
+- [License](#license)
 
-- Qual é o menor risco simultaneamente garantível em uma família de cenários?
-- Qual é a menor subfamília capaz de testemunhar a dificuldade global?
-- Quanto da obstrução coletiva é invisível à análise de pares?
-- Quanto se perde ao compartilhar uma representação, um decodificador, uma política ou um orçamento de observações?
-- Uma garantia é impossível ou apenas não foi encontrada pelo solucionador?
-- Como esses limites se alteram sob incerteza amostral, causalidade, adaptação temporal e memória?
+## Mathematical foundations
 
-## Fundamentação matemática
-
-### Perfis de obstrução minimax
-
-Seja $K$ um kernel estocástico finito. Para cada cenário $i$, sejam $g_i$ um alvo escalar e $s_i>0$ uma escala de normalização. Uma regra de recuperação compartilhada $a$ induz a perda
-
-$$
-L_i(a)=\frac{1}{s_i}\sum_v K_{iv}|a_v-g_i|.
-$$
-
-Para cada subfamília não vazia $J$, define-se
+Consider a finite set of contexts $I$, a stochastic representation $K$ over an alphabet $X$, scalar targets $g_i$, and positive scales $s_i$. For a shared decoder $a$, the loss in context $i$ is
 
 $$
-\mathcal S_J(K)=\inf_a\max_{i\in J}L_i(a).
+L_i(a)=\sum_{x\in X} K_{ix}\frac{|a_x-g_i|}{s_i}.
 $$
 
-O perfil cardinal de obstrução organiza os riscos de acordo com a cardinalidade das subfamílias:
+The minimax risk of a nonempty subfamily $J\subseteq I$ is
 
 $$
-\mathfrak O_k(K)=\max_{1\leq |J|\leq k}\mathcal S_J(K),\qquad k=1,\ldots,n.
+S_J=\min_a\max_{i\in J} L_i(a).
 $$
 
-Por inclusão das famílias admissíveis, $\mathfrak O_1\leq\cdots\leq\mathfrak O_n$. O risco global é $\mathfrak O_n$. A menor cardinalidade que o testemunha é
+The **minimax obstruction profile** describes how this risk evolves with subfamily cardinality:
 
 $$
-\kappa=\min\{k:\mathfrak O_k=\mathfrak O_n\}.
+\mathfrak O_k=\max_{1\leq |J|\leq k}S_J.
 $$
 
-Para $n\geq2$, o excesso coletivo é
+Two central quantities are the collective excess and the critical order:
 
 $$
-\Delta_{\mathrm{col}}=\mathfrak O_n-\mathfrak O_2.
+\Delta_{\mathrm{col}}=S_I-\mathfrak O_2,
+\qquad
+\kappa_{\mathrm{obs}}=\min\{k:\mathfrak O_k=S_I\}.
 $$
 
-Quando $\Delta_{\mathrm{col}}>0$, o pior problema pareado não reproduz integralmente a obstrução global. Essa conclusão é relativa ao modelo, à perda e à classe de estratégias especificados.
+The collective excess measures the portion of global incompatibility that an exclusively pairwise analysis cannot capture. The critical order identifies the smallest subfamily size required to attain the global risk. When the bounds do not coincide, MOBS retains intervals rather than incorrectly reporting exact values.
 
-No contrato estático escalar sob perda absoluta, uma das leis cardinais estudadas é
+### Primal–dual certification
 
-$$
-\mathfrak O_k\geq\frac{k-1}{\ell-1}\mathfrak O_\ell,
-\qquad 2\leq k\leq\ell\leq n.
-$$
-
-As extensões vetoriais, robustas, topológicas e dinâmicas têm hipóteses próprias. Não se deve transferir automaticamente essa lei a qualquer jogo ou problema estocástico.
-
-### Da recuperação estática à decisão robusta
-
-Para uma classe de políticas $\Pi$, uma família de mecanismos $\Theta$ e uma perda funcional $R$, a formulação robusta assume a forma
+A numerical solver may propose a decoder or a strategy, but its validity is assessed separately. For the scalar core, an adversarial prior provides a lower bound $D(\lambda)$, and a decoder provides an upper bound $U(a)$:
 
 $$
-V_{\mathrm{rob}}=\inf_{\pi\in\Pi}\sup_{\theta\in\Theta}R(\pi,\theta).
+D(\lambda)\leq S_J\leq U(a).
 $$
 
-Quando o mecanismo pode ser conhecido antes da escolha da política, a ordem de otimização muda. Com as mesmas classes admissíveis,
+When both bounds coincide in rational arithmetic, an exact certificate is obtained. Additional algebraic and statistical contracts have their own assumptions and verifiers. A certified equality for a finite game does not establish optimality outside that game.
 
-$$
-\inf_\pi\inf_\theta R(\pi,\theta)
-\leq \sup_\theta\inf_\pi R(\pi,\theta)
-\leq \inf_\pi\sup_\theta R(\pi,\theta).
-$$
+See the [mathematical contract of the core](docs/NUCLEO.md) and the [architecture](docs/ARQUITETURA.md).
 
-O intervalo entre o valor informado e o robusto expressa o custo de decidir sem conhecer previamente o mecanismo, dentro do contrato adotado.
+## MOBS Core capabilities
 
-O Core também distingue perda esperada, regret, risco de cauda, custo médio assintótico e garantias probabilísticas. Por exemplo, para uma perda aleatória integrável $Z$ e massa de cauda superior $\alpha\in(0,1]$,
+| Domain | Research capabilities |
+|---|---|
+| Minimax profiles | Global risk, cardinality profiles, witnesses, collective excess, and critical order |
+| Representations and capacity | Stochastic encoders, vector-valued losses, shared capacity, multifunctional representations, and budget-constrained optimization |
+| Combinatorial structures | Representation selection, decompositions, treewidth, bounds, and certified search |
+| Uncertainty | Conditional kernels, robustness, divergences, couplings, and ambiguity sets |
+| Dynamics and decision-making | Adaptive policies, finite and infinite horizons under specific contracts, regret, CVaR, and controllers |
+| Inference | Confidence bounds, unknown kernels, adaptive acquisition, and confidence sequences valid under adaptive stopping |
+| Algebraic geometry | Quantifier elimination, semialgebraic decision problems, and full, partial, equational, and local CAD engines |
+| Solver selection | Contexts, information acquisition, internal policy learning, and minimax synthesis |
+| Resumable execution | Persistent states, checkpoints, algebraic primitive banks, and compatible prefix transfer |
+| Supervision and scheduling | Concurrent atomic budgets, Linux process supervision, reservation recovery, and hierarchical learning |
 
-$$
-\operatorname{CVaR}_\alpha(Z)=\inf_{\eta\in\mathbb R}
-\left\{\eta+\frac{\mathbb E[(Z-\eta)_+]}{\alpha}\right\}.
-$$
+Each extension has its own scope. The existence of a module does not imply that it solves the unrestricted version of the corresponding problem. The documents in [`docs/`](docs/) specify these contracts.
 
-Esses funcionais não são intercambiáveis. A classe de políticas, a informação observável, a ordem das escolhas e a temporalidade do risco integram o contrato matemático de cada problema.
-
-### Certificação semialgébrica
-
-Uma garantia robusta pode ser escrita, por exemplo, como
-
-$$
-\exists w\in\mathcal P\;\forall\theta\in\Theta:\ J(w,\theta)\leq z.
-$$
-
-Quando os domínios e o desempenho possuem representações semialgébricas adequadas, a eliminação de quantificadores permite descrever os limiares admissíveis, identificar extremos algébricos e distinguir valores atingidos de ínfimos ou supremos não atingidos.
-
-Para a refutação de sistemas polinomiais, uma identidade verificável da forma
-
-$$
--1=\sum_I\sigma_I(x)\prod_{i\in I}g_i(x)+\sum_jq_j(x)h_j(x)
-$$
-
-com $\sigma_I$ somas de quadrados certifica a inviabilidade de $g_i(x)\geq0$, $h_j(x)=0$: em qualquer ponto admissível, o lado direito seria não negativo. O Core contém uma rota de verificação racional dessas identidades que não depende de Z3, NumPy, SciPy ou SymPy.
-
-## Capacidades do Core
-
-| Eixo | Capacidades implementadas nos contratos suportados |
-| --- | --- |
-| Perfis minimax | Risco global, perfil cardinal, ordem crítica, excesso coletivo, testemunhas e limites certificados |
-| Geometria e representação | Perdas escalares e vetoriais, capacidade de codificadores compartilhados, múltiplos alvos, normas e compatibilidade |
-| Otimização combinatória | Seleção de observações, custos heterogêneos, restrições de recursos e decomposições estruturais |
-| Topologia | Nervos de compatibilidade, filtrações e homologia persistente |
-| Aquisição adaptativa | Políticas sequenciais, observações condicionais, estados ocultos, custos e informação parcial |
-| Estatística e aprendizagem | Incerteza amostral, aprendizagem de kernels, exploração ativa e estimação de mecanismos |
-| Robustez distribucional | Ambiguidade persistente, retangular e não retangular; variação total, Wasserstein-1 e KL |
-| Regret e risco | Regret esperado, probabilístico e contrafactual; CVaR estático, conjunto e aninhado; limites de alta probabilidade |
-| Causalidade | Acoplamentos contrafactuais, mundos estruturais compartilhados, independências latentes e fatorações dinâmicas |
-| Horizonte infinito | Desconto, custo médio, classes recorrentes, controladores de estados finitos e cotas para estratégias gerais em contratos específicos |
-| Síntese paramétrica | Otimização simultânea de políticas e parâmetros; valores cooperativos, informados e robustos |
-| Kernels não lineares | Famílias polinomiais e racionais, mudanças de suporte, singularidades, polos e extremos não atingidos |
-| Geometria algébrica real | Decisão semialgébrica, isolamento de raízes, identificação automática de ótimos algébricos e eliminação de quantificadores |
-| Inviabilidade | Certificados lineares e polinomiais, matrizes de Gram verificadas racionalmente e refutação de violações de limites |
-| Seleção de solucionadores | Portfólio CAD adaptativo, aprendizagem empírica de desempenho, atualização de modelos e fallback certificado |
-
-A modularidade não implica que toda combinação dessas capacidades esteja implementada. Consulte os contratos e os limites de cada extensão.
-
-## CAD adaptativa e aprendizagem de desempenho
-
-A decomposição algébrica cilíndrica (CAD) constitui uma das rotas de decisão do Core. A arquitetura foi ampliada em etapas:
-
-| Rota ou extensão | Versão | Estratégia |
-| --- | --- | --- |
-| Integral | 1.6.49 | Projeção conservadora e levantamento completo |
-| Parcial | 1.6.54 | Poda lógica, levantamento seletivo e encerramento antecipado de quantificadores |
-| Equacional | 1.6.56 | Projeção reduzida orientada por equações obrigatórias, com tratamento conservador de degenerescências |
-| Local | 1.6.57 | Decomposição lógica, guardas, especialização racional de fibras e reutilização de projeções |
-| Adaptativa | 1.6.58 | Escolha estrutural da rota, feedback de interrupções e escalonamento de limites |
-| Aprendida | 1.6.59 | Estimativa empírica de custo e probabilidade de conclusão, com abstenção e fallback |
+## Architecture
 
 ```mermaid
 flowchart TD
-    F[Problema semialgébrico] --> S[Características estruturais]
-    H[Histórico de execução] --> M[Modelo de desempenho]
-    S --> P[Seletor de rotas]
-    M --> P
-    P --> A[CAD integral]
-    P --> B[CAD parcial]
-    P --> C[CAD equacional]
-    P --> D[CAD local]
-    A --> V[Verificação da rota]
-    B --> V
-    C --> V
-    D --> V
-    V -->|Conclusivo| R[Resultado certificado]
-    V -->|Inconclusivo| T[Nova tentativa ou unknown]
+    A[Problem and representation] --> B[Minimax profiles and optimization]
+    B --> C[Numerical or algebraic proposal]
+    C --> D[Certificate verification]
+    A --> E[CAD scheduler]
+    E --> F[Global budget and supervisor]
+    F --> G[Full CAD]
+    F --> H[Partial CAD]
+    F --> I[Equational CAD]
+    F --> J[Local CAD]
+    G --> K[Persistent states and primitive bank]
+    H --> K
+    I --> K
+    J --> K
+    K --> E
+    K --> D
+    D --> L[Report: exact, bounded, or inconclusive]
 ```
 
-O seletor aprendido utiliza 15 características estruturais e vizinhança ponderada. Para uma rota $a$, estima a perda operacional $C_a+P(1-S_a)$, em que $C_a$ é o custo observado, $S_a$ indica conclusão e $P$ penaliza tentativas inconclusivas. A previsão é regularizada e utiliza somente observações compatíveis com a tarefa, a configuração e os limites da tentativa. Sem suporte suficiente para as rotas permitidas, o seletor retorna à heurística estrutural.
+The learning layer guides admissible choices; it does not replace the algebraic obligations of projection and lifting. The supervisor controls resources, while mathematical verification reproduces results under the relevant job contract.
 
-**O modelo orienta a busca, não demonstra a conclusão.** Cada resultado conclusivo continua sujeito à verificação algébrica da rota correspondente. O modelo utilizado é vinculado ao certificado, permitindo reproduzir a decisão de seleção mesmo após atualizações do histórico.
+## What's new in version 1.7.7
 
-### Evidências de desempenho
+This release consolidates the resource supervision, hierarchical scheduling, and checkpoint optimization developments initiated in the 1.7 series.
 
-| Experimento | Resultado observado |
-| --- | --- |
-| CAD parcial versus integral (18 controles) | 3.357 → 456 células; redução de 86,42%; concordância 18/18 |
-| CAD equacional versus parcial (22 comparações concluídas) | 736 → 240 células; redução de 67,39% |
-| CAD local versus equacional (26 comparações concluídas) | 397 → 500 células; aumento de 25,94% |
-| Seleção adaptativa (24 controles) | 24/24 conclusivos; 83 concordâncias em 96 comparações, 13 inconclusivas |
+| Feature | Status in 1.7.7 |
+|---|---|
+| Checkpoints and inter-engine transfer | Available, subject to structural compatibility |
+| Shared atomic logical budget | Implemented and tested |
+| CPU, virtual address space, and deadline limits | Linux supervision implemented |
+| Orphaned reservation recovery | Tested with supervisor failure and a surviving child process |
+| Cgroups v2 | Experimental; actual enforcement not tested |
+| Interrupted execution-slice recovery | From the last persisted boundary |
+| Hierarchical learning | Two-level, tabular, updated between episodes |
+| Minimax scheduling synthesis | Certified over a finite catalog |
+| Checkpoint cost optimization | Certified for the declared cost function |
 
-As reduções não são cumulativas, pois as baterias são diferentes. A localização pode ser vantajosa em problemas separáveis e mais cara em problemas acoplados.
+The loss function of a scheduling policy may combine logical work $W$, scheduling actions $A$, serialized bytes $D$, and a completion indicator $S$:
 
-**Aprendizagem de desempenho — 1.6.59.** O modelo congelado contém 96 observações de 24 instâncias históricas; 32 observações de oito novos controles ficaram fora do treinamento. Na validação retrospectiva, os grupos de problemas avaliados foram excluídos do treino.
+$$
+L_i(\pi)=W_i(\pi)+\alpha A_i(\pi)+\beta D_i(\pi)+P(1-S_i(\pi)).
+$$
 
-| Métrica | Heurística | Seleção aprendida |
-| --- | ---: | ---: |
-| Primeiras tentativas conclusivas (validação agrupada) | 23/24 | 24/24 |
-| Perda penalizada média da primeira tentativa | 150,604 ms | 70,929 ms |
-| Custo médio simulado do portfólio | 68,029 ms | 70,929 ms |
-| Primeiras tentativas conclusivas (oito novos controles) | 8/8 | 8/8 |
-| Custo médio nos oito novos controles | 11,544 ms | 12,061 ms |
+The synthesis computes the best mixture of policies in the catalog against the worst declared instance. The modeled cost is not equivalent to physical runtime, energy consumption, or measured I/O.
 
-A perda penalizada retrospectiva diminuiu, mas o custo médio simulado do portfólio aumentou 4,26% e o custo médio nos oito novos controles aumentou 4,48%. Não há evidência de aceleração geral. O corpus é pequeno, sintético e baseado em medições isoladas; os custos do portfólio são simulados a partir dessas medições. Os limites estruturais não são timeouts e a penalização não corresponde ao PAR10 clássico.
+**Results from the release controls:**
 
-Dados: [modelo congelado](learned_cad_model.json) · [telemetria](learned_cad_telemetry.json) · [validação](learned_cad_validation.json) · [metodologia](docs/APRENDIZAGEM_DESEMPENHO_SOLUCIONADORES.md).
+- Game with six problems and 16 policies: optimal worst-case expected regret of $12/7$, versus $3$ for the best deterministic policy in the catalog (a 42.86% reduction).
+- Checkpoint cost control: rational optimum of $921/50$ (18.42 units) among four candidate policies.
+- Hierarchical learning: nine training problems, six held-out test problems, and 38 lower-level decisions across episodes; all 15 episodes were conclusive.
+- Held-out test: modeled cost of 98 for the learned policy, 98 for fixed-slice partial CAD, and approximately 135.19 for the adaptive reference heuristic. **No superiority over the best fixed baseline was demonstrated.**
 
-## Instalação
+Details: [hierarchical scheduling](docs/ESCALONAMENTO_HIERARQUICO_CAD.md), [controls and evidence](release/evidence/hierarchical_1.7.7/), and the [release report](release_validation_1.7.7.json).
 
-Requer Python 3.11 ou superior, em uma plataforma compatível com as dependências declaradas em [`pyproject.toml`](pyproject.toml).
+## Installation
+
+Requirements: Python 3.11 or later (according to project metadata), with compatible dependency versions. The 1.7.7 audit used Python 3.13.5 on Linux, NumPy 2.3.5, SciPy 1.17.0, and SymPy 1.14.0. For reproducibility, prefer this environment.
 
 ```bash
 git clone https://github.com/goldenluke/MOBS.git
 cd MOBS
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install '.[cad,projection,algebraic]'
-python -m mobs --help
+python -m pip install --upgrade pip
+python -m pip install '.[cad]'
 ```
 
-No Windows, ative o ambiente com `.venv\Scripts\Activate.ps1` no PowerShell. Se estiver utilizando a distribuição ZIP, basta extraí-la e executar os comandos na sua raiz, sem clonar novamente.
-
-O pacote básico (`python -m pip install .`) declara NumPy 2.3.5 e SciPy 1.17.0. Os extras `cad` e `projection` acrescentam SymPy; o extra `algebraic` instala Z3 para os contratos históricos que o utilizam. A CAD própria não executa Z3, mas utiliza SymPy em operações algébricas elementares.
-
-A distribuição 1.6.59 inclui o wheel instalável:
+To install only the core, use `python -m pip install .`. The optional `algebraic` extra installs Z3; `cad` installs SymPy. Physical process supervision requires Linux and `prlimit`; cgroups v2 requires a previously delegated subtree with the memory controller enabled. Administrative privileges are not required for the mathematical core.
 
 ```bash
-python -m pip install 'dist/mobs_minimax-1.6.59-py3-none-any.whl[cad,projection,algebraic]'
+mobs --help
 ```
 
-## Exemplos reproduzíveis
+## Getting started
 
-### 1. Obstrução coletiva invisível à análise de pares
+Run the examples from the repository root. Output files must be new: the certificate publisher does not overwrite existing files.
 
-Três cenários compartilham dois resultados observáveis. A tolerância desejada é $2/5$.
+### 1. Compute and verify profiles
+
+```bash
+python -m mobs.cli run examples/jobs.json --out /tmp/mobs-profiles.json
+python -m mobs.verify /tmp/mobs-profiles.json
+```
+
+The example includes a profile audit, temporal compatibility, and inference from counts.
+
+### 2. Audit obstructions in strategy selection
+
+```bash
+python -m mobs.cli selection examples/selection_obstruction.json --out /tmp/mobs-selection.json
+python -m mobs.verify /tmp/mobs-selection.json
+```
+
+The JSON input describes contexts, losses, and kernels. For example, the following job represents two problems that are indistinguishable to the selector but have different optimal actions:
+
+```json
+{
+  "jobs": {
+    "pair": {
+      "kind": "selection_obstruction_partition",
+      "contexts": ["same", "same"],
+      "losses": [[0, 1], [1, 0]]
+    }
+  }
+}
+```
+
+Each problem can be solved individually with zero loss. A selector that receives only the shared context faces a minimax regret of 1/2 when randomizing equally between the two actions.
+
+### 3. Sequential inference and robust acquisition
+
+```bash
+python -m mobs.cli selection examples/selection_anytime.json --out /tmp/mobs-anytime.json
+python -m mobs.verify /tmp/mobs-anytime.json
+```
+
+Other examples: [`robust_sequential.json`](examples/robust_sequential.json) and [`controlled_acquisition.json`](examples/controlled_acquisition.json). See [anytime-valid inference](docs/INFERENCIA_SEQUENCIAL_ANYTIME.md) for the assumptions underlying statistical validity.
+
+## Policy synthesis and checkpoints
+
+### Explicit CAD state resumption
+
+```bash
+python -m mobs.cad_state start examples/cad_state.json /tmp/mobs-state.json --steps 3
+python -m mobs.cad_state resume /tmp/mobs-state.json --steps 5
+# Repeat resume until state.phase = finished.
+python -m mobs.cad_state verify /tmp/mobs-state.json
+python -m mobs.cad_state certify /tmp/mobs-state.json /tmp/mobs-state-proof.json
+python -m mobs.verify /tmp/mobs-state-proof.json
+```
+
+Explicit state persistence covers conventional full, partial, and equational routes. Local CAD and instrumented routes use journal-based checkpoints. See [explicit state persistence](docs/ESTADO_ALGEBRICO_PERSISTENTE.md) and [checkpoints](docs/CHECKPOINTS_CAD.md).
+
+### Minimax synthesis accounting for persistence costs
 
 ```python
-from mobs.engine import audit
-from mobs.verify import verify_job
+from mobs.cad_checkpoint import checkpoint_model
+from mobs.cad_hierarchical import costs, option, schedule_minimax, verify_schedule
 
-K = [["1/2", "1/2"], [1, 0], [0, 1]]
-g = [0, 1, 1]
+# Each instance contains the route models for the same formula.
+# Minimal API demonstration, not a performance benchmark.
+formula = {"op": "true"}
+instances = [[
+    checkpoint_model(dimension=1, formula=formula, route="integral"),
+    checkpoint_model(dimension=1, formula=formula, route="partial"),
+]]
+options = [option(["integral", "partial"]), option(["partial", "integral"])]
 
-job = audit(K, g, mode="full", threshold="2/5")
-r = verify_job(job)["summary"]
-
-print([tuple(map(str, level)) for level in r["profile"]])
-print(r["kappa"], r["discordance"])
-```
-
-Saída:
-
-```text
-[('0', '0'), ('1/3', '1/3'), ('1/2', '1/2')]
-3 certified
-```
-
-Cada par possui risco de no máximo $1/3$, inferior à tolerância. A família completa possui risco $1/2$ e excesso coletivo $1/6$. O certificado distingue a compatibilidade pareada da incompatibilidade global nesse limiar.
-
-### 2. Identificação automática de um ótimo irracional
-
-O controle de independência latente minimiza
-
-$$
-\max\left(\left|p-\frac12\right|,\left|q-\frac12\right|,pq\right),\qquad (p,q)\in[0,1]^2.
-$$
-
-```python
-from mobs.partial_cad import partial_cad_optimize
-from mobs.exact_real_benchmark import audit_problem
-from mobs.verify import verify_job
-
-domain, objective = audit_problem()
-job = partial_cad_optimize(3, domain, objective, strategy="zero_first")
-r = verify_job(job)
-
-print(r["value"])
-print(r["attainment"])
-print(r["elimination"]["cells_per_level"])
-```
-
-Saída:
-
-```text
-{'polynomial': [1, -8, 4], 'root': 1}
-attained
-[19, 43, 55]
-```
-
-O polinômio é $4t^2-8t+1$ e sua primeira raiz real representa exatamente $1-\sqrt3/2$. O valor não é fornecido como candidato. A CAD parcial constrói 117 células nesse controle.
-
-### 3. Eliminação de quantificadores com seleção aprendida
-
-A fórmula $\exists y:y^2=x$ é equivalente a $x\geq0$. Execute o exemplo a partir da raiz da distribuição para utilizar o modelo congelado.
-
-```python
-import json
-from pathlib import Path
-from mobs.exact_real_contract import var, atom, plus, scale, times
-from mobs.learned_cad import learned_cad_eliminate
-from mobs.verify import verify_job
-
-x, y = var(2, 0), var(2, 1)
-f = atom(plus(times(y, y), scale(x, -1)))
-model = json.loads(Path("learned_cad_model.json").read_text())
-
-job = learned_cad_eliminate(
-    dimension=2,
-    formula=f,
-    free_variables=[0],
-    performance_model=model,
-    budget_divisors=[1],
-    limits={"max_cells": 300, "max_projection": 80, "max_work": 100000},
+job = schedule_minimax(
+    instances, options, [1, 4, 16],
+    max_work=150,
+    cost=costs(action=1, byte="1/1000", failure=1000),
+    regret=True,
 )
-r = verify_job(job)
-
-print(r["status"], r["selected_route"])
-print(r["rankings"][0]["learned"])
-print(r["formula"])
+print(verify_schedule(job))
 ```
 
-Com o modelo distribuído, as duas primeiras linhas são:
+For nontrivial controls, use the [1.7.7 evidence](release/evidence/hierarchical_1.7.7/). The learned policy can be frozen and applied to new instances with `execute_frozen`.
 
-```text
-eliminated local
-True
-```
-
-A última linha contém a representação polinomial sem quantificadores da resposta. A rota selecionada depende do modelo e da configuração; a equivalência matemática não deve depender dessa escolha. Sem um modelo explícito, a interface utiliza a heurística.
-
-### 4. Interface de linha de comando
+### Supervision and shared budgets
 
 ```bash
-python -m mobs run examples/jobs.json --out resultado.json
-python -m mobs.verify resultado.json
-
-python -m mobs run examples/learned_cad.json --out resultado_cad.json
-python -m mobs.verify resultado_cad.json
+python -m mobs.cad_supervisor init /tmp/mobs-budget.db \
+    --work 1000 --memory 536870912 --workers 2 \
+    --cpu-total 120 --wall-total-ms 120000
 ```
 
-Veja [examples/](examples/) para os demais contratos. Os arquivos JSON permitem conservar a entrada, o resultado e o certificado para verificação posterior.
+The memory specified in this command is a virtual address space reservation, not an aggregate RSS limit. Managed worker admission and reservation recovery follow the [supervision](docs/SUPERVISAO_MIGRACAO_CAD.md) and [hierarchical scheduling](docs/ESCALONAMENTO_HIERARQUICO_CAD.md) contracts.
 
-## Certificação: o que significa um resultado?
+## Validation and reproducibility
 
-| Resultado | Interpretação |
-| --- | --- |
-| Exato | Valor, decisão ou propriedade fechada no contrato utilizado |
-| Intervalar | Limites inferior e superior verificados; não implica igualdade |
-| Inviabilidade | Ausência de solução no domínio explicitamente especificado |
-| Não atingido | Ínfimo ou supremo certificado sem parâmetro admissível que o realize |
-| Inconclusivo (`unknown`) | A rota não encerrou a certificação sob os limites disponíveis |
+### Recorded audit of the 1.7.7 scientific distribution
 
-A base de confiança depende do módulo. Há provas portáteis verificadas por aritmética racional, testemunhas e limites primais/duais, e certificados cuja verificação recompõe algoritmos algébricos usando SymPy ou solucionadores históricos. Não se trata de uma formalização integral em um assistente de provas. Uma execução inconclusiva não demonstra inviabilidade nem factibilidade.
+| Metric | Result |
+|---|---:|
+| Python modules | 268 |
+| Tests passed | 2,847 |
+| Reference jobs | 1,794 |
+| Problem categories | 294 |
+| Certification records | 11,054 |
+| Records classified as exact | 10,660 |
+| Non-exact records | 394 |
+| Preserved inherited jobs | 1,788 |
+| Audited files in the full distribution | 1,725 |
 
-## Validação e reprodutibilidade
+The consolidated reference was reproduced from both source code and the wheel, with byte-for-byte identical reports. These figures refer to the original distribution audit, not a remote CI result. After reorganizing the repository for GitHub, the 25 release-specific tests and six new jobs were rerun, but not the full regression suite.
 
-### Referência consolidada — Core 1.6.59
-
-| Indicador | Quantidade |
-| --- | ---: |
-| Trabalhos da referência | 1.536 |
-| Tipos de contratos | 264 |
-| Registros de certificação | 10.276 |
-| Registros classificados como exatos | 9.906 |
-| Testes distintos aprovados acumulados | 2.472 |
-| Novos testes da 1.6.59 | 43/43 |
-| Regressão dos módulos CAD herdados | 235/235 |
-| Novos trabalhos da extensão | 34 |
-| Novos registros exatos | 38/40 |
-| Módulos Python do wheel | 243 |
-
-Os 1.502 trabalhos herdados foram preservados. Os relatórios integrais do código-fonte e do wheel da 1.6.59 são idênticos byte a byte. A regressão histórica completa não foi repetida nessa versão: o total de 2.472 testes é acumulado, não uma única execução integral da 1.6.59. A última consolidação integral de toda a bateria ocorreu na 1.6.56, conforme o histórico de releases; consulte os logs de cada versão.
-
-As contagens representam contratos, subproblemas sintéticos e verificações auxiliares. Não equivalem a milhares de experimentos científicos independentes nem demonstram ausência de erros.
-
-### Reproduzir as verificações
+### Local reproduction
 
 ```bash
-# Referência matemática integral
-python -m mobs.verify reference.json
-
-# Bateria completa de testes
+python release/check_repository.py
 python -m unittest discover -s tests -v
-
-# Testes da nova extensão
-python -m unittest discover -s tests -p test_learned_cad.py -v
-
-# Certificados portáteis sem bibliotecas externas
-python -S -m mobs.verify infeasibility_portable.json
-
-# Experimento de seleção aprendida (novas medições de tempo podem variar)
-python learned_cad_experiment.py
+python -m mobs.verify reference.json
 ```
 
-### Auditar a distribuição original
-
-Use uma extração limpa do ZIP, com dependências instaladas em um ambiente externo. O manifesto descreve a distribuição original; criar arquivos dentro dela, alterar o README ou clonar uma versão diferente pode invalidar a auditoria estrita.
+To verify only the new controls:
 
 ```bash
-python -B -m mobs.release_audit "$PWD"
-sha256sum -c SHA256SUMS
-
-# Reproduzir testes, referência fonte/wheel e exemplos em diretório externo
-python release/reproduce.py --out ../mobs-repro-1.6.59
+python -m unittest discover -s tests -p test_cad_hierarchical.py -v
+python -m mobs.verify release/evidence/hierarchical_1.7.7/controls.json
 ```
 
-A auditoria estática verifica a consistência dos relatórios armazenados e a integridade dos arquivos, mas não reexecuta os certificados. SHA-256 sem assinatura ou digest confiável não autentica autoria. A distribuição original contém 1.116 registros no manifesto.
+The CI configuration is available in [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Full reference reproduction can also be triggered manually through the workflow. The existence of a workflow does not establish that it has already run on GitHub.
 
-**Evidências:** [referência matemática](reference.json) · [relatório fonte](verification.json) · [relatório wheel](wheel_verification.json) · [logs de testes](tests.log) · [relatório de release](release_validation_1.6.59.json) · [manifesto](SHA256SUMS).
+Reference files:
 
-## Estrutura do repositório
+| File | Purpose |
+|---|---|
+| [`reference.json`](reference.json) | Consolidated jobs and certificates |
+| [`verification.json`](verification.json) | Source-code reproduction report |
+| [`wheel_verification.json`](wheel_verification.json) | Wheel reproduction report |
+| [`release_validation_1.7.7.json`](release_validation_1.7.7.json) | Environment, regression, controls, and limitations |
+| [`release/preserved_files.json`](release/preserved_files.json) | Manifest of preserved original files |
+| [`release/original_release.json`](release/original_release.json) | Identification of the full scientific distribution |
+
+The integrity manifest verifies byte identity. Mathematical verifiers examine certificates; the two mechanisms serve different purposes. Synthetic results are not a substitute for external replication.
+
+## Applications and research directions
+
+MOBS Core is a general-purpose research infrastructure with potential applications across multiple fields:
+
+| Field | Research question |
+|---|---|
+| Medicine and computational health | How much informational risk is introduced by compact clinical representations or sensor selection? |
+| Epidemiology | Is an aggregate representation sufficient to distinguish relevant epidemiological scenarios? |
+| Computational neuroscience | Does functional information remain recoverable under a shared interpretation across phases and contexts? |
+| Artificial intelligence | What incompatibilities arise from latent representations, quantization, or shared capacity? |
+| Robotics and control | Which observation and action strategies reduce worst-case risk under resource constraints? |
+| Scientific computing | How can solvers be selected, persisted, migrated, and scheduled with verifiable guarantees? |
+
+These are research directions, not validated clinical products or guarantees of operational utility. Each application requires its own assumptions, data, comparators, and evaluation.
+
+## Repository structure
 
 ```text
 MOBS/
-├── mobs/                     # Núcleo, solucionadores, contratos e verificadores
-│   ├── core.py               # Otimização minimax
-│   ├── engine.py             # Construção de trabalhos
-│   ├── verify.py             # Verificação de certificados
-│   ├── protocol.py           # Protocolo e serialização
-│   ├── cli.py                # Interface de linha de comando
-│   ├── cad.py                # CAD integral
-│   ├── partial_cad.py         # CAD parcial
-│   ├── equational_cad.py      # Projeção reduzida
-│   ├── local_cad.py           # Projeção localizada
-│   ├── adaptive_cad.py        # Seletor estrutural
-│   ├── learned_cad.py         # Seletor aprendido
-│   └── ...
-├── docs/                     # Teoremas, demonstrações e contratos
-├── examples/                 # Exemplos executáveis
-├── tests/                    # Testes automatizados
-├── release/                  # Auditoria e reprodução
-├── reference.json            # Referência matemática acumulada
-├── learned_cad_model.json    # Modelo de desempenho congelado
-├── pyproject.toml            # Dependências e configuração
-└── SHA256SUMS                # Manifesto da distribuição original
+├── mobs/                         # Core, engines, and verifiers
+├── tests/                        # Unit tests and regression tests
+├── examples/                     # Sample inputs and demonstrations
+├── docs/                         # Mathematical contracts and guides
+│   └── history/                  # Historical READMEs
+├── research/
+│   └── legacy/                   # Earlier experiments
+├── release/
+│   ├── evidence/                 # Controls, certificates, and logs
+│   ├── history/                  # Previous release validations
+│   ├── check_repository.py       # Preserved-file verification
+│   ├── preserved_files.json
+│   └── original_release.json
+├── .github/workflows/ci.yml
+├── .gitignore
+├── .gitattributes
+├── pyproject.toml
+├── requirements.txt
+├── reference.json
+├── verification.json
+├── wheel_verification.json
+├── release_validation_1.7.7.json
+├── LICENSE
+└── README.md
 ```
 
-## Documentação
+The GitHub-ready tree avoids large historical duplicates and build artifacts. The full scientific distribution remains separate. See [GitHub publication](docs/PUBLICACAO_GITHUB.md) for reproducing historical experiments that still depend on the original layout.
 
-| Área | Leituras selecionadas |
-| --- | --- |
-| Fundamentos | [Núcleo](docs/NUCLEO.md) · [Arquitetura](docs/ARQUITETURA.md) · [Manuscrito POM](https://github.com/goldenluke/POM) |
-| Representações e topologia | [Perdas vetoriais](docs/ITERACAO_2.md) · [Capacidade global](docs/ITERACAO_4.md) · [Topologia](docs/ITERACAO_5.md) |
-| Aquisição e robustez | [Aquisição adaptativa](docs/ITERACAO_6.md) · [Leis cardinais adaptativas](docs/LEIS_CARDINAIS_ADAPTATIVAS.md) · [Ambiguidade não retangular](docs/AMBIGUIDADE_NAO_RETANGULAR.md) |
-| Aprendizagem de mecanismos | [Aprendizagem de kernels](docs/APRENDIZAGEM_KERNELS.md) · [Exploração contínua](docs/EXPLORACAO_CONTINUA_OTIMA.md) · [Estimação de POMDPs](docs/ESTIMACAO_POMDP_IRRESTRITA.md) |
-| Regret e risco | [Regret endógeno](docs/REGRET_PROBABILISTICO_ENDOGENO.md) · [Regret sem desconto](docs/REGRET_SEM_DESCONTO.md) · [CVaR aninhado](docs/CVAR_DINAMICO_ANINHADO.md) · [CVaR de trajetórias](docs/CVAR_MINIMAX_TRAJETORIAS_CONJUNTAS.md) |
-| Causalidade | [Acoplamentos](docs/ACOPLAMENTOS_CONTRAFACTUAIS.md) · [Fatorações latentes](docs/FATORACOES_CAUSAIS_INDEPENDENCIAS_LATENTES.md) · [Fatorações dinâmicas](docs/FATORACOES_CAUSAIS_DINAMICAS_GERAIS.md) |
-| Decisão algébrica | [Decisão exata](docs/DECISAO_ALGEBRICA_EXATA_MULTIDIMENSIONAL.md) · [Ótimos algébricos](docs/IDENTIFICACAO_AUTOMATICA_OTIMOS_ALGEBRICOS.md) · [CAD integral](docs/ELIMINACAO_QUANTIFICADORES_CAD_PROPRIA.md) |
-| Certificados portáteis | [Inviabilidade independente do Z3](docs/CERTIFICADOS_INVIABILIDADE_INDEPENDENTES_Z3.md) |
-| Otimização assintótica | [Kernels polinomiais](docs/OTIMIZACAO_ASSINTOTICA_KERNELS_POLINOMIAIS.md) · [Políticas e parâmetros](docs/OTIMIZACAO_ASSINTOTICA_POLITICAS_PARAMETROS.md) · [Kernels racionais](docs/OTIMIZACAO_KERNELS_RACIONAIS_GERAIS.md) |
-| CAD eficiente | [Parcial](docs/CAD_PARCIAL_ALTA_EFICIENCIA.md) · [Equacional](docs/PROJECAO_REDUZIDA_RESTRICOES_EQUACIONAIS.md) · [Local](docs/CAD_LOCAL_PROJECAO_SOB_DEMANDA.md) |
-| Seleção de solucionadores | [Adaptativa](docs/SELECAO_ADAPTATIVA_CERTIFICADA_CAD.md) · [Aprendizagem de desempenho](docs/APRENDIZAGEM_DESEMPENHO_SOLUCIONADORES.md) |
-| Reprodutibilidade | [Consolidação e regressão](docs/CONSOLIDACAO_REGRESSAO_INTEGRAL.md) |
+### Selected technical documentation
 
-Consulte [docs/](docs/) para a documentação completa, incluindo referências bibliográficas das técnicas clássicas incorporadas ao projeto.
+| Topic | Document |
+|---|---|
+| Minimax core | [NUCLEO.md](docs/NUCLEO.md) |
+| Architecture | [ARQUITETURA.md](docs/ARQUITETURA.md) |
+| Capacity and adaptive profiles | [PERFIS_ADAPTATIVOS.md](docs/PERFIS_ADAPTATIVOS.md) |
+| Robust acquisition | [SINTESE_ROBUSTA_SEQUENCIAL.md](docs/SINTESE_ROBUSTA_SEQUENCIAL.md) |
+| Controlled acquisition | [AQUISICAO_CONTROLADA_SEQUENCIAL.md](docs/AQUISICAO_CONTROLADA_SEQUENCIAL.md) |
+| Inference under adaptive stopping | [INFERENCIA_SEQUENCIAL_ANYTIME.md](docs/INFERENCIA_SEQUENCIAL_ANYTIME.md) |
+| Quantifier elimination | [ELIMINACAO_QUANTIFICADORES_CAD_PROPRIA.md](docs/ELIMINACAO_QUANTIFICADORES_CAD_PROPRIA.md) |
+| Internal policy synthesis | [SINTESE_MINIMAX_POLITICA_INTERNA_CAD.md](docs/SINTESE_MINIMAX_POLITICA_INTERNA_CAD.md) |
+| Equational and local CAD | [INSTRUMENTACAO_CAD_EQUACIONAL_LOCAL.md](docs/INSTRUMENTACAO_CAD_EQUACIONAL_LOCAL.md) |
+| Algebraic state sharing | [REAPROVEITAMENTO_ESTADOS_CAD.md](docs/REAPROVEITAMENTO_ESTADOS_CAD.md) |
+| Global budget | [ORCAMENTO_GLOBAL_CAD.md](docs/ORCAMENTO_GLOBAL_CAD.md) |
+| Supervision and migration | [SUPERVISAO_MIGRACAO_CAD.md](docs/SUPERVISAO_MIGRACAO_CAD.md) |
+| Hierarchical scheduling | [ESCALONAMENTO_HIERARQUICO_CAD.md](docs/ESCALONAMENTO_HIERARQUICO_CAD.md) |
 
-## Possíveis aplicações
+## Limitations and roadmap
 
-A formulação abstrata permite investigar auditoria de embeddings e representações de IA, compressão orientada a múltiplos alvos, seleção de sensores, comunicação sob orçamento informacional, robótica, estatística e planejamento de observações. Em cada aplicação, é necessário definir um contrato apropriado, estimar a incerteza dos mecanismos e demonstrar utilidade incremental frente a métodos existentes.
+- **Scalability:** enumeration of subsets, policies, or decompositions may grow exponentially; not all problems admit exact certificates within the available budget.
+- **Cgroups:** actual group creation was blocked by a read-only mount in the audited environment. `memory.max` does not measure RSS alone; supervision does not provide hard real-time guarantees.
+- **Persistence and migration:** live transfer of atomic algebraic calls is not supported; unpersisted work may need to be recomputed.
+- **Concurrency:** the ledger assumes trusted workers on a single Linux host; it does not protect against deliberate storage rollback.
+- **Learning:** no general guarantee of convergence, sublinear regret, or performance superiority; hierarchical training still uses logical costs rather than physical telemetry.
+- **Certification:** scheduling synthesis is optimal only within the declared catalog when the bounds coincide. A certificate of penalized loss does not establish algebraic completion for every instance.
+- **Validation:** no independent external replication has been conducted; Z3 was not installed in the 1.7.7 audit environment.
 
-Essas são direções de pesquisa, não aplicações validadas pela referência sintética do Core.
+Future directions include actual cgroups validation in a delegated environment, resumable decomposition of algebraic operations, within-episode learning, synthesis of sequential policies with memory, column generation, and evaluation on external benchmarks with physical costs.
 
-## Escopo e limitações
+## License
 
-- As garantias são condicionadas ao modelo, ao domínio, à perda, às observações e à classe de estratégias explicitamente especificados.
-- A complexidade da enumeração combinatória e da CAD pode ser elevada. Poda, projeção reduzida e aprendizagem não eliminam o pior caso duplamente exponencial da CAD.
-- Síntese exata de famílias finitas ou paramétricas não equivale a resolver irrestritamente POMDPs, jogos infinitos ou mecanismos causais gerais. A rota local implementada não é uma implementação integral do LPCAD clássico.
-- A seleção aprendida não garante a rota mais rápida, depende da cobertura do histórico e ainda não possui validação ampla em corpora externos. As cotas de recursos são por tentativa/subproblema, não um orçamento global estrito de tempo ou memória.
-- A formalização integral dos certificados em Lean, a revisão científica externa, a investigação de prioridade bibliográfica e a reprodução independente por terceiros permanecem em aberto.
+MOBS Core is released under the [MIT License](LICENSE). Use, copying, modification, and redistribution of the software, including for commercial purposes, are permitted provided that the copyright notice and license text are preserved in copies or substantial portions of the software. The software is provided without warranty. Third-party dependencies and materials remain subject to their respective licenses.
 
-### Próximas direções
+Copyright © 2026 Lucas Amaral Dourado.
 
-| Frente | Estado |
-| --- | --- |
-| Ampliação de corpus e avaliação externa de desempenho | Pendente |
-| Aprendizagem contextual e modelos para tempos censurados | Pendente |
-| Orçamento global compartilhado e portfólio paralelo | Pendente |
-| Cylindrical Algebraic Covering incremental | Pendente |
-| Propagação certificada por intervalos e projeção local pontual | Pendente |
-| Formalização em assistente de provas | Pendente |
-
-## Licença
-
-MIT.

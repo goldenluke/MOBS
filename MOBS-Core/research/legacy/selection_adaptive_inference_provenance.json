@@ -1,0 +1,1 @@
+{"context_equal": true, "instances": ["degree-drop", "new-cubic-fiber"], "losses": [[14138, 10327, 11573, 11303], [22253, 11431, 8038, 10165]], "one_observation_per_route": true, "scope": "historical retrospective sensitivity; no population claim", "source_match": true, "telemetry_sha256": "dd74212a24ead470010e6e40ee70eff46108190217fe3aa24b52125c4a9eac0b"}

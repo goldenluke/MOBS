@@ -1,0 +1,863 @@
+{
+  "jobs": {
+    "prepare": {
+      "kind": "selection_obstruction_controlled",
+      "alphabets": [
+        [
+          "ok"
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "models": [
+        [
+          {
+            "losses": [
+              0,
+              100
+            ],
+            "transitions": [
+              {
+                "history": [],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              },
+              {
+                "history": [
+                  [
+                    0,
+                    "ok"
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    0,
+                    "ok"
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "losses": [
+              100,
+              0
+            ],
+            "transitions": [
+              {
+                "history": [],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              },
+              {
+                "history": [
+                  [
+                    0,
+                    "ok"
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    0,
+                    "ok"
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "costs": [
+        1,
+        1
+      ],
+      "budget": 2,
+      "horizon": 2,
+      "eta": 1
+    },
+    "repeated-intervention": {
+      "kind": "selection_obstruction_controlled",
+      "alphabets": [
+        [
+          "ok"
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "models": [
+        [
+          {
+            "losses": [
+              0,
+              100
+            ],
+            "transitions": [
+              {
+                "history": [],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              },
+              {
+                "history": [
+                  [
+                    0,
+                    "ok"
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    0,
+                    "ok"
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  1,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "losses": [
+              100,
+              0
+            ],
+            "transitions": [
+              {
+                "history": [],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              },
+              {
+                "history": [
+                  [
+                    0,
+                    "ok"
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    0,
+                    "ok"
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "costs": [
+        1,
+        1
+      ],
+      "budget": 2,
+      "horizon": 2,
+      "eta": 1
+    },
+    "uncertain-orientation": {
+      "kind": "selection_obstruction_controlled",
+      "alphabets": [
+        [
+          "ok"
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "models": [
+        [
+          {
+            "losses": [
+              0,
+              100
+            ],
+            "transitions": [
+              {
+                "history": [],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              },
+              {
+                "history": [
+                  [
+                    0,
+                    "ok"
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    0,
+                    "ok"
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              }
+            ]
+          },
+          {
+            "losses": [
+              0,
+              100
+            ],
+            "transitions": [
+              {
+                "history": [],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              },
+              {
+                "history": [
+                  [
+                    0,
+                    "ok"
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    0,
+                    "ok"
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "losses": [
+              100,
+              0
+            ],
+            "transitions": [
+              {
+                "history": [],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              },
+              {
+                "history": [
+                  [
+                    0,
+                    "ok"
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    0,
+                    "ok"
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              }
+            ]
+          },
+          {
+            "losses": [
+              100,
+              0
+            ],
+            "transitions": [
+              {
+                "history": [],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              },
+              {
+                "history": [
+                  [
+                    0,
+                    "ok"
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    0,
+                    "ok"
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "query": 0,
+                "probabilities": [
+                  1
+                ]
+              },
+              {
+                "history": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "query": 1,
+                "probabilities": [
+                  "1/2",
+                  "1/2"
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "costs": [
+        1,
+        1
+      ],
+      "budget": 2,
+      "horizon": 2,
+      "eta": 0
+    }
+  }
+}
