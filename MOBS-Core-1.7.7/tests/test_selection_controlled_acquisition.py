@@ -2,7 +2,7 @@ import unittest
 from copy import deepcopy
 from fractions import Fraction as Q
 from mobs.selection_controlled_acquisition import controlled_acquisition,verify_controlled_acquisition,_construct
-from controlled_acquisition_controls import setup_case
+from mobs.selection_controlled_controls import setup_case
 
 class ControlledAcquisitionTests(unittest.TestCase):
     def check(self,p,value):

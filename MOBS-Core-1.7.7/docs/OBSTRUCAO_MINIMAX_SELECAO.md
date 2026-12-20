@@ -29,13 +29,13 @@ Se cada elemento da perda do cenário i varia no máximo r_i em valor absoluto e
 - `stochastic_profile`, `verify_stochastic`: kernel estocástico, cobertura pelo limite dimensional.
 - `feature_catalog`, `verify_feature_catalog`: catálogo estático certificado.
 - `selection_job`, `verify_selection_job`: integração com `mobs.verify`, validação de resumo, cobertura e cotas. Verificadores não invocam otimizador nem requerem NumPy/SciPy.
-- `selection_obstruction_audit.py`: auditoria e vínculo com a telemetria herdada, com hash da fonte. Custos observados de primeira tentativa em microssegundos, teto 2.000.000 e penalidade 2.000.000 se inconclusiva. O embedding auditado é a transformação de bits do vetor, com tarefa/configuração/recursos/métrica fixos; não é o seletor completo com fallback.
+- `tools/selection_obstruction_audit.py`: auditoria e vínculo com a telemetria herdada, com hash da fonte. Custos observados de primeira tentativa em microssegundos, teto 2.000.000 e penalidade 2.000.000 se inconclusiva. O embedding auditado é a transformação de bits do vetor, com tarefa/configuração/recursos/métrica fixos; não é o seletor completo com fallback.
 
 ```sh
 python -m mobs.cli selection examples/selection_obstruction.json --out /tmp/selection_controls.json
 python -S -m mobs.verify /tmp/selection_controls.json
-python selection_obstruction_audit.py learned_cad_telemetry.json --out /tmp/selection_history.json
-python selection_obstruction_audit.py learned_cad_telemetry.json --out /tmp/selection_history.json --verify
+python -m tools.selection_obstruction_audit learned_cad_telemetry.json --out /tmp/selection_history.json
+python -m tools.selection_obstruction_audit learned_cad_telemetry.json --out /tmp/selection_history.json --verify
 python -m unittest discover -s tests -p test_selection_obstruction.py -v
 ```
 

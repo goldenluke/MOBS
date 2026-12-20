@@ -61,7 +61,7 @@ verify_robust_acquisition(outcomes, models, [0], r, budget=0)
 
 Parâmetros: `eta=1`, `regret=True`, `max_trees=20000`, `max_models=10000`; limites de enumeração são rejeições explícitas, nunca truncamento silencioso. O módulo usa a enumeração já existente em `selection_sequential` e seu limite d<=12. Na modalidade caixa, cada objeto em `boxes` tem `kernel_lower`, `kernel_upper`, `loss_lower`, `loss_upper`. Na modalidade estatística, `counts[i][y]` são contagens da resposta conjunta e `samples[i][a]` é a lista de perdas terminais observadas (racionais e limitadas por `bound`). Os campos `support`, `nature_support` e `worst_models` registram, respectivamente, árvores com massa, modelos com massa dual e modelos ativos na cota superior.
 
-CLI: `python -m mobs.cli selection examples/robust_sequential.json --out /tmp/robust.json` e `python -S -m mobs.verify /tmp/robust.json`. Para reproduzir todos os 11 controles novos, executar `robust_sequential_controls.py` em cópia sem o arquivo de saída preexistente. O wheel pode ser usado como PYTHONPATH fora da raiz de código-fonte.
+CLI: `python -m mobs.cli selection examples/robust_sequential.json --out /tmp/robust.json` e `python -S -m mobs.verify /tmp/robust.json`. Para reproduzir todos os 11 controles novos, executar `python -m tools.robust_sequential_controls` em cópia sem o arquivo de saída preexistente. O wheel pode ser usado como PYTHONPATH fora da raiz de código-fonte.
 
 ## Controles sintéticos e fronteiras
 
@@ -71,4 +71,4 @@ Não são resolvidos conjuntos contínuos acoplados gerais, natureza adaptativa 
 
 ## Auditoria cruzada adicional
 
-`robust_sequential_crosscheck.py` usa um enumerador exaustivo separado de árvores binárias, sem as reduções do enumerador de produção, e para caixas binárias enumera todos os extremos das perdas. Os 48 casos sintéticos com semente 164 fecharam em igualdade racional e concordaram com o módulo de produção. O gerador de árvores e a avaliação dos caminhos são distintos, mas o proponente LP e o verificador matricial racional são compartilhados; não é uma avaliação externa independente.
+`tools/robust_sequential_crosscheck.py` usa um enumerador exaustivo separado de árvores binárias, sem as reduções do enumerador de produção, e para caixas binárias enumera todos os extremos das perdas. Os 48 casos sintéticos com semente 164 fecharam em igualdade racional e concordaram com o módulo de produção. O gerador de árvores e a avaliação dos caminhos são distintos, mas o proponente LP e o verificador matricial racional são compartilhados; não é uma avaliação externa independente.

@@ -19,7 +19,7 @@ Por indução sobre o horizonte restante, a enumeração gera todos os vetores d
 - `python controlled_acquisition_controls.py` (remover ou mover a saída preexistente antes de executar)
 - `python -S -m mobs.verify controlled_acquisition_controls.json`
 - `python -m unittest discover -s tests -p 'test_selection*.py' -v`
-- `python controlled_acquisition_crosscheck.py` (enumeração alternativa integral em 144 pequenos controles)
+- `python -m tools.controlled_acquisition_crosscheck` (enumeração alternativa integral em 144 pequenos controles)
 - `python -m mobs.verify reference.json`
 
 A enumeração alternativa constrói árvores completas antes de avaliar cada modelo separadamente, incluindo ramos impossíveis que são descartados no cálculo. Compara o conjunto de vetores exatos; compartilha a entrada de controle e não constitui revisão externa. Os controles sintéticos demonstram separações possíveis e não estabelecem efeito causal ou velocidade na execução CAD. A validação prospectiva externa, a inferência de kernels controlados, o adversário adaptativo, custos dependentes de histórico e a aquisição dentro do CAD continuam fora do escopo.

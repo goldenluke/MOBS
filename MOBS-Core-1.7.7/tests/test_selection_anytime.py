@@ -3,7 +3,7 @@ from copy import deepcopy
 from fractions import Fraction as Q
 from mobs.selection_anytime import confidence_radius,anytime_profile,verify_anytime_profile
 from mobs.selection_obstruction import selection_job,verify_selection_job
-from anytime_controls import case,loss,kernel
+from mobs.selection_anytime_controls import case,loss,kernel
 
 class AnytimeTests(unittest.TestCase):
     def run_case(self,p):

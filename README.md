@@ -187,23 +187,23 @@ Potential research applications include auditing AI representations, task-orient
 
 ## 3. Installation
 
-The source code and technical documentation are located in [MOBS-Core/](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core). From the root of a local clone of the repository:
+The source code and technical documentation are located in [MOBS-Core-1.7.7/](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core-1.7.7). From the root of a local clone of the repository:
 
 ```bash
-cd MOBS-Core
-python -m venv .venv
+cd MOBS-Core-1.7.7
+python3 -m venv .venv
 source .venv/bin/activate     # Linux/macOS
 # Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install '.[cad]'
-python -c "import mobs; print(mobs.__version__)"
-python -m mobs --help
+python3 -m pip install -e '.[test]'
+python3 -c "import mobs; print(mobs.__version__)"
+python3 -m mobs --help
 ```
 
-`pyproject.toml`: local distribution `mobs-minimax`, importable package `mobs`, Python >=3.11, NumPy 2.3.5, SciPy 1.17.0. Extras: `cad` (SymPy 1.14.0), `projection` (SymPy >=1.13,<2), and `algebraic` (z3-solver 4.13.3.0). Use `pip install '.[cad,algebraic]'` for both the CAD and algebraic extras. Python 3.13 is recommended, as it is used by the configured CI and the original validation environment (Linux/Python 3.13.5). Physical supervision is Linux-specific. PyPI publication is not established by the provided materials.
+`pyproject.toml`: local distribution `mobs-minimax`, importable package `mobs`, Python >=3.11, NumPy 2.3.5, SciPy 1.17.0. Extras: `cad` (SymPy 1.14.0 and z3-solver 4.13.3.0), `test` (the complete regression dependencies), `projection` (SymPy >=1.13,<2), and `algebraic` (z3-solver 4.13.3.0). Python 3.13 is recommended, as it is used by the configured CI and the original validation environment (Linux/Python 3.13.5). Physical supervision is Linux-specific. PyPI publication is not established by the provided materials.
 
 ## 4. Usage
 
-Run the following commands from the `MOBS-Core/` directory after activating the environment.
+Run the following commands from the `MOBS-Core-1.7.7/` directory after activating the environment.
 
 ```python
 from mobs.engine import audit
@@ -304,33 +304,38 @@ The source and wheel verification reports were recorded as byte-identical. The r
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONHASHSEED=0
-python release/check_repository.py
-python -m unittest discover -s tests -p test_cad_hierarchical.py -v
-python -m unittest discover -s tests -v
-python -m mobs.verify reference.json > results/reference-verification.json
-python -m mobs.verify release/evidence/hierarchical_1.7.7/controls.json
-python -S -m mobs.verify infeasibility_portable.json
-python release/evidence/hierarchical_1.7.7/verify_physical.py release/evidence/hierarchical_1.7.7/physical_controls.json
+python3 -m mobs.release_audit .
+python3 -m unittest discover -s tests -p test_cad_hierarchical.py -v
+python3 -m unittest discover -s tests -v
+python3 -m mobs.verify reference.json > results/reference-verification.json
+python3 -m mobs.verify release/evidence/hierarchical_1.7.7/controls.json
+python3 -S -m mobs.verify infeasibility_portable.json
+python3 release/evidence/hierarchical_1.7.7/verify_physical.py release/evidence/hierarchical_1.7.7/physical_controls.json
 ```
 
-Receipt replay verifies ledger consistency rather than authenticating physical events. Z3 was absent in the 1.7.7 validation environment. The supplied [CI workflow definition](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/.github/workflows/ci.yml) is configured for Ubuntu/Python 3.13, tests, and controls, with full-reference replay via `workflow_dispatch`. The definition is stored within the MOBS-Core subdirectory; its presence does not establish that a repository-root workflow is installed or has run on GitHub. Build a wheel with `python -m pip install build && python -m build --wheel`.
+Receipt replay verifies ledger consistency rather than authenticating physical events. The supplied CI workflow definition, when present in a checkout, is configured for Ubuntu/Python 3.13, tests, and controls, with full-reference replay via `workflow_dispatch`. Build a wheel with `python3 -m pip install build && python3 -m build --wheel`.
 
 ## 7. Repository structure and documentation
 
-The following paths are relative to the repository's [MOBS-Core/](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core) subdirectory.
+The following paths are relative to the repository's [MOBS-Core-1.7.7/](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core-1.7.7) subdirectory.
 
 ```text
-mobs/           # 268 Python modules: contracts, solvers, verifiers
+mobs/           # 270 Python modules: contracts, solvers, verifiers
 tests/          # 83 unittest modules
 examples/       # 82 JSON examples, plus CSV and script
-docs/           # 85 technical documents; historical READMEs in docs/history/
-release/        # scripts, evidence, historical reports, integrity manifest
-research/legacy/# scripts and data from previous research
+docs/           # 84 technical documents; historical READMEs at the project root
+tools/          # validation/control scripts; root names are compatibility shims
+release/        # release automation and frozen evidence
+mobs/*_controls.py # reusable synthetic controls used by tests and examples
 reference.json  # consolidated reference corpus
 verification.json, wheel_verification.json
 infeasibility_portable.json, release_validation_1.7.7.json
 pyproject.toml, .github/workflows/ci.yml
 ```
+
+The root JSON/log/manifest files are retained release evidence, not production
+modules. `release/evidence/README.md` explains why the consolidated audit files
+remain at the project root.
 
 [Architecture](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ARQUITETURA.md) · [Complete documentation](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core/docs) · [Examples](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core/examples) · [Tests](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core/tests) · [Evidence](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core/release/evidence) · [Version history](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/history/INDEX.md).
 

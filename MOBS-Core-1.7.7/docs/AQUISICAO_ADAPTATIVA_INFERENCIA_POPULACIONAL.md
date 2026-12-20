@@ -25,7 +25,7 @@ A contagem `exact` se refere à igualdade primal-dual dos jogos finitos dos enve
 
 ## Histórico CAD
 
-`selection_adaptive_inference_controls.py` extrai as duas instâncias `degree-drop` e `new-cubic-fiber` do arquivo de telemetria herdado, com o mesmo contexto bruto, uma observação por rota e perda truncada e penalizada conforme o contrato anterior (teto 4.000.000 microssegundos). O intervalo inclui zero; ele não oferece confirmação populacional. A escolha retrospectiva do par também impede interpretar o cálculo como teste confirmatório pré-registrado. A origem dos dados é vinculada pelo SHA-256 da telemetria no bundle. O script pode reconstruir o conteúdo a partir da fonte, mas a verificação de um bundle isolado só verifica os dados fornecidos, não sua origem externa.
+`tools/selection_adaptive_inference_controls.py` extrai as duas instâncias `degree-drop` e `new-cubic-fiber` do arquivo de telemetria herdado, com o mesmo contexto bruto, uma observação por rota e perda truncada e penalizada conforme o contrato anterior (teto 4.000.000 microssegundos). O intervalo inclui zero; ele não oferece confirmação populacional. A escolha retrospectiva do par também impede interpretar o cálculo como teste confirmatório pré-registrado. A origem dos dados é vinculada pelo SHA-256 da telemetria no bundle. O script pode reconstruir o conteúdo a partir da fonte, mas a verificação de um bundle isolado só verifica os dados fornecidos, não sua origem externa.
 
 ## API e reprodução
 
@@ -39,7 +39,7 @@ job = selection_job('selection_obstruction_adaptive',
 verify_selection_job(job)
 ```
 
-As duas novas modalidades `selection_obstruction_adaptive` e `selection_obstruction_population` são integradas ao dispatcher central e à CLI `selection`. `selection_adaptive_inference_controls.json` contém trabalhos verificáveis. `python -S -m mobs.verify selection_adaptive_inference_controls.json` verifica sem NumPy ou SciPy. Para regenerar os controles, execute o script num diretório de trabalho contendo a telemetria e sem o arquivo de saída existente. A referência consolidada preserva os trabalhos anteriores. Consulte `release_validation_1.6.62.json` para o escopo efetivamente reexecutado.
+As duas novas modalidades `selection_obstruction_adaptive` e `selection_obstruction_population` são integradas ao dispatcher central e à CLI `selection`. `selection_adaptive_inference_controls.json` contém trabalhos verificáveis. `python -S -m mobs.verify selection_adaptive_inference_controls.json` verifica sem NumPy ou SciPy. Para regenerar os controles, execute `python -m tools.selection_adaptive_inference_controls` num diretório de trabalho contendo a telemetria e sem o arquivo de saída existente. A referência consolidada preserva os trabalhos anteriores. Consulte `release_validation_1.6.62.json` para o escopo efetivamente reexecutado.
 
 ## Limites e próximas etapas
 

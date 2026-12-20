@@ -128,7 +128,7 @@ Considere dois estados, R=(0,1), estado inicial 1, P_01=0 e P_10=t² com 0<t<1. 
 
 O algoritmo certifica exatamente o primeiro valor. O segundo decorre diretamente da soma finita e é um resultado analítico; não foi estimado por simulação. Isso mostra por que não se pode substituir a otimização assintótica por truncamentos uniformes sem uma hipótese de uniformidade.
 
-A auditoria suplementar `polynomial_average_validation.py` também compara 420 avaliações de expressões racionais simbólicas com a resolução direta por frações em uma cadeia de quatro estados, abrangendo 28 pontos, seis suportes, três funções de comparação e cinco critérios. Os resultados estão em `polynomial_average_validation.json`; não entram novamente na contagem de testes ou trabalhos da referência.
+A auditoria suplementar `tools/polynomial_average_validation.py` também compara 420 avaliações de expressões racionais simbólicas com a resolução direta por frações em uma cadeia de quatro estados, abrangendo 28 pontos, seis suportes, três funções de comparação e cinco critérios. Os resultados estão em `polynomial_average_validation.json`; não entram novamente na contagem de testes ou trabalhos da referência.
 
 ## 8. API, certificado e execução
 

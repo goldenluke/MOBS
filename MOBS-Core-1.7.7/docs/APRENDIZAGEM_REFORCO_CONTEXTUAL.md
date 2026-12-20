@@ -33,7 +33,7 @@ Também existem `contextual_cad_select`, `contextual_cad_optimize`, `contextual_
 
 ## Avaliação
 
-`python contextual_cad_experiment.py` reanalisa a matriz completa de 96 observações de 24 instâncias e 32 observações de oito controles já usados na 1.6.59. A validação retrospectiva exclui a família do treinamento; a simulação prequential utiliza somente a observação escolhida para atualização, sobre uma ordem alfabética fixa e dez sementes. O custo é da primeira tentativa penalizada e truncada, não tempo total real até certificação. O modelo histórico e os dados não constituem validação externa nova. IPS e doubly robust verificam suporte e distribuições completas; a validade estatística exige propensões verdadeiras, ausência de confundimento e estimativas de recompensa adequadamente obtidas fora da observação avaliada. Nenhuma garantia sublinear de regret é reivindicada. A função de regret compara oráculo por instância e melhor rota fixa retrospectivos. O controle exato de perdas ((0,1),(1,0)) dá perfil (0,1/2), ordem 2 e gap informacional 1/2; não é um benchmark clínico nem evidência empírica.
+`python -m tools.contextual_cad_experiment` reanalisa a matriz completa de 96 observações de 24 instâncias e 32 observações de oito controles já usados na 1.6.59. A validação retrospectiva exclui a família do treinamento; a simulação prequential utiliza somente a observação escolhida para atualização, sobre uma ordem alfabética fixa e dez sementes. O custo é da primeira tentativa penalizada e truncada, não tempo total real até certificação. O modelo histórico e os dados não constituem validação externa nova. IPS e doubly robust verificam suporte e distribuições completas; a validade estatística exige propensões verdadeiras, ausência de confundimento e estimativas de recompensa adequadamente obtidas fora da observação avaliada. Nenhuma garantia sublinear de regret é reivindicada. A função de regret compara oráculo por instância e melhor rota fixa retrospectivos. O controle exato de perdas ((0,1),(1,0)) dá perfil (0,1/2), ordem 2 e gap informacional 1/2; não é um benchmark clínico nem evidência empírica.
 
 ## Reprodução
 
@@ -41,7 +41,7 @@ Também existem `contextual_cad_select`, `contextual_cad_optimize`, `contextual_
 python -m unittest discover -s tests -p 'test_contextual_cad.py'
 python -m unittest discover -s tests -p 'test_*cad*.py'
 python -m mobs.verify contextual_cad_reference.json
-python contextual_cad_experiment.py
+python -m tools.contextual_cad_experiment
 ```
 
 A referência histórica e relatórios originais da 1.6.59 são preservados. Consulte `release_validation_1.6.60.json` para distinguir replays novos de evidência histórica; o relatório consolidado não é uma nova execução integral. Thompson Sampling, censura, supervisão de recursos, aprendizagem sequencial, novos benchmarks externos, expansão das características e otimização geral de aquisição informacional são trabalhos posteriores.

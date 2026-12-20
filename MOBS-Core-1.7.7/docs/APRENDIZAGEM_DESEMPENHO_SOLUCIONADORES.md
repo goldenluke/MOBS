@@ -60,7 +60,7 @@ Modelo congelado: `learned_cad_model.json`; telemetria: `learned_cad_telemetry.j
 
 ## 6. Avaliação empírica
 
-O script `learned_cad_experiment.py` reconstrói a base histórica de 24 controles (96 observações pareadas) a partir de `adaptive_cad_validation.json` da 1.6.58. Seis famílias foram definidas antes da avaliação por semelhanças semânticas: raízes, quantificadores, problemas triviais, otimização, decomposição, desigualdade. A validação leave-one-group-out remove todos os registros do grupo avaliado. Não é uma partição universal por equivalência algébrica de fórmulas: há possível semelhança entre famílias. Parâmetros da heurística aprendida foram fixados sem otimização automática de hiperparâmetros. Compara-se com a ordem heurística da 1.6.58, a rota única escolhida pela perda total no treino e o oráculo retrospectivo que conhece todas as medições do caso (não disponível em uso real). Todos usam as mesmas cotas por tentativa.
+O script `tools/learned_cad_experiment.py` reconstrói a base histórica de 24 controles (96 observações pareadas) a partir de `adaptive_cad_validation.json` da 1.6.58. Seis famílias foram definidas antes da avaliação por semelhanças semânticas: raízes, quantificadores, problemas triviais, otimização, decomposição, desigualdade. A validação leave-one-group-out remove todos os registros do grupo avaliado. Não é uma partição universal por equivalência algébrica de fórmulas: há possível semelhança entre famílias. Parâmetros da heurística aprendida foram fixados sem otimização automática de hiperparâmetros. Compara-se com a ordem heurística da 1.6.58, a rota única escolhida pela perda total no treino e o oráculo retrospectivo que conhece todas as medições do caso (não disponível em uso real). Todos usam as mesmas cotas por tentativa.
 
 A seguir o modelo de 96 linhas é congelado e oito novos controles sintéticos são medidos (32 observações), sem incorporar seus rótulos ao treinamento. Esses controles são novos exemplos, não domínios independentes; são relativamente pequenos e partilham padrões algébricos com a base histórica. Em cada controle novo, a resposta do seletor é reproduzida por `verify_job` e comparada semanticamente às rotas isoladas (XOR para fórmulas livres, decisão direta para fórmulas fechadas). São 28 concordâncias exatas e quatro comparações inconclusivas, nenhuma divergência. Na avaliação retrospectiva, os resultados das rotas isoladas são importados das medições históricas. A referência nova executa novamente os jobs de seleção.
 
@@ -112,7 +112,7 @@ python -m mobs run examples/learned_cad.json --out /tmp/mobs-learned.json
 python -m mobs.verify /tmp/mobs-learned.json
 # Em cópia de trabalho; o script sobrescreve arquivos de telemetria e validação,
 # e portanto altera o manifesto da distribuição original.
-python learned_cad_experiment.py
+python -m tools.learned_cad_experiment
 ```
 
 ## 8. Referências e fronteiras

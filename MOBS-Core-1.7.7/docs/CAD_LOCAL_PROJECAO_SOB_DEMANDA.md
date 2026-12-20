@@ -80,7 +80,7 @@ python -m pip install '.[cad]'
 python -m unittest discover -s tests -p test_local_cad.py -v
 python -m unittest discover -s tests -p 'test_*cad.py' -v
 python -m mobs.verify local_cad_reference.json
-python local_cad_validation.py
+python -m tools.local_cad_validation
 python -m mobs run examples/local_cad.json --out ../local-cad-results.json
 python -m mobs.verify ../local-cad-results.json
 ```
