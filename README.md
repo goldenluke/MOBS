@@ -141,7 +141,7 @@ The Core encodes subset keys as sorted comma-separated indices (e.g. `"0,2"`). `
 
 **Phases:** given aligned kernels $K^{(t)}$ with common targets and scales, define $R_t(a)=\max_i L_{ti}(a)$, $S_t=\min_a R_t(a)$, and $B(H)=\min_a\max_{t\in H}(R_t(a)-S_t)$. Solve the same LP by stacking the rows and subtracting offsets $S_t$; for interval-valued offsets, use $U_t$ for a lower bound and $D_t$ for an upper bound. $B$ measures incompatibility of a shared action, not causal dynamics. The family of faces $\{H:B(H)\le\tau\}$ is a simplicial complex; compute persistence over $\mathbb F_2$ from face births and publish an exact diagram only if all births are exact.
 
-**Multifunctional capacity:** for each function $f$ and phase $t$, evaluate local risks before and after $E$, maximum degradation $d(E)=\max_{f,t}(S_{ft}(KE)-S_{ft}(K))$, and obstruction $B_E=\max_f B_f(KE)$. Admissibility requires $d(E)\le\alpha$ and $\max_{f,t}S_{ft}(KE)\le\beta$. Certify using upper bounds, exclude using lower bounds, and otherwise mark inconclusive. Conservation: $B_f(KE)+d(E)\ge B_f(K)$. Minimize $B_E$ over admissible candidates satisfying the state budget; a catalog optimum is not an optimum over all encoders. For optimization outside catalogs, use branching, McCormick relaxations, and coverage certificates as described in [Iteration 4](docs/ITERACAO_4.md).
+**Multifunctional capacity:** for each function $f$ and phase $t$, evaluate local risks before and after $E$, maximum degradation $d(E)=\max_{f,t}(S_{ft}(KE)-S_{ft}(K))$, and obstruction $B_E=\max_f B_f(KE)$. Admissibility requires $d(E)\le\alpha$ and $\max_{f,t}S_{ft}(KE)\le\beta$. Certify using upper bounds, exclude using lower bounds, and otherwise mark inconclusive. Conservation: $B_f(KE)+d(E)\ge B_f(K)$. Minimize $B_E$ over admissible candidates satisfying the state budget; a catalog optimum is not an optimum over all encoders. For optimization outside catalogs, use branching, McCormick relaxations, and coverage certificates as described in [Iteration 4](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ITERACAO_4.md).
 
 **Selection:** compare candidates using risk bounds. Priors from models with aligned scenarios, targets, and scales can be reused across kernels. Discard a candidate once its certified lower bound is at least the best available upper bound. In development/test evaluation, select by the smallest development upper bound and evaluate the frozen decoder on aligned test data; do not replace the frozen result with the retrospective optimum.
 
@@ -149,11 +149,11 @@ The Core encodes subset keys as sorted comma-separated indices (e.g. `"0,2"`). `
 
 The same profile and witness logic extends to a decision class defined by a common contract: $V(J)=\inf_{\pi\in\Pi}\sup_{i\in J,\theta\in\Theta}R_i(\pi,\theta)$ and $O_k=\max_{|J|\le k}V(J)$ over nonempty subsets. Assumptions, information, resources, and quantifier order must be explicit; specific laws do not carry over automatically.
 
-- **Polyhedral vector loss:** $g_i,a_v\in\mathbb Q^r$ in the certificate, with real actions in the optimization problem. Let $f_i(x)=\max_h[u_{ih}\cdot(x-g_i)+b_{ih}]$, where $b_{ih}\le0$ and an identically zero facet is included. Replace $|a_v-g_i|$ with $f_i(a_v)$ in the risk; impose $z_{iv}\ge u_{ih}\cdot(a_v-g_i)+b_{ih}$ for every facet. Rational dual: $p$ on the simplex, $q_{ivh}\ge0$, $\sum_h q_{ivh}=p_iK_{iv}/s_i$, and $\sum_{i,h}q_{ivh}u_{ih}=0$ for each $v$; lower bound $\sum_{ivh}q_{ivh}(b_{ih}-u_{ih}\cdot g_i)$. Do not impose an arbitrary coordinate-wise box. Includes L1, L∞, and polyhedral norms. Balanced decompositions with support at most $r+1$ produce hypergraph envelopes. For this class, $O_k\ge\binom{k-1}{r}/\binom{\ell-1}{r}\,O_\ell$ when $r+1\le k\le\ell$, with the stronger scalar law for separable L1. [Vector contract](docs/ITERACAO_2.md).
-- **Adaptive acquisition:** in a tree of histories $h$, with actions $a$, conditional probabilities, costs $c(h,a)$, and hard budget $B$, prune every structurally infeasible action, including zero-probability branches. Use nonnegative realization weights $y_{ha}$ (acquire) and $z_{hx}$ (stop with estimate $x$); their sum is 1 at the root and $y_{ha}$ at each child of $(h,a)$. If $\ell_i(h)$ is the likelihood of the history excluding decision probabilities, the loss is $\sum_h\ell_i(h)[\sum_x z_{hx}|x-g_i|/s_i+\gamma\sum_a y_{ha}c(h,a)]$. Minimize the maximum over scenarios by LP. Certify $U$ by propagating probability mass and $D$ through Bellman recursion under a prior: stopping gives the minimum weighted loss over $x$; acquisition gives weighted cost plus the sum of child values; take the minimum over legal alternatives. [Adaptive contract](docs/ITERACAO_6.md).
-- **Dynamics and robustness:** replace likelihood products with propagation through joint transition/observation matrices (unnormalized beliefs). Specify whether uncertainty is persistent, rectangular, nonrectangular, or causal. For unbounded horizons, distinguish normalized discounting, average cost, and trajectory guarantees. [Dynamic state](docs/ESTADO_DINAMICO.md) · [Uncertain kernels](docs/KERNELS_CONDICIONAIS_INCERTOS.md) · [Robust horizon](docs/HORIZONTE_INFINITO_ROBUSTO.md).
-- **Regret and tail risk:** for random loss $Z_i^H(\pi)$ and admissible comparator $C_i^H$, expected regret is $\mathbb E Z_i^H(\pi)-C_i^H$. For an expected comparator, tail risk is $\Pr(Z_i^H-C_i^H>u)$; the optimized quantile is the smallest $u$ for which the worst-case minimax tail risk is at most $\alpha$. Upper-tail CVaR with tail mass $\alpha\in(0,1]$ is $\inf_\eta[\eta+\alpha^{-1}\mathbb E(Z-\eta)_+]$. Distinguish mixtures of laws, worst-case risk by scenario, nested risk, and counterfactual coupling; each requires its own contract. [Regret](docs/MINIMIZACAO_OTIMA_REGRET.md) · [CVaR](docs/OTIMIZACAO_GERAL_CVAR.md) · [Counterfactuals](docs/ACOPLAMENTOS_CONTRAFACTUAIS.md).
-- **Semialgebraic optimization:** express a robust guarantee as $\exists w\in\mathcal P\;\forall\theta\in\Theta: J(w,\theta)\le z$ and eliminate quantifiers where the contract supports it. Distinguish attained optima, infima/suprema, and inconclusive results. [Exact decision](docs/DECISAO_ALGEBRICA_EXATA_MULTIDIMENSIONAL.md) · [Native CAD](docs/ELIMINACAO_QUANTIFICADORES_CAD_PROPRIA.md).
+- **Polyhedral vector loss:** $g_i,a_v\in\mathbb Q^r$ in the certificate, with real actions in the optimization problem. Let $f_i(x)=\max_h[u_{ih}\cdot(x-g_i)+b_{ih}]$, where $b_{ih}\le0$ and an identically zero facet is included. Replace $|a_v-g_i|$ with $f_i(a_v)$ in the risk; impose $z_{iv}\ge u_{ih}\cdot(a_v-g_i)+b_{ih}$ for every facet. Rational dual: $p$ on the simplex, $q_{ivh}\ge0$, $\sum_h q_{ivh}=p_iK_{iv}/s_i$, and $\sum_{i,h}q_{ivh}u_{ih}=0$ for each $v$; lower bound $\sum_{ivh}q_{ivh}(b_{ih}-u_{ih}\cdot g_i)$. Do not impose an arbitrary coordinate-wise box. Includes L1, L∞, and polyhedral norms. Balanced decompositions with support at most $r+1$ produce hypergraph envelopes. For this class, $O_k\ge\binom{k-1}{r}/\binom{\ell-1}{r}\,O_\ell$ when $r+1\le k\le\ell$, with the stronger scalar law for separable L1. [Vector contract](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ITERACAO_2.md).
+- **Adaptive acquisition:** in a tree of histories $h$, with actions $a$, conditional probabilities, costs $c(h,a)$, and hard budget $B$, prune every structurally infeasible action, including zero-probability branches. Use nonnegative realization weights $y_{ha}$ (acquire) and $z_{hx}$ (stop with estimate $x$); their sum is 1 at the root and $y_{ha}$ at each child of $(h,a)$. If $\ell_i(h)$ is the likelihood of the history excluding decision probabilities, the loss is $\sum_h\ell_i(h)[\sum_x z_{hx}|x-g_i|/s_i+\gamma\sum_a y_{ha}c(h,a)]$. Minimize the maximum over scenarios by LP. Certify $U$ by propagating probability mass and $D$ through Bellman recursion under a prior: stopping gives the minimum weighted loss over $x$; acquisition gives weighted cost plus the sum of child values; take the minimum over legal alternatives. [Adaptive contract](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ITERACAO_6.md).
+- **Dynamics and robustness:** replace likelihood products with propagation through joint transition/observation matrices (unnormalized beliefs). Specify whether uncertainty is persistent, rectangular, nonrectangular, or causal. For unbounded horizons, distinguish normalized discounting, average cost, and trajectory guarantees. [Dynamic state](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ESTADO_DINAMICO.md) · [Uncertain kernels](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/KERNELS_CONDICIONAIS_INCERTOS.md) · [Robust horizon](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/HORIZONTE_INFINITO_ROBUSTO.md).
+- **Regret and tail risk:** for random loss $Z_i^H(\pi)$ and admissible comparator $C_i^H$, expected regret is $\mathbb E Z_i^H(\pi)-C_i^H$. For an expected comparator, tail risk is $\Pr(Z_i^H-C_i^H>u)$; the optimized quantile is the smallest $u$ for which the worst-case minimax tail risk is at most $\alpha$. Upper-tail CVaR with tail mass $\alpha\in(0,1]$ is $\inf_\eta[\eta+\alpha^{-1}\mathbb E(Z-\eta)_+]$. Distinguish mixtures of laws, worst-case risk by scenario, nested risk, and counterfactual coupling; each requires its own contract. [Regret](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/MINIMIZACAO_OTIMA_REGRET.md) · [CVaR](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/OTIMIZACAO_GERAL_CVAR.md) · [Counterfactuals](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ACOPLAMENTOS_CONTRAFACTUAIS.md).
+- **Semialgebraic optimization:** express a robust guarantee as $\exists w\in\mathcal P\;\forall\theta\in\Theta: J(w,\theta)\le z$ and eliminate quantifiers where the contract supports it. Distinguish attained optima, infima/suprema, and inconclusive results. [Exact decision](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/DECISAO_ALGEBRICA_EXATA_MULTIDIMENSIONAL.md) · [Native CAD](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ELIMINACAO_QUANTIFICADORES_CAD_PROPRIA.md).
 
 ### 1.6 Acceptance tests for a reimplementation
 
@@ -170,26 +170,27 @@ All cases use unit scales. Results are exact rationals; profiles include the fir
 
 For the last control, decoder $(1/2,1/2)$ gives $U=1/2$, and prior $(1/2,1/4,1/4)$ yields $D=1/2$. Each central–peripheral pair has risk $1/3$ (action $2/3$ on the shared column and 0 on the column exclusive to target zero); the peripheral pair has zero risk.
 
-Also test invariance under permutations of scenarios/symbols, stochastic post-processing, subset monotonicity, invalid inputs, tampering with priors/actions/bounds, missing subset certificates, and a deliberately suboptimal prior (a valid interval does not imply exactness). References: [core contract](docs/NUCLEO.md), [primal implementation](mobs/core.py), [aggregation](mobs/common.py), [verifier](mobs/verify.py), [tests](tests/test_mobs.py).
+Also test invariance under permutations of scenarios/symbols, stochastic post-processing, subset monotonicity, invalid inputs, tampering with priors/actions/bounds, missing subset certificates, and a deliberately suboptimal prior (a valid interval does not imply exactness). References: [core contract](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/NUCLEO.md), [primal implementation](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/mobs/core.py), [aggregation](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/mobs/common.py), [verifier](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/mobs/verify.py), [tests](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/tests/test_mobs.py).
 
 ## 2. Features
 
 | Area | Capabilities and technical contracts |
 | --- | --- |
-| Profiles and geometry | Scalar and vector profiles, hypergraphs, smooth losses, L2, sparsity, and treewidth. [Vectors](docs/ITERACAO_2.md) · [L2](docs/NORMA_L2_EXATA.md) · [Sparse profiles](docs/PERFIS_LARGURA_ARVORE.md) |
-| Representation | Combinatorial selection, global capacity, compatibility nerves, and persistent topology. [Combinatorics](docs/ITERACAO_3.md) · [Capacity](docs/ITERACAO_4.md) · [Topology](docs/ITERACAO_5.md) |
-| Acquisition and robustness | Adaptive acquisition, hidden states, expected cost, TV, Wasserstein, KL, and nonrectangular ambiguity. [Acquisition](docs/ITERACAO_6.md) · [Cost](docs/CUSTO_ESPERADO.md) · [Divergences](docs/WASSERSTEIN_KL.md) |
-| Learning | Unknown kernels, optimal exploration, POMDPs, drift, change detection, and anytime inference. [Kernels](docs/APRENDIZAGEM_KERNELS.md) · [POMDPs](docs/ESTIMACAO_POMDP_IRRESTRITA.md) · [Anytime](docs/INFERENCIA_SEQUENCIAL_ANYTIME.md) |
-| Decision, risk, and causality | Regret, quantiles, CVaR, comparators, controllers, infinite horizons, structural models, and reactive adversaries. [Regret](docs/REGRET_ALTA_PROBABILIDADE.md) · [Controllers](docs/SINTESE_CONTROLADORES_HORIZONTE_ILIMITADO.md) · [CVaR](docs/CVAR_DINAMICO_ANINHADO.md) · [Multi-world](docs/ACOPLAMENTOS_ESTRUTURAIS_MULTI_MUNDO.md) |
-| Algebra and CAD | Quantifier elimination, algebraic optima, polynomial/rational kernels, infeasibility certificates, four CAD engines, learning, and budgets. [CAD](docs/ELIMINACAO_QUANTIFICADORES_CAD_PROPRIA.md) · [Infeasibility](docs/CERTIFICADOS_INVIABILIDADE_INDEPENDENTES_Z3.md) · [Scheduling](docs/ESCALONAMENTO_HIERARQUICO_CAD.md) |
+| Profiles and geometry | Scalar and vector profiles, hypergraphs, smooth losses, L2, sparsity, and treewidth. [Vectors](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ITERACAO_2.md) · [L2](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/NORMA_L2_EXATA.md) · [Sparse profiles](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/PERFIS_LARGURA_ARVORE.md) |
+| Representation | Combinatorial selection, global capacity, compatibility nerves, and persistent topology. [Combinatorics](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ITERACAO_3.md) · [Capacity](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ITERACAO_4.md) · [Topology](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ITERACAO_5.md) |
+| Acquisition and robustness | Adaptive acquisition, hidden states, expected cost, TV, Wasserstein, KL, and nonrectangular ambiguity. [Acquisition](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ITERACAO_6.md) · [Cost](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/CUSTO_ESPERADO.md) · [Divergences](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/WASSERSTEIN_KL.md) |
+| Learning | Unknown kernels, optimal exploration, POMDPs, drift, change detection, and anytime inference. [Kernels](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/APRENDIZAGEM_KERNELS.md) · [POMDPs](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ESTIMACAO_POMDP_IRRESTRITA.md) · [Anytime](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/INFERENCIA_SEQUENCIAL_ANYTIME.md) |
+| Decision, risk, and causality | Regret, quantiles, CVaR, comparators, controllers, infinite horizons, structural models, and reactive adversaries. [Regret](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/REGRET_ALTA_PROBABILIDADE.md) · [Controllers](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/SINTESE_CONTROLADORES_HORIZONTE_ILIMITADO.md) · [CVaR](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/CVAR_DINAMICO_ANINHADO.md) · [Multi-world](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ACOPLAMENTOS_ESTRUTURAIS_MULTI_MUNDO.md) |
+| Algebra and CAD | Quantifier elimination, algebraic optima, polynomial/rational kernels, infeasibility certificates, four CAD engines, learning, and budgets. [CAD](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ELIMINACAO_QUANTIFICADORES_CAD_PROPRIA.md) · [Infeasibility](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/CERTIFICADOS_INVIABILIDADE_INDEPENDENTES_Z3.md) · [Scheduling](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ESCALONAMENTO_HIERARQUICO_CAD.md) |
 
 Potential research applications include auditing AI representations, task-oriented compression, sensor selection, and experimental design. These are research directions rather than empirically validated results.
 
 ## 3. Installation
 
-From the project root:
+The source code and technical documentation are located in [MOBS-Core/](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core). From the root of a local clone of the repository:
 
 ```bash
+cd MOBS-Core
 python -m venv .venv
 source .venv/bin/activate     # Linux/macOS
 # Windows PowerShell: .venv\Scripts\Activate.ps1
@@ -201,6 +202,8 @@ python -m mobs --help
 `pyproject.toml`: local distribution `mobs-minimax`, importable package `mobs`, Python >=3.11, NumPy 2.3.5, SciPy 1.17.0. Extras: `cad` (SymPy 1.14.0), `projection` (SymPy >=1.13,<2), and `algebraic` (z3-solver 4.13.3.0). Use `pip install '.[cad,algebraic]'` for both the CAD and algebraic extras. Python 3.13 is recommended, as it is used by the configured CI and the original validation environment (Linux/Python 3.13.5). Physical supervision is Linux-specific. PyPI publication is not established by the provided materials.
 
 ## 4. Usage
+
+Run the following commands from the `MOBS-Core/` directory after activating the environment.
 
 ```python
 from mobs.engine import audit
@@ -232,15 +235,15 @@ python -m mobs audit examples/observations.csv --mode full --threshold 2/5 --out
 
 | Command (`python -m mobs` or `mobs`) | Purpose |
 | --- | --- |
-| `run SOURCE --out OUT` | JSON jobs containing a `kind` field ([examples](examples/)). |
+| `run SOURCE --out OUT` | JSON jobs containing a `kind` field ([examples](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core/examples)). |
 | `audit SOURCE --out OUT` | CSV: `scenario_id,observation,target[,scale,weight]`. |
 | `counts SOURCE --out OUT` | CSV: `scenario_id,cell,count`; target = largest relative frequency, distinct from `sampling`. |
-| `selection SOURCE --out OUT` | [Contextual selection](examples/selection_obstruction.json). |
+| `selection SOURCE --out OUT` | [Contextual selection](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/examples/selection_obstruction.json). |
 | `internal-cad`, `learned-internal-cad`, `minimax-internal-cad`, `internal-cad-routes` | Same `SOURCE --out OUT` format; internal acquisition, learning, synthesis, and instrumentation. |
 | `verify SOURCE [--sha256 DIGEST]` | Recompute certificates and reports; optionally verify the hash. |
 | `benchmark --out OUT` | Generate a new benchmark; do not overwrite the historical reference. |
 
-The output contains `schema: "mobs-1.0"`, `metadata`, `jobs`, and `report`. Publishing commands require an output path that does not already exist; use new paths for each experiment. `python -m mobs.verify OUT` also verifies the bundle. Consult `--help` and the inputs in [examples/](examples/).
+The output contains `schema: "mobs-1.0"`, `metadata`, `jobs`, and `report`. Publishing commands require an output path that does not already exist; use new paths for each experiment. `python -m mobs.verify OUT` also verifies the bundle. Consult `--help` and the inputs in [examples/](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core/examples).
 
 ## 5. CAD, persistence, and scheduling
 
@@ -248,12 +251,12 @@ CAD (*Cylindrical Algebraic Decomposition*) partitions real space into cells wit
 
 | Version | Interface and behavior |
 | --- | --- |
-| 1.7 | `cad_checkpoint`: journal of completed operations across four routes. [Contract](docs/CHECKPOINTS_CAD.md) |
-| 1.7.1 | `cad_state`: explicit state (projection, lifting, roots, cells) for conventional integral/partial/equational CAD. [Contract](docs/ESTADO_ALGEBRICO_PERSISTENTE.md) |
-| 1.7.2 | `cad_transfer`: sharing of roots, factors, and signs; migration of compatible prefixes. [Contract](docs/REAPROVEITAMENTO_ESTADOS_CAD.md) |
-| 1.7.3 | `cad_global_budget`: persistent serial logical-work budget. [Contract](docs/ORCAMENTO_GLOBAL_CAD.md) |
-| 1.7.4 | `cad_atomic_budget`, `cad_supervisor`, `cad_adaptive_migration`: SQLite, Linux resource management, concurrency, and migration. [Contract](docs/SUPERVISAO_MIGRACAO_CAD.md) |
-| 1.7.7 | `cad_managed_workers`, `cad_hierarchical`: orphan and interrupted-slice recovery, opt-in cgroups v2, hierarchical tabular learning, and minimax synthesis. [Contract](docs/ESCALONAMENTO_HIERARQUICO_CAD.md) |
+| 1.7 | `cad_checkpoint`: journal of completed operations across four routes. [Contract](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/CHECKPOINTS_CAD.md) |
+| 1.7.1 | `cad_state`: explicit state (projection, lifting, roots, cells) for conventional integral/partial/equational CAD. [Contract](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ESTADO_ALGEBRICO_PERSISTENTE.md) |
+| 1.7.2 | `cad_transfer`: sharing of roots, factors, and signs; migration of compatible prefixes. [Contract](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/REAPROVEITAMENTO_ESTADOS_CAD.md) |
+| 1.7.3 | `cad_global_budget`: persistent serial logical-work budget. [Contract](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ORCAMENTO_GLOBAL_CAD.md) |
+| 1.7.4 | `cad_atomic_budget`, `cad_supervisor`, `cad_adaptive_migration`: SQLite, Linux resource management, concurrency, and migration. [Contract](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/SUPERVISAO_MIGRACAO_CAD.md) |
+| 1.7.7 | `cad_managed_workers`, `cad_hierarchical`: orphan and interrupted-slice recovery, opt-in cgroups v2, hierarchical tabular learning, and minimax synthesis. [Contract](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ESCALONAMENTO_HIERARQUICO_CAD.md) |
 
 ```bash
 # Explicit checkpoint; repeat resume until phase=finished
@@ -272,7 +275,7 @@ python -m mobs.cad_global_budget certify results/budget.json results/budget-proo
 python -m mobs.cad_supervisor init results/cad-budget.db --work 1000 --memory 536870912 --workers 2 --cpu-total 120 --wall-total-ms 120000
 ```
 
-For journal-based checkpoints, use `cad_checkpoint`, [cad_checkpoint.json](examples/cad_checkpoint.json), `--ops`, and `status=finished`. For transfers, consult `python -m mobs.cad_transfer --help`. Fast resume is provisional: use `--verify-prefix` and cold certification to establish reproducibility; `finished` may still mean inconclusive.
+For journal-based checkpoints, use `cad_checkpoint`, [cad_checkpoint.json](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/examples/cad_checkpoint.json), `--ops`, and `status=finished`. For transfers, consult `python -m mobs.cad_transfer --help`. Fast resume is provisional: use `--verify-prefix` and cold certification to establish reproducibility; `finished` may still mean inconclusive.
 
 The transactional ledger distinguishes logical work, worker slots, reserved virtual memory, and CPU/time limits. `recover_orphans` uses inherited locks, releasing worker slots and memory after the lock holder exits, without refunding CPU or work. `recover_boundary` requires valid boundary and failure receipts and allows resume or migration of a compatible integral-to-partial prefix; it cannot recover an algebraic call in flight. Cgroups require a previously delegated Linux subtree, never the root group; `memory.max` limits accounted memory rather than pure RSS. Actual enforcement was blocked by a read-only mount (EROFS) during original validation.
 
@@ -282,13 +285,13 @@ $$
 M_{ij}=W_{ij}+\alpha A_{ij}+\beta C_{ij}+P(1-S_{ij}),
 $$
 
-where $W$ is logical work, $A$ counts actions, $C$ is the serialized byte count of paused checkpoints, and $S\in\{0,1\}$ indicates a conclusive result. For regret, subtract $\min_j M_{ij}$ from each row. For rational priors $p$ over instances and $q$ over policies, $\min_j\sum_i p_iM_{ij}$ and $\max_i\sum_jq_jM_{ij}$ are lower and upper bounds on $\min_q\max_i\sum_jq_jM_{ij}$. Equality certifies the catalog optimum. APIs: `costs`, `option`, `schedule_minimax`, `verify_schedule`, `learning`, and `execute_frozen`. Epsilon-greedy tabular Monte Carlo learning selects macro-strategies and slices from observable context; it does not establish convergence or physical runtime reduction. [API and examples](docs/ESCALONAMENTO_HIERARQUICO_CAD.md).
+where $W$ is logical work, $A$ counts actions, $C$ is the serialized byte count of paused checkpoints, and $S\in\{0,1\}$ indicates a conclusive result. For regret, subtract $\min_j M_{ij}$ from each row. For rational priors $p$ over instances and $q$ over policies, $\min_j\sum_i p_iM_{ij}$ and $\max_i\sum_jq_jM_{ij}$ are lower and upper bounds on $\min_q\max_i\sum_jq_jM_{ij}$. Equality certifies the catalog optimum. APIs: `costs`, `option`, `schedule_minimax`, `verify_schedule`, `learning`, and `execute_frozen`. Epsilon-greedy tabular Monte Carlo learning selects macro-strategies and slices from observable context; it does not establish convergence or physical runtime reduction. [API and examples](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ESCALONAMENTO_HIERARQUICO_CAD.md).
 
 ## 6. Certification and reproducibility
 
 The architecture separates contracts, proposers, witnesses, and verifiers. The scalar checker uses only the standard library; algebraic extensions may require SymPy or other backends.
 
-**Original validation of 1.7.7** ([report](release_validation_1.7.7.json), [logs](release/evidence/hierarchical_1.7.7/logs/)):
+**Original validation of 1.7.7** ([report](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/release_validation_1.7.7.json), [logs](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core/release/evidence/hierarchical_1.7.7/logs)):
 
 | Metric | Count |
 | --- | ---: |
@@ -297,7 +300,7 @@ The architecture separates contracts, proposers, witnesses, and verifiers. The s
 | Recorded kinds | 294 |
 | Regression tests passed / new tests | 2,847 / 25 |
 
-The source and wheel verification reports were recorded as byte-identical. The regret game over 6 instances and 16 policies closes at $12/7$, compared with $3$ for the best deterministic policy. The 6 frozen test episodes following 9 training episodes matched the partial/16 baseline (modeled cost 98), without demonstrating universal superiority. [Comparisons](release/evidence/hierarchical_1.7.7/comparison.json).
+The source and wheel verification reports were recorded as byte-identical. The regret game over 6 instances and 16 policies closes at $12/7$, compared with $3$ for the best deterministic policy. The 6 frozen test episodes following 9 training episodes matched the partial/16 baseline (modeled cost 98), without demonstrating universal superiority. [Comparisons](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/release/evidence/hierarchical_1.7.7/comparison.json).
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONHASHSEED=0
@@ -310,9 +313,11 @@ python -S -m mobs.verify infeasibility_portable.json
 python release/evidence/hierarchical_1.7.7/verify_physical.py release/evidence/hierarchical_1.7.7/physical_controls.json
 ```
 
-Receipt replay verifies ledger consistency rather than authenticating physical events. Z3 was absent in the 1.7.7 validation environment. The [CI workflow](.github/workflows/ci.yml) is configured for Ubuntu/Python 3.13, tests, and controls, with full-reference replay via `workflow_dispatch`. Its execution on GitHub's servers is not established by the provided materials. Build a wheel with `python -m pip install build && python -m build --wheel`.
+Receipt replay verifies ledger consistency rather than authenticating physical events. Z3 was absent in the 1.7.7 validation environment. The supplied [CI workflow definition](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/.github/workflows/ci.yml) is configured for Ubuntu/Python 3.13, tests, and controls, with full-reference replay via `workflow_dispatch`. The definition is stored within the MOBS-Core subdirectory; its presence does not establish that a repository-root workflow is installed or has run on GitHub. Build a wheel with `python -m pip install build && python -m build --wheel`.
 
 ## 7. Repository structure and documentation
+
+The following paths are relative to the repository's [MOBS-Core/](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core) subdirectory.
 
 ```text
 mobs/           # 268 Python modules: contracts, solvers, verifiers
@@ -327,7 +332,7 @@ infeasibility_portable.json, release_validation_1.7.7.json
 pyproject.toml, .github/workflows/ci.yml
 ```
 
-[Architecture](docs/ARQUITETURA.md) · [Complete documentation](docs/) · [Examples](examples/) · [Tests](tests/) · [Evidence](release/evidence/) · [Version history](docs/history/INDEX.md).
+[Architecture](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/ARQUITETURA.md) · [Complete documentation](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core/docs) · [Examples](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core/examples) · [Tests](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core/tests) · [Evidence](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core/release/evidence) · [Version history](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core/docs/history/INDEX.md).
 
 Foundational manuscript identified in the version history: [POM — Mathematical Theory of Minimax Obstruction Profiles](https://github.com/goldenluke/POM).
 
@@ -352,7 +357,15 @@ Core 1.7.7. Mathematical research software, 2026.
 https://github.com/goldenluke/MOBS
 ```
 
-Report the version/commit, input, contract, and reproduced certificate when citing results. **License:** the distribution does not include an explicit open-source license; the rights holder must determine the permissions for use and redistribution.
+Report the version/commit, input, contract, and reproduced certificate when citing results.
+
+## License
+
+MOBS is distributed under the **MIT License** (SPDX identifier: `MIT`).
+
+Copyright © 2026 Lucas Amaral Dourado.
+
+See the [LICENSE](https://github.com/goldenluke/MOBS/blob/main/LICENSE) file at the repository root for the full license text. Third-party dependencies and components remain subject to their respective licenses.
 
 ---
 
