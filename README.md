@@ -344,8 +344,6 @@ Foundational manuscript identified in the version history: [POM — Mathematical
 
 Contributions should specify contracts and assumptions, add positive, negative, and interval-valued controls, preserve the verification layer, and include tampering and regression tests. For issues, provide the version, environment, minimal input, command, and reproducible error.
 
-This GitHub-ready tree preserves 1,059 original files, verifiable through `release/check_repository.py`. The manifest checks byte identity, not mathematical correctness. Run `python -m mobs.release_audit .` on the **original** archive `MOBS_Core_1.7.7.zip`, extracted separately, not on the reorganized checkout. Preserve experiments and evidence; rerun historical scripts that write into original files only in disposable copies. [GitHub publication and v1.7.7 release](docs/PUBLICACAO_GITHUB.md) · [Original distribution manifest](release/original_release.json).
-
 **Author:** Lucas Amaral Dourado (POM and MOBS, as credited in the historical READMEs). Suggested citation, with no declared DOI:
 
 ```text
