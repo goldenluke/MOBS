@@ -1,0 +1,53 @@
+test_autonomous_stochastic (test_joint_cvar.JointCVaRTests.test_autonomous_stochastic) ... ok
+test_average_cancellation (test_joint_cvar.JointCVaRTests.test_average_cancellation) ... ok
+test_average_signed (test_joint_cvar.JointCVaRTests.test_average_signed) ... ok
+test_difference (test_joint_cvar.JointCVaRTests.test_difference) ... ok
+test_discount (test_joint_cvar.JointCVaRTests.test_discount) ... ok
+test_discount_tail (test_joint_cvar.JointCVaRTests.test_discount_tail) ... ok
+test_exact_separation_vs_enumeration (test_joint_cvar.JointCVaRTests.test_exact_separation_vs_enumeration) ... ok
+test_finite_concentration (test_joint_cvar.JointCVaRTests.test_finite_concentration) ... ok
+test_fixed_law (test_joint_cvar.JointCVaRTests.test_fixed_law) ... ok
+test_gap_analytic (test_joint_cvar.JointCVaRTests.test_gap_analytic) ... ok
+test_gap_incomplete (test_joint_cvar.JointCVaRTests.test_gap_incomplete) ... ok
+test_gap_interior_threshold (test_joint_cvar.JointCVaRTests.test_gap_interior_threshold) ... ok
+test_gap_mixture (test_joint_cvar.JointCVaRTests.test_gap_mixture) ... ok
+test_gap_prior (test_joint_cvar.JointCVaRTests.test_gap_prior) ... ok
+test_gap_scenario (test_joint_cvar.JointCVaRTests.test_gap_scenario) ... ok
+test_hidden_prefix (test_joint_cvar.JointCVaRTests.test_hidden_prefix) ... ok
+test_hidden_reset (test_joint_cvar.JointCVaRTests.test_hidden_reset) ... ok
+test_nonreset (test_joint_cvar.JointCVaRTests.test_nonreset) ... ok
+test_nonreset_interval (test_joint_cvar.JointCVaRTests.test_nonreset_interval) ... ok
+test_post_mean (test_joint_cvar.JointCVaRTests.test_post_mean) ... ok
+test_post_scenario (test_joint_cvar.JointCVaRTests.test_post_scenario) ... ok
+test_post_tail (test_joint_cvar.JointCVaRTests.test_post_tail) ... ok
+test_pre_mean (test_joint_cvar.JointCVaRTests.test_pre_mean) ... ok
+test_pre_scenario_mean (test_joint_cvar.JointCVaRTests.test_pre_scenario_mean) ... ok
+test_pre_scenario_tail (test_joint_cvar.JointCVaRTests.test_pre_scenario_tail) ... ok
+test_pre_tail (test_joint_cvar.JointCVaRTests.test_pre_tail) ... ok
+test_rare_reset (test_joint_cvar.JointCVaRTests.test_rare_reset) ... ok
+test_regret (test_joint_cvar.JointCVaRTests.test_regret) ... ok
+test_reject_alpha (test_joint_cvar.JointCVaRTests.test_reject_alpha) ... ok
+test_reject_average_discount (test_joint_cvar.JointCVaRTests.test_reject_average_discount) ... ok
+test_reject_scenario_cap (test_joint_cvar.JointCVaRTests.test_reject_scenario_cap) ... ok
+test_reject_table_total (test_joint_cvar.JointCVaRTests.test_reject_table_total) ... ok
+test_reset (test_joint_cvar.JointCVaRTests.test_reset) ... ok
+test_revealed_reset (test_joint_cvar.JointCVaRTests.test_revealed_reset) ... ok
+test_risk_curve (test_joint_cvar.JointCVaRTests.test_risk_curve) ... ok
+test_roundtrip (test_joint_cvar.JointCVaRTests.test_roundtrip) ... ok
+test_signed (test_joint_cvar.JointCVaRTests.test_signed) ... ok
+test_signed_discount (test_joint_cvar.JointCVaRTests.test_signed_discount) ... ok
+test_stage (test_joint_cvar.JointCVaRTests.test_stage) ... ok
+test_structural_reset (test_joint_cvar.JointCVaRTests.test_structural_reset) ... ok
+test_tamper_average (test_joint_cvar.JointCVaRTests.test_tamper_average) ... ok
+test_tamper_eta (test_joint_cvar.JointCVaRTests.test_tamper_eta) ... ok
+test_tamper_mixture_prior (test_joint_cvar.JointCVaRTests.test_tamper_mixture_prior) ... ok
+test_tamper_partition (test_joint_cvar.JointCVaRTests.test_tamper_partition) ... ok
+test_tamper_profile (test_joint_cvar.JointCVaRTests.test_tamper_profile) ... ok
+test_tamper_scenario (test_joint_cvar.JointCVaRTests.test_tamper_scenario) ... ok
+test_tamper_summary (test_joint_cvar.JointCVaRTests.test_tamper_summary) ... ok
+test_total (test_joint_cvar.JointCVaRTests.test_total) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 1.829s
+
+OK

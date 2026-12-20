@@ -1,0 +1,23 @@
+test_bad_kernel (test_selection_sequential.Sequential.test_bad_kernel) ... ok
+test_cad (test_selection_sequential.Sequential.test_cad) ... ok
+test_cad_tamper (test_selection_sequential.Sequential.test_cad_tamper) ... ok
+test_cap (test_selection_sequential.Sequential.test_cap) ... ok
+test_correlated_repeat (test_selection_sequential.Sequential.test_correlated_repeat) ... ok
+test_cost (test_selection_sequential.Sequential.test_cost) ... ok
+test_fallback (test_selection_sequential.Sequential.test_fallback) ... ok
+test_job (test_selection_sequential.Sequential.test_job) ... ok
+test_joint (test_selection_sequential.Sequential.test_joint) ... ok
+test_joint_tamper (test_selection_sequential.Sequential.test_joint_tamper) ... ok
+test_noise (test_selection_sequential.Sequential.test_noise) ... ok
+test_perfect (test_selection_sequential.Sequential.test_perfect) ... ok
+test_probe_acquisition (test_selection_sequential.Sequential.test_probe_acquisition) ... ok
+test_probe_conclusion (test_selection_sequential.Sequential.test_probe_conclusion) ... ok
+test_probe_tamper (test_selection_sequential.Sequential.test_probe_tamper) ... ok
+test_small (test_selection_sequential.Sequential.test_small) ... ok
+test_tamper (test_selection_sequential.Sequential.test_tamper) ... ok
+test_zero_budget (test_selection_sequential.Sequential.test_zero_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.674s
+
+OK

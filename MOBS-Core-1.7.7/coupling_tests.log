@@ -1,0 +1,41 @@
+test_budget (test_coupling.CouplingTests.test_budget) ... ok
+test_budget_interior (test_coupling.CouplingTests.test_budget_interior) ... ok
+test_dominated_plan (test_coupling.CouplingTests.test_dominated_plan) ... ok
+test_kl_interval (test_coupling.CouplingTests.test_kl_interval) ... ok
+test_l2 (test_coupling.CouplingTests.test_l2) ... ok
+test_menu_transport (test_coupling.CouplingTests.test_menu_transport) ... ok
+test_multidimensional (test_coupling.CouplingTests.test_multidimensional) ... ok
+test_reuse (test_coupling.CouplingTests.test_reuse) ... ok
+test_roundtrip (test_coupling.CouplingTests.test_roundtrip) ... ok
+test_sharp (test_coupling.CouplingTests.test_sharp) ... ok
+test_sharp_continuous (test_coupling.CouplingTests.test_sharp_continuous) ... ok
+test_smooth (test_coupling.CouplingTests.test_smooth) ... ok
+test_structural (test_coupling.CouplingTests.test_structural) ... ok
+test_tamper_full_mass (test_coupling.CouplingTests.test_tamper_full_mass) ... ok
+test_tamper_sources (test_coupling.CouplingTests.test_tamper_sources) ... ok
+test_tamper_summary (test_coupling.CouplingTests.test_tamper_summary) ... ok
+test_tamper_tilt (test_coupling.CouplingTests.test_tamper_tilt) ... ok
+test_tilt_improves (test_coupling.CouplingTests.test_tilt_improves) ... ok
+test_vector (test_coupling.CouplingTests.test_vector) ... ok
+test_wasserstein (test_coupling.CouplingTests.test_wasserstein) ... ok
+test_without_tilts (test_coupling.CouplingTests.test_without_tilts) ... ok
+test_dual_cover_tamper (test_coupling.TransportTests.test_dual_cover_tamper) ... ok
+test_fixed_dual_tamper (test_coupling.TransportTests.test_fixed_dual_tamper) ... ok
+test_fixed_every_order (test_coupling.TransportTests.test_fixed_every_order) ... ok
+test_fixed_product_strict (test_coupling.TransportTests.test_fixed_product_strict) ... ok
+test_fixed_tamper (test_coupling.TransportTests.test_fixed_tamper) ... ok
+test_full_dual_tamper (test_coupling.TransportTests.test_full_dual_tamper) ... ok
+test_full_tamper (test_coupling.TransportTests.test_full_tamper) ... ok
+test_harmonic_allocations (test_coupling.TransportTests.test_harmonic_allocations) ... ok
+test_harmonic_unequal (test_coupling.TransportTests.test_harmonic_unequal) ... ok
+test_joint_and_full (test_coupling.TransportTests.test_joint_and_full) ... ok
+test_primal_capacity_tamper (test_coupling.TransportTests.test_primal_capacity_tamper) ... ok
+test_reduced_envelope (test_coupling.TransportTests.test_reduced_envelope) ... ok
+test_tilt_negative_net (test_coupling.TransportTests.test_tilt_negative_net) ... ok
+test_tilt_tamper (test_coupling.TransportTests.test_tilt_tamper) ... ok
+test_zero_mass (test_coupling.TransportTests.test_zero_mass) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 24.095s
+
+OK

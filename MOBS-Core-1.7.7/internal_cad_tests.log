@@ -1,0 +1,22 @@
+test_bad_config (test_internal_cad_acquisition.InternalAcquisitionTests.test_bad_config) ... ok
+test_budget (test_internal_cad_acquisition.InternalAcquisitionTests.test_budget) ... ok
+test_cell_limit (test_internal_cad_acquisition.InternalAcquisitionTests.test_cell_limit) ... ok
+test_crosscheck (test_internal_cad_acquisition.InternalAcquisitionTests.test_crosscheck) ... ok
+test_disabled (test_internal_cad_acquisition.InternalAcquisitionTests.test_disabled) ... ok
+test_history (test_internal_cad_acquisition.InternalAcquisitionTests.test_history) ... ok
+test_lifting (test_internal_cad_acquisition.InternalAcquisitionTests.test_lifting) ... ok
+test_no_queries_baseline (test_internal_cad_acquisition.InternalAcquisitionTests.test_no_queries_baseline) ... ok
+test_projection (test_internal_cad_acquisition.InternalAcquisitionTests.test_projection) ... ok
+test_replay (test_internal_cad_acquisition.InternalAcquisitionTests.test_replay) ... ok
+test_sections (test_internal_cad_acquisition.InternalAcquisitionTests.test_sections) ... ok
+test_sectors (test_internal_cad_acquisition.InternalAcquisitionTests.test_sectors) ... ok
+test_tampered_proof (test_internal_cad_acquisition.InternalAcquisitionTests.test_tampered_proof) ... ok
+test_tampered_summary (test_internal_cad_acquisition.InternalAcquisitionTests.test_tampered_summary) ... ok
+test_tampering (test_internal_cad_acquisition.InternalAcquisitionTests.test_tampering) ... ok
+test_work_limit (test_internal_cad_acquisition.InternalAcquisitionTests.test_work_limit) ... ok
+test_zero (test_internal_cad_acquisition.InternalAcquisitionTests.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.571s
+
+OK

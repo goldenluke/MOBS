@@ -1,0 +1,39 @@
+test_action_cap (test_cad_supervised_migration.Adaptive.test_action_cap) ... ok
+test_budget_cap (test_cad_supervised_migration.Adaptive.test_budget_cap) ... ok
+test_exact_migration (test_cad_supervised_migration.Adaptive.test_exact_migration) ... ok
+test_local_route (test_cad_supervised_migration.Adaptive.test_local_route) ... ok
+test_no_budget (test_cad_supervised_migration.Adaptive.test_no_budget) ... ok
+test_no_migration_when_threshold_not_reached (test_cad_supervised_migration.Adaptive.test_no_migration_when_threshold_not_reached) ... ok
+test_raw_mismatch (test_cad_supervised_migration.Adaptive.test_raw_mismatch) ... ok
+test_restart_when_incompatible (test_cad_supervised_migration.Adaptive.test_restart_when_incompatible) ... ok
+test_tampered_policy (test_cad_supervised_migration.Adaptive.test_tampered_policy) ... ok
+test_action_cap (test_cad_supervised_migration.AtomicBudget.test_action_cap) ... ok
+test_bad_finish (test_cad_supervised_migration.AtomicBudget.test_bad_finish) ... ok
+test_balance (test_cad_supervised_migration.AtomicBudget.test_balance) ... ok
+test_concurrent_debits (test_cad_supervised_migration.AtomicBudget.test_concurrent_debits) ... ok
+test_cpu_reservation_not_refunded (test_cad_supervised_migration.AtomicBudget.test_cpu_reservation_not_refunded) ... ok
+test_crashed_client_keeps_reservation (test_cad_supervised_migration.AtomicBudget.test_crashed_client_keeps_reservation) ... ok
+test_deny_retains_debit (test_cad_supervised_migration.AtomicBudget.test_deny_retains_debit) ... ok
+test_duplicate_attempt (test_cad_supervised_migration.AtomicBudget.test_duplicate_attempt) ... ok
+test_false_refusal (test_cad_supervised_migration.AtomicBudget.test_false_refusal) ... ok
+test_memory_admission (test_cad_supervised_migration.AtomicBudget.test_memory_admission) ... ok
+test_no_charge_after_denial (test_cad_supervised_migration.AtomicBudget.test_no_charge_after_denial) ... ok
+test_no_refund_on_signal (test_cad_supervised_migration.AtomicBudget.test_no_refund_on_signal) ... ok
+test_no_reset_existing_db (test_cad_supervised_migration.AtomicBudget.test_no_reset_existing_db) ... ok
+test_persistent_deadline (test_cad_supervised_migration.AtomicBudget.test_persistent_deadline) ... ok
+test_tampered_balance (test_cad_supervised_migration.AtomicBudget.test_tampered_balance) ... ok
+test_worker_admission (test_cad_supervised_migration.AtomicBudget.test_worker_admission) ... ok
+test_cpu_limit (test_cad_supervised_migration.Supervisor.test_cpu_limit) ... ok
+test_global_wall (test_cad_supervised_migration.Supervisor.test_global_wall) ... ok
+test_memory_limit (test_cad_supervised_migration.Supervisor.test_memory_limit) ... ok
+test_parallel_four_routes (test_cad_supervised_migration.Supervisor.test_parallel_four_routes) ... ok
+test_resume_migrate_and_verify (test_cad_supervised_migration.Supervisor.test_resume_migrate_and_verify) ... ok
+test_shared_exhaustion (test_cad_supervised_migration.Supervisor.test_shared_exhaustion) ... ok
+test_supervised_adaptive (test_cad_supervised_migration.Supervisor.test_supervised_adaptive) ... ok
+test_tamper_receipt (test_cad_supervised_migration.Supervisor.test_tamper_receipt) ... ok
+test_wall_timeout (test_cad_supervised_migration.Supervisor.test_wall_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 18.902s
+
+OK

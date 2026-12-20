@@ -1,0 +1,6 @@
+{"operations": 3, "status": "paused", "verified": false}
+{"operations": 8, "status": "paused", "verified": false}
+{"operations": 11, "status": "finished", "verified": false}
+{"operations": 11, "status": "finished", "verified": true}
+{"certificates": 1, "exact": 1, "jobs": 1}
+{"certificates": 1, "exact": 1, "jobs": 1, "report": {"checkpoint": {"acquisition": {"fallback": {"lifting": 0, "local": 0, "projection": 0}, "local_queries": 0, "queries": 2}, "cells_per_level": [1], "certificates": 1, "degree_drops": 0, "equational": {"fallback_reason": null, "guard": [{"coefficient": "-2", "powers": [0]}, {"coefficient": "1", "powers": [2]}], "mode": "reduced", "quantifier": "exists", "statistics": {"ec_factors": 1, "empty_section_stacks": 0, "omitted_pairs": 0, "omitted_sectors": 3, "psc_pairs": 1, "section_stacks": 1, "top_polynomials": 1}}, "exact": 1, "formula": {"op": "true"}, "free_variables": [], "nullifications": 0, "projection_polynomials": 1, "statistics": {"atom_evaluations": 1, "constant_fibres": 0, "planned_children": 2, "skipped_siblings": 1, "stacks": 1, "terminal_evaluations": 1, "visited_children": 1}, "status": "eliminated", "true_free_cells": 0, "truth": true, "work": 21}}}

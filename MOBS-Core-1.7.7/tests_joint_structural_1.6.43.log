@@ -1,0 +1,55 @@
+test_anticorrelation (test_joint_structural.JointStructuralTests.test_anticorrelation) ... ok
+test_bernstein_enclosure (test_joint_structural.JointStructuralTests.test_bernstein_enclosure) ... ok
+test_block_nonreset (test_joint_structural.JointStructuralTests.test_block_nonreset) ... ok
+test_block_reset (test_joint_structural.JointStructuralTests.test_block_reset) ... ok
+test_conditional (test_joint_structural.JointStructuralTests.test_conditional) ... ok
+test_cooperative (test_joint_structural.JointStructuralTests.test_cooperative) ... ok
+test_discounted (test_joint_structural.JointStructuralTests.test_discounted) ... ok
+test_factor (test_joint_structural.JointStructuralTests.test_factor) ... ok
+test_factor_cover_multidimensional (test_joint_structural.JointStructuralTests.test_factor_cover_multidimensional) ... ok
+test_factor_cross_constraint (test_joint_structural.JointStructuralTests.test_factor_cross_constraint) ... ok
+test_gain_risk (test_joint_structural.JointStructuralTests.test_gain_risk) ... ok
+test_hidden (test_joint_structural.JointStructuralTests.test_hidden) ... ok
+test_iid (test_joint_structural.JointStructuralTests.test_iid) ... ok
+test_informed_convex (test_joint_structural.JointStructuralTests.test_informed_convex) ... ok
+test_invalid_groups (test_joint_structural.JointStructuralTests.test_invalid_groups) ... ok
+test_invalid_transition (test_joint_structural.JointStructuralTests.test_invalid_transition) ... ok
+test_joint_private_histories (test_joint_structural.JointStructuralTests.test_joint_private_histories) ... ok
+test_json_roundtrip (test_joint_structural.JointStructuralTests.test_json_roundtrip) ... ok
+test_marginal (test_joint_structural.JointStructuralTests.test_marginal) ... ok
+test_negative_table (test_joint_structural.JointStructuralTests.test_negative_table) ... ok
+test_nonconvex_cooperative (test_joint_structural.JointStructuralTests.test_nonconvex_cooperative) ... ok
+test_nonconvex_factor (test_joint_structural.JointStructuralTests.test_nonconvex_factor) ... ok
+test_nonconvex_informed (test_joint_structural.JointStructuralTests.test_nonconvex_informed) ... ok
+test_nonconvex_minimax (test_joint_structural.JointStructuralTests.test_nonconvex_minimax) ... ok
+test_nonconvex_pure (test_joint_structural.JointStructuralTests.test_nonconvex_pure) ... ok
+test_nonconvex_reset (test_joint_structural.JointStructuralTests.test_nonconvex_reset) ... ok
+test_nonconvex_temporal (test_joint_structural.JointStructuralTests.test_nonconvex_temporal) ... ok
+test_open_loop (test_joint_structural.JointStructuralTests.test_open_loop) ... ok
+test_point_polynomial_independent (test_joint_structural.JointStructuralTests.test_point_polynomial_independent) ... ok
+test_policy_limit (test_joint_structural.JointStructuralTests.test_policy_limit) ... ok
+test_policy_tree_count (test_joint_structural.JointStructuralTests.test_policy_tree_count) ... ok
+test_profile (test_joint_structural.JointStructuralTests.test_profile) ... ok
+test_pure (test_joint_structural.JointStructuralTests.test_pure) ... ok
+test_refinement (test_joint_structural.JointStructuralTests.test_refinement) ... ok
+test_reset_average (test_joint_structural.JointStructuralTests.test_reset_average) ... ok
+test_reset_conditional (test_joint_structural.JointStructuralTests.test_reset_conditional) ... ok
+test_reset_discounted (test_joint_structural.JointStructuralTests.test_reset_discounted) ... ok
+test_reset_hidden (test_joint_structural.JointStructuralTests.test_reset_hidden) ... ok
+test_reset_reject (test_joint_structural.JointStructuralTests.test_reset_reject) ... ok
+test_reveal (test_joint_structural.JointStructuralTests.test_reveal) ... ok
+test_shared (test_joint_structural.JointStructuralTests.test_shared) ... ok
+test_stationary (test_joint_structural.JointStructuralTests.test_stationary) ... ok
+test_stationary_reset_reject (test_joint_structural.JointStructuralTests.test_stationary_reset_reject) ... ok
+test_tail (test_joint_structural.JointStructuralTests.test_tail) ... ok
+test_tamper_block (test_joint_structural.JointStructuralTests.test_tamper_block) ... ok
+test_tamper_cover (test_joint_structural.JointStructuralTests.test_tamper_cover) ... ok
+test_tamper_per_policy (test_joint_structural.JointStructuralTests.test_tamper_per_policy) ... ok
+test_tamper_prior (test_joint_structural.JointStructuralTests.test_tamper_prior) ... ok
+test_tamper_profile (test_joint_structural.JointStructuralTests.test_tamper_profile) ... ok
+test_tamper_summary (test_joint_structural.JointStructuralTests.test_tamper_summary) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 15.009s
+
+OK

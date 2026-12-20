@@ -1,0 +1,17 @@
+integral-irrational eliminated 25 6
+integral-free-fibre eliminated 59 13
+partial-irrational eliminated 10 3
+partial-free-fibre eliminated 38 8
+equational-irrational eliminated 11 3
+equational-free-fibre eliminated 21 5
+local-irrational eliminated 11 3
+local-free-fibre eliminated 21 5
+partial-instrumented eliminated 38 8
+equational-instrumented eliminated 21 5
+local-instrumented eliminated 21 5
+false eliminated 13 3
+local-components eliminated 22 5
+work-limit unknown 8 3
+constant eliminated 0 1
+equational-fallback eliminated 16 4
+summary 16 15 335 972

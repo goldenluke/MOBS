@@ -1,0 +1,19 @@
+test_bad_config (test_internal_cad_learning.InternalLearningTests.test_bad_config) ... ok
+test_comparison (test_internal_cad_learning.InternalLearningTests.test_comparison) ... ok
+test_corruption (test_internal_cad_learning.InternalLearningTests.test_corruption) ... ok
+test_failure_credit (test_internal_cad_learning.InternalLearningTests.test_failure_credit) ... ok
+test_frozen_greedy (test_internal_cad_learning.InternalLearningTests.test_frozen_greedy) ... ok
+test_no_queries (test_internal_cad_learning.InternalLearningTests.test_no_queries) ... ok
+test_probability (test_internal_cad_learning.InternalLearningTests.test_probability) ... ok
+test_repeated_training (test_internal_cad_learning.InternalLearningTests.test_repeated_training) ... ok
+test_replay (test_internal_cad_learning.InternalLearningTests.test_replay) ... ok
+test_seed (test_internal_cad_learning.InternalLearningTests.test_seed) ... ok
+test_selected_only (test_internal_cad_learning.InternalLearningTests.test_selected_only) ... ok
+test_snapshot_reject (test_internal_cad_learning.InternalLearningTests.test_snapshot_reject) ... ok
+test_unknown (test_internal_cad_learning.InternalLearningTests.test_unknown) ... ok
+test_update (test_internal_cad_learning.InternalLearningTests.test_update) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.399s
+
+OK

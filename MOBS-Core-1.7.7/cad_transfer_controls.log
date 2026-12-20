@@ -1,0 +1,22 @@
+integral-to-partial eliminated 10
+integral-to-equational eliminated 7
+integral-to-local eliminated 7
+partial-to-integral eliminated 10
+partial-to-equational eliminated 7
+partial-to-local eliminated 7
+equational-to-integral eliminated 4
+equational-to-partial eliminated 4
+equational-to-local eliminated 10
+local-to-integral eliminated 4
+local-to-partial eliminated 4
+local-to-equational eliminated 10
+free-fibre eliminated 14
+nullification eliminated 16
+instrumented eliminated 7
+work-cap unknown 2
+paused-source eliminated 2
+explicit-integral-to-partial eliminated 12
+explicit-partial-to-integral eliminated 12
+explicit-atoms-to-ec eliminated 1
+explicit-ec-no-guard eliminated 4
+jobs 21 exact 20 hits 125 logical_work_reused 151 reused_transitions 29

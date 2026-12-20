@@ -1,0 +1,33 @@
+test_action_cap (test_cad_global_budget.GlobalBudget.test_action_cap) ... ok
+test_all_explicit_routes (test_cad_global_budget.GlobalBudget.test_all_explicit_routes) ... ok
+test_all_routes (test_cad_global_budget.GlobalBudget.test_all_routes) ... ok
+test_bank_full_charge (test_cad_global_budget.GlobalBudget.test_bank_full_charge) ... ok
+test_equational_fallback (test_cad_global_budget.GlobalBudget.test_equational_fallback) ... ok
+test_exact_boundary (test_cad_global_budget.GlobalBudget.test_exact_boundary) ... ok
+test_exhaustion_rollback (test_cad_global_budget.GlobalBudget.test_exhaustion_rollback) ... ok
+test_exhaustion_terminal (test_cad_global_budget.GlobalBudget.test_exhaustion_terminal) ... ok
+test_explicit_resume_no_replay (test_cad_global_budget.GlobalBudget.test_explicit_resume_no_replay) ... ok
+test_incompatible_migration (test_cad_global_budget.GlobalBudget.test_incompatible_migration) ... ok
+test_input_immutable (test_cad_global_budget.GlobalBudget.test_input_immutable) ... ok
+test_instrumented_local (test_cad_global_budget.GlobalBudget.test_instrumented_local) ... ok
+test_invalid_digest (test_cad_global_budget.GlobalBudget.test_invalid_digest) ... ok
+test_invalid_inputs (test_cad_global_budget.GlobalBudget.test_invalid_inputs) ... ok
+test_journal_replay_charged (test_cad_global_budget.GlobalBudget.test_journal_replay_charged) ... ok
+test_local_limit (test_cad_global_budget.GlobalBudget.test_local_limit) ... ok
+test_meter_precharge (test_cad_global_budget.GlobalBudget.test_meter_precharge) ... ok
+test_migrate (test_cad_global_budget.GlobalBudget.test_migrate) ... ok
+test_migration_not_recompute (test_cad_global_budget.GlobalBudget.test_migration_not_recompute) ... ok
+test_persist (test_cad_global_budget.GlobalBudget.test_persist) ... ok
+test_resealed_bank (test_cad_global_budget.GlobalBudget.test_resealed_bank) ... ok
+test_resealed_debit (test_cad_global_budget.GlobalBudget.test_resealed_debit) ... ok
+test_scope_reset (test_cad_global_budget.GlobalBudget.test_scope_reset) ... ok
+test_shared_not_renewed (test_cad_global_budget.GlobalBudget.test_shared_not_renewed) ... ok
+test_summary_tamper (test_cad_global_budget.GlobalBudget.test_summary_tamper) ... ok
+test_verify_dispatch (test_cad_global_budget.GlobalBudget.test_verify_dispatch) ... ok
+test_zero (test_cad_global_budget.GlobalBudget.test_zero) ... ok
+test_zero_cost_migration_at_cap (test_cad_global_budget.GlobalBudget.test_zero_cost_migration_at_cap) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 1.146s
+
+OK

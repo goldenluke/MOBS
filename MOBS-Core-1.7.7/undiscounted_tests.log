@@ -1,0 +1,52 @@
+test_bad_alpha (test_undiscounted.TestUndiscounted.test_bad_alpha) ... ok
+test_bad_boundary (test_undiscounted.TestUndiscounted.test_bad_boundary) ... ok
+test_bad_horizon (test_undiscounted.TestUndiscounted.test_bad_horizon) ... ok
+test_bandit (test_undiscounted.TestUndiscounted.test_bandit) ... ok
+test_bandit_alpha (test_undiscounted.TestUndiscounted.test_bandit_alpha) ... ok
+test_bandit_rate (test_undiscounted.TestUndiscounted.test_bandit_rate) ... ok
+test_bandit_tamper (test_undiscounted.TestUndiscounted.test_bandit_tamper) ... ok
+test_boundary_strict (test_undiscounted.TestUndiscounted.test_boundary_strict) ... ok
+test_boundary_tamper (test_undiscounted.TestUndiscounted.test_boundary_tamper) ... ok
+test_brute (test_undiscounted.TestUndiscounted.test_brute) ... ok
+test_budget (test_undiscounted.TestUndiscounted.test_budget) ... ok
+test_controller_bad (test_undiscounted.TestUndiscounted.test_controller_bad) ... ok
+test_controller_loose (test_undiscounted.TestUndiscounted.test_controller_loose) ... ok
+test_controller_memory (test_undiscounted.TestUndiscounted.test_controller_memory) ... ok
+test_controller_tamper (test_undiscounted.TestUndiscounted.test_controller_tamper) ... ok
+test_early (test_undiscounted.TestUndiscounted.test_early) ... ok
+test_epoch (test_undiscounted.TestUndiscounted.test_epoch) ... ok
+test_fixed_horizon_upper (test_undiscounted.TestUndiscounted.test_fixed_horizon_upper) ... ok
+test_forced (test_undiscounted.TestUndiscounted.test_forced) ... ok
+test_iid_controller (test_undiscounted.TestUndiscounted.test_iid_controller) ... ok
+test_large_limit (test_undiscounted.TestUndiscounted.test_large_limit) ... ok
+test_lockin (test_undiscounted.TestUndiscounted.test_lockin) ... ok
+test_lockin_negative (test_undiscounted.TestUndiscounted.test_lockin_negative) ... ok
+test_lockin_no_crossing (test_undiscounted.TestUndiscounted.test_lockin_no_crossing) ... ok
+test_log (test_undiscounted.TestUndiscounted.test_log) ... ok
+test_negative (test_undiscounted.TestUndiscounted.test_negative) ... ok
+test_nonstationary (test_undiscounted.TestUndiscounted.test_nonstationary) ... ok
+test_nonstationary_quantile (test_undiscounted.TestUndiscounted.test_nonstationary_quantile) ... ok
+test_path_tamper (test_undiscounted.TestUndiscounted.test_path_tamper) ... ok
+test_periodic_controller (test_undiscounted.TestUndiscounted.test_periodic_controller) ... ok
+test_persistent (test_undiscounted.TestUndiscounted.test_persistent) ... ok
+test_persistent_controller (test_undiscounted.TestUndiscounted.test_persistent_controller) ... ok
+test_persistent_equal (test_undiscounted.TestUndiscounted.test_persistent_equal) ... ok
+test_persistent_negative (test_undiscounted.TestUndiscounted.test_persistent_negative) ... ok
+test_policy_tamper (test_undiscounted.TestUndiscounted.test_policy_tamper) ... ok
+test_prior_tamper (test_undiscounted.TestUndiscounted.test_prior_tamper) ... ok
+test_profile (test_undiscounted.TestUndiscounted.test_profile) ... ok
+test_quantile (test_undiscounted.TestUndiscounted.test_quantile) ... ok
+test_quantile_degenerate (test_undiscounted.TestUndiscounted.test_quantile_degenerate) ... ok
+test_quantile_negative (test_undiscounted.TestUndiscounted.test_quantile_negative) ... ok
+test_quantile_no_upper (test_undiscounted.TestUndiscounted.test_quantile_no_upper) ... ok
+test_realized_lower_alpha (test_undiscounted.TestUndiscounted.test_realized_lower_alpha) ... ok
+test_realized_rate (test_undiscounted.TestUndiscounted.test_realized_rate) ... ok
+test_sqrt (test_undiscounted.TestUndiscounted.test_sqrt) ... ok
+test_summary_tamper (test_undiscounted.TestUndiscounted.test_summary_tamper) ... ok
+test_switching (test_undiscounted.TestUndiscounted.test_switching) ... ok
+test_terminal (test_undiscounted.TestUndiscounted.test_terminal) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 1.507s
+
+OK

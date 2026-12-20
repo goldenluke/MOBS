@@ -1,0 +1,4 @@
+{"actions": 2, "bank_hits": 10, "bank_work": 11, "certificates": 1, "exact": 0, "max_work": 40, "remaining": 1, "result": null, "spent": 39, "status": "exhausted"}
+{"actions": 2, "bank_hits": 10, "bank_work": 11, "certificates": 1, "exact": 0, "max_work": 40, "remaining": 1, "result": null, "spent": 39, "status": "exhausted"}
+{"certificates": 1, "exact": 0, "jobs": 1}
+{"certificates": 1, "exact": 0, "jobs": 1, "report": {"global-budget": {"actions": 2, "bank_hits": 10, "bank_work": 11, "certificates": 1, "exact": 0, "max_work": 40, "remaining": 1, "result": null, "spent": 39, "status": "exhausted"}}}

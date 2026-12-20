@@ -1,0 +1,42 @@
+test_bad_budget_policy (test_regret.RegretTests.test_bad_budget_policy) ... ok
+test_bad_policy (test_regret.RegretTests.test_bad_policy) ... ok
+test_bad_prior (test_regret.RegretTests.test_bad_prior) ... ok
+test_bad_summary (test_regret.RegretTests.test_bad_summary) ... ok
+test_bandit_perfect (test_regret.RegretTests.test_bandit_perfect) ... ok
+test_bandit_zero_gap (test_regret.RegretTests.test_bandit_zero_gap) ... ok
+test_bernstein_polynomial (test_regret.RegretTests.test_bernstein_polynomial) ... ok
+test_blind_linear (test_regret.RegretTests.test_blind_linear) ... ok
+test_brute_bayes (test_regret.RegretTests.test_brute_bayes) ... ok
+test_continuous_bandit_exact (test_regret.RegretTests.test_continuous_bandit_exact) ... ok
+test_continuous_bandit_samples (test_regret.RegretTests.test_continuous_bandit_samples) ... ok
+test_continuous_bandit_witness (test_regret.RegretTests.test_continuous_bandit_witness) ... ok
+test_continuous_constant (test_regret.RegretTests.test_continuous_constant) ... ok
+test_continuous_cover (test_regret.RegretTests.test_continuous_cover) ... ok
+test_continuous_refine (test_regret.RegretTests.test_continuous_refine) ... ok
+test_discount (test_regret.RegretTests.test_discount) ... ok
+test_first_round (test_regret.RegretTests.test_first_round) ... ok
+test_formula_vs_dp (test_regret.RegretTests.test_formula_vs_dp) ... ok
+test_four_round (test_regret.RegretTests.test_four_round) ... ok
+test_grid_tamper (test_regret.RegretTests.test_grid_tamper) ... ok
+test_hidden_adaptation (test_regret.RegretTests.test_hidden_adaptation) ... ok
+test_infeasible_budget (test_regret.RegretTests.test_infeasible_budget) ... ok
+test_infinite_discount (test_regret.RegretTests.test_infinite_discount) ... ok
+test_invalid_loss (test_regret.RegretTests.test_invalid_loss) ... ok
+test_open_loop (test_regret.RegretTests.test_open_loop) ... ok
+test_open_loop_brute (test_regret.RegretTests.test_open_loop_brute) ... ok
+test_probe (test_regret.RegretTests.test_probe) ... ok
+test_probe_budget (test_regret.RegretTests.test_probe_budget) ... ok
+test_probe_forbidden (test_regret.RegretTests.test_probe_forbidden) ... ok
+test_profile (test_regret.RegretTests.test_profile) ... ok
+test_rate (test_regret.RegretTests.test_rate) ... ok
+test_rate_small (test_regret.RegretTests.test_rate_small) ... ok
+test_rate_tamper (test_regret.RegretTests.test_rate_tamper) ... ok
+test_round_limit (test_regret.RegretTests.test_round_limit) ... ok
+test_roundtrip (test_regret.RegretTests.test_roundtrip) ... ok
+test_singleton (test_regret.RegretTests.test_singleton) ... ok
+test_zero_horizon (test_regret.RegretTests.test_zero_horizon) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.862s
+
+OK

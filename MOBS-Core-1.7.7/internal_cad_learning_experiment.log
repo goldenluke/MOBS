@@ -1,0 +1,3 @@
+{"certificates": 34, "exact": 33, "jobs": 34}
+1634 {'jobs': 1668, 'certificates': 10928, 'exact': 10552, 'kinds': 284}
+{'learned_work': 166, 'heuristic_work': 162, 'partial_work': 150, 'learned_cells': 25, 'heuristic_cells': 23, 'partial_cells': 25, 'queries': 16, 'known_decisions': 5}

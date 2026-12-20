@@ -1,0 +1,2 @@
+198 jobs and reports reproduced with exact JSON object equality versus 1.6.7.
+19 new jobs regenerated identically after final internal optimization.

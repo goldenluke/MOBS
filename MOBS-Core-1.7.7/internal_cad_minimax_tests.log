@@ -1,0 +1,21 @@
+test_absolute (test_internal_cad_minimax.InternalMinimaxTests.test_absolute) ... ok
+test_catalog (test_internal_cad_minimax.InternalMinimaxTests.test_catalog) ... ok
+test_dual (test_internal_cad_minimax.InternalMinimaxTests.test_dual) ... ok
+test_exact_regret (test_internal_cad_minimax.InternalMinimaxTests.test_exact_regret) ... ok
+test_exhaustive (test_internal_cad_minimax.InternalMinimaxTests.test_exhaustive) ... ok
+test_inconclusive (test_internal_cad_minimax.InternalMinimaxTests.test_inconclusive) ... ok
+test_invalid (test_internal_cad_minimax.InternalMinimaxTests.test_invalid) ... ok
+test_multilevel (test_internal_cad_minimax.InternalMinimaxTests.test_multilevel) ... ok
+test_policy (test_internal_cad_minimax.InternalMinimaxTests.test_policy) ... ok
+test_run_cap (test_internal_cad_minimax.InternalMinimaxTests.test_run_cap) ... ok
+test_sample_replay (test_internal_cad_minimax.InternalMinimaxTests.test_sample_replay) ... ok
+test_summary_tamper (test_internal_cad_minimax.InternalMinimaxTests.test_summary_tamper) ... ok
+test_tamper (test_internal_cad_minimax.InternalMinimaxTests.test_tamper) ... ok
+test_truth (test_internal_cad_minimax.InternalMinimaxTests.test_truth) ... ok
+test_verify (test_internal_cad_minimax.InternalMinimaxTests.test_verify) ... ok
+test_zero_queries (test_internal_cad_minimax.InternalMinimaxTests.test_zero_queries) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.885s
+
+OK

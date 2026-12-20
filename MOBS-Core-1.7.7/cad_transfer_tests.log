@@ -1,0 +1,30 @@
+test_all_route_pairs (test_cad_transfer.CADTransferTests.test_all_route_pairs) ... ok
+test_bank_resealed_value (test_cad_transfer.CADTransferTests.test_bank_resealed_value) ... ok
+test_bank_tamper (test_cad_transfer.CADTransferTests.test_bank_tamper) ... ok
+test_direct_all_boundaries (test_cad_transfer.CADTransferTests.test_direct_all_boundaries) ... ok
+test_direct_atom_ec (test_cad_transfer.CADTransferTests.test_direct_atom_ec) ... ok
+test_direct_no_guard_ec (test_cad_transfer.CADTransferTests.test_direct_no_guard_ec) ... ok
+test_direct_no_projection_replay (test_cad_transfer.CADTransferTests.test_direct_no_projection_replay) ... ok
+test_direct_tamper (test_cad_transfer.CADTransferTests.test_direct_tamper) ... ok
+test_disk (test_cad_transfer.CADTransferTests.test_disk) ... ok
+test_ec_nullification (test_cad_transfer.CADTransferTests.test_ec_nullification) ... ok
+test_empty_bank (test_cad_transfer.CADTransferTests.test_empty_bank) ... ok
+test_formula_mismatch (test_cad_transfer.CADTransferTests.test_formula_mismatch) ... ok
+test_free_variables (test_cad_transfer.CADTransferTests.test_free_variables) ... ok
+test_instrumented (test_cad_transfer.CADTransferTests.test_instrumented) ... ok
+test_limits_mismatch (test_cad_transfer.CADTransferTests.test_limits_mismatch) ... ok
+test_local_subproblems (test_cad_transfer.CADTransferTests.test_local_subproblems) ... ok
+test_order_mismatch (test_cad_transfer.CADTransferTests.test_order_mismatch) ... ok
+test_partial_source (test_cad_transfer.CADTransferTests.test_partial_source) ... ok
+test_primitive_no_root_recompute (test_cad_transfer.CADTransferTests.test_primitive_no_root_recompute) ... ok
+test_reduced_projection_rejected (test_cad_transfer.CADTransferTests.test_reduced_projection_rejected) ... ok
+test_same_route (test_cad_transfer.CADTransferTests.test_same_route) ... ok
+test_started_lift_rejected (test_cad_transfer.CADTransferTests.test_started_lift_rejected) ... ok
+test_stats_tamper (test_cad_transfer.CADTransferTests.test_stats_tamper) ... ok
+test_target_tamper (test_cad_transfer.CADTransferTests.test_target_tamper) ... ok
+test_work_cap (test_cad_transfer.CADTransferTests.test_work_cap) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 2.630s
+
+OK

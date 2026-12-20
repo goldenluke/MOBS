@@ -1,0 +1,13 @@
+quadratic-migrate certifiable_result 15 1 0 1
+quadratic-no-migrate certifiable_result 35 0 0 1
+quadratic-early-completion certifiable_result 35 0 0 1
+equational-restart certifiable_result 16 0 1 1
+local certifiable_result 19 0 0 1
+fiber-migrate certifiable_result 67 1 0 1
+nullication certifiable_result 168 0 2 1
+budget-denied logical_budget 4 1 0 0
+action-cap action_cap 1 0 0 0
+zero-budget logical_budget 0 0 0 0
+local-cap retry_inconclusive_no_route 6 0 1 0
+incompatible-order certifiable_result 41 0 1 1
+jobs 12 exact 8

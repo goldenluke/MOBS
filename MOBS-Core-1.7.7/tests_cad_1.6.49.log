@@ -1,0 +1,49 @@
+test_affine_elimination (test_cad.CADTests.test_affine_elimination) ... ok
+test_algebraic_compositum (test_cad.CADTests.test_algebraic_compositum) ... ok
+test_alternation_false (test_cad.CADTests.test_alternation_false) ... ok
+test_alternation_true (test_cad.CADTests.test_alternation_true) ... ok
+test_budget (test_cad.CADTests.test_budget) ... ok
+test_circle (test_cad.CADTests.test_circle) ... ok
+test_collective (test_cad.CADTests.test_collective) ... ok
+test_common_root_gcd_degree (test_cad.CADTests.test_common_root_gcd_degree) ... ok
+test_common_roots (test_cad.CADTests.test_common_roots) ... ok
+test_conjugate_filter (test_cad.CADTests.test_conjugate_filter) ... ok
+test_constant_true (test_cad.CADTests.test_constant_true) ... ok
+test_degree_budget (test_cad.CADTests.test_degree_budget) ... ok
+test_degree_drop (test_cad.CADTests.test_degree_drop) ... ok
+test_dynamic_empty (test_cad.CADTests.test_dynamic_empty) ... ok
+test_dynamic_game (test_cad.CADTests.test_dynamic_game) ... ok
+test_dynamic_interior (test_cad.CADTests.test_dynamic_interior) ... ok
+test_empty (test_cad.CADTests.test_empty) ... ok
+test_exact_constant_objective (test_cad.CADTests.test_exact_constant_objective) ... ok
+test_infinity_path (test_cad.CADTests.test_infinity_path) ... ok
+test_invalid_quantifiers (test_cad.CADTests.test_invalid_quantifiers) ... ok
+test_irrational_optimum (test_cad.CADTests.test_irrational_optimum) ... ok
+test_irrational_tower (test_cad.CADTests.test_irrational_tower) ... ok
+test_json_replay (test_cad.CADTests.test_json_replay) ... ok
+test_matrix_budget (test_cad.CADTests.test_matrix_budget) ... ok
+test_no_missing_cell (test_cad.CADTests.test_no_missing_cell) ... ok
+test_no_quantifiers (test_cad.CADTests.test_no_quantifiers) ... ok
+test_no_z3 (test_cad.CADTests.test_no_z3) ... ok
+test_nullification (test_cad.CADTests.test_nullification) ... ok
+test_nullification_forall (test_cad.CADTests.test_nullification_forall) ... ok
+test_open_irrational (test_cad.CADTests.test_open_irrational) ... ok
+test_order_matters (test_cad.CADTests.test_order_matters) ... ok
+test_profile (test_cad.CADTests.test_profile) ... ok
+test_quadratic_degree_drop (test_cad.CADTests.test_quadratic_degree_drop) ... ok
+test_quantified_optimum (test_cad.CADTests.test_quantified_optimum) ... ok
+test_reordered_free (test_cad.CADTests.test_reordered_free) ... ok
+test_repeated_roots (test_cad.CADTests.test_repeated_roots) ... ok
+test_scaled_polynomial_root (test_cad.CADTests.test_scaled_polynomial_root) ... ok
+test_square_root (test_cad.CADTests.test_square_root) ... ok
+test_tampered_projection (test_cad.CADTests.test_tampered_projection) ... ok
+test_tampered_root (test_cad.CADTests.test_tampered_root) ... ok
+test_tampered_truth (test_cad.CADTests.test_tampered_truth) ... ok
+test_three_blocks (test_cad.CADTests.test_three_blocks) ... ok
+test_unbounded (test_cad.CADTests.test_unbounded) ... ok
+test_zero_dim_result (test_cad.CADTests.test_zero_dim_result) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 24.683s
+
+OK

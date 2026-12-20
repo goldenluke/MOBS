@@ -1,0 +1,31 @@
+test_coefficients (test_cardinal_law.CardinalLaw.test_coefficients) ... ok
+test_cost_compression (test_cardinal_law.CardinalLaw.test_cost_compression) ... ok
+test_cost_singletons (test_cardinal_law.CardinalLaw.test_cost_singletons) ... ok
+test_coupled_improvement (test_cardinal_law.CardinalLaw.test_coupled_improvement) ... ok
+test_coupling_overlap (test_cardinal_law.CardinalLaw.test_coupling_overlap) ... ok
+test_dense_prior_compression (test_cardinal_law.CardinalLaw.test_dense_prior_compression) ... ok
+test_dynamic_singletons (test_cardinal_law.CardinalLaw.test_dynamic_singletons) ... ok
+test_even_threshold (test_cardinal_law.CardinalLaw.test_even_threshold) ... ok
+test_expected_no_multiplicative (test_cardinal_law.CardinalLaw.test_expected_no_multiplicative) ... ok
+test_helly_effective (test_cardinal_law.CardinalLaw.test_helly_effective) ... ok
+test_infeasibility (test_cardinal_law.CardinalLaw.test_infeasibility) ... ok
+test_infinite_additive (test_cardinal_law.CardinalLaw.test_infinite_additive) ... ok
+test_odd_threshold (test_cardinal_law.CardinalLaw.test_odd_threshold) ... ok
+test_pairing (test_cardinal_law.CardinalLaw.test_pairing) ... ok
+test_plan_limit (test_cardinal_law.CardinalLaw.test_plan_limit) ... ok
+test_rank_budget (test_cardinal_law.CardinalLaw.test_rank_budget) ... ok
+test_rank_infinite_mixtures (test_cardinal_law.CardinalLaw.test_rank_infinite_mixtures) ... ok
+test_rank_one (test_cardinal_law.CardinalLaw.test_rank_one) ... ok
+test_roundtrip (test_cardinal_law.CardinalLaw.test_roundtrip) ... ok
+test_separated_improvement (test_cardinal_law.CardinalLaw.test_separated_improvement) ... ok
+test_static_law (test_cardinal_law.CardinalLaw.test_static_law) ... ok
+test_tamper_count (test_cardinal_law.CardinalLaw.test_tamper_count) ... ok
+test_tamper_law (test_cardinal_law.CardinalLaw.test_tamper_law) ... ok
+test_tamper_profile (test_cardinal_law.CardinalLaw.test_tamper_profile) ... ok
+test_tamper_rank (test_cardinal_law.CardinalLaw.test_tamper_rank) ... ok
+test_tamper_weights (test_cardinal_law.CardinalLaw.test_tamper_weights) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 12.183s
+
+OK

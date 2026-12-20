@@ -1,0 +1,34 @@
+test_acute_triangle (test_l2.L2Tests.test_acute_triangle) ... ok
+test_bad_inputs (test_l2.L2Tests.test_bad_inputs) ... ok
+test_box_boundary (test_l2.L2Tests.test_box_boundary) ... ok
+test_budget (test_l2.L2Tests.test_budget) ... ok
+test_cardinal_pair_law (test_l2.L2Tests.test_cardinal_pair_law) ... ok
+test_center_tamper (test_l2.L2Tests.test_center_tamper) ... ok
+test_hidden_mixture (test_l2.L2Tests.test_hidden_mixture) ... ok
+test_hidden_triple (test_l2.L2Tests.test_hidden_triple) ... ok
+test_infeasible (test_l2.L2Tests.test_infeasible) ... ok
+test_irrational_pair (test_l2.L2Tests.test_irrational_pair) ... ok
+test_kl (test_l2.L2Tests.test_kl) ... ok
+test_l2_not_squared (test_l2.L2Tests.test_l2_not_squared) ... ok
+test_obtuse_triangle (test_l2.L2Tests.test_obtuse_triangle) ... ok
+test_persistent (test_l2.L2Tests.test_persistent) ... ok
+test_pythagorean (test_l2.L2Tests.test_pythagorean) ... ok
+test_radius_tamper (test_l2.L2Tests.test_radius_tamper) ... ok
+test_reveal (test_l2.L2Tests.test_reveal) ... ok
+test_right_triangle (test_l2.L2Tests.test_right_triangle) ... ok
+test_roundtrip (test_l2.L2Tests.test_roundtrip) ... ok
+test_segment (test_l2.L2Tests.test_segment) ... ok
+test_square_enclosures (test_l2.L2Tests.test_square_enclosures) ... ok
+test_summary_tamper (test_l2.L2Tests.test_summary_tamper) ... ok
+test_support_random (test_l2.L2Tests.test_support_random) ... ok
+test_tetrahedron (test_l2.L2Tests.test_tetrahedron) ... ok
+test_tv (test_l2.L2Tests.test_tv) ... ok
+test_unit_ball_tamper (test_l2.L2Tests.test_unit_ball_tamper) ... ok
+test_wasserstein (test_l2.L2Tests.test_wasserstein) ... ok
+test_weighted_pair (test_l2.L2Tests.test_weighted_pair) ... ok
+test_weights_tamper (test_l2.L2Tests.test_weights_tamper) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 1.363s
+
+OK

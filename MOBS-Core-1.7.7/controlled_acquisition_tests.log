@@ -1,0 +1,24 @@
+test_bad_probability (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_bad_probability) ... ok
+test_budget (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_budget) ... ok
+test_budget_zero (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_budget_zero) ... ok
+test_caps (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_caps) ... ok
+test_cost (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_cost) ... ok
+test_destroy (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_destroy) ... ok
+test_duplicate_row (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_duplicate_row) ... ok
+test_fractional_noise (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_fractional_noise) ... ok
+test_horizon_zero (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_horizon_zero) ... ok
+test_missing_row (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_missing_row) ... ok
+test_one_query (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_one_query) ... ok
+test_prepare (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_prepare) ... ok
+test_raw_loss (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_raw_loss) ... ok
+test_reachable_only (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_reachable_only) ... ok
+test_repeat (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_repeat) ... ok
+test_robust (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_robust) ... ok
+test_tamper_prior (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_tamper_prior) ... ok
+test_tamper_tree (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_tamper_tree) ... ok
+test_zero_cost_finite (test_selection_controlled_acquisition.ControlledAcquisitionTests.test_zero_cost_finite) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.336s
+
+OK

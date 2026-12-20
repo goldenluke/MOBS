@@ -1,0 +1,28 @@
+test_alternation (test_cad_state.ExplicitCADStateTests.test_alternation) ... ok
+test_bad_routes (test_cad_state.ExplicitCADStateTests.test_bad_routes) ... ok
+test_central (test_cad_state.ExplicitCADStateTests.test_central) ... ok
+test_constant (test_cad_state.ExplicitCADStateTests.test_constant) ... ok
+test_cross_process (test_cad_state.ExplicitCADStateTests.test_cross_process) ... ok
+test_digest (test_cad_state.ExplicitCADStateTests.test_digest) ... ok
+test_disk (test_cad_state.ExplicitCADStateTests.test_disk) ... ok
+test_equational (test_cad_state.ExplicitCADStateTests.test_equational) ... ok
+test_false (test_cad_state.ExplicitCADStateTests.test_false) ... ok
+test_free (test_cad_state.ExplicitCADStateTests.test_free) ... ok
+test_integral (test_cad_state.ExplicitCADStateTests.test_integral) ... ok
+test_limits (test_cad_state.ExplicitCADStateTests.test_limits) ... ok
+test_no_completed_lifting_replay (test_cad_state.ExplicitCADStateTests.test_no_completed_lifting_replay) ... ok
+test_no_fallback (test_cad_state.ExplicitCADStateTests.test_no_fallback) ... ok
+test_no_guard (test_cad_state.ExplicitCADStateTests.test_no_guard) ... ok
+test_no_projection_replay (test_cad_state.ExplicitCADStateTests.test_no_projection_replay) ... ok
+test_nullification (test_cad_state.ExplicitCADStateTests.test_nullification) ... ok
+test_ordering (test_cad_state.ExplicitCADStateTests.test_ordering) ... ok
+test_partial (test_cad_state.ExplicitCADStateTests.test_partial) ... ok
+test_resealed (test_cad_state.ExplicitCADStateTests.test_resealed) ... ok
+test_resealed_answer (test_cad_state.ExplicitCADStateTests.test_resealed_answer) ... ok
+test_resealed_frontier (test_cad_state.ExplicitCADStateTests.test_resealed_frontier) ... ok
+test_terminal (test_cad_state.ExplicitCADStateTests.test_terminal) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 2.484s
+
+OK

@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/data/MOBS-Core-1.6.20/mobs/__main__.py", line 2, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/data/MOBS-Core-1.6.20/mobs/cli.py", line 124, in main
+    if args.cmd=='benchmark':benchmark(args.out);return
+                             ~~~~~~~~~^^^^^^^^^^
+  File "/mnt/data/MOBS-Core-1.6.20/mobs/cli.py", line 114, in benchmark
+    return publish(out,jobs,dict(protocol='abstract-reference-6.20',scope='synthetic only',python=platform.python_version(),numpy=numpy.__version__,scipy=scipy.__version__,generation_seconds=time.perf_counter()-t))
+  File "/mnt/data/MOBS-Core-1.6.20/mobs/cli.py", line 9, in publish
+    out=Path(out);need(not out.exists(),'output already exists');report={k:verify_job(v) for k,v in jobs.items()};doc=dict(schema='mobs-1.0',metadata=metadata,jobs=jobs,report=report);out.write_text(canonical(doc)+'\n',encoding='utf-8');verified=verify_file(out);print(canonical({k:v for k,v in verified.items() if k!='report'}));return verified
+                                                                                                                                                                                                                                                      ~~~~~~~~~~~^^^^^
+  File "/mnt/data/MOBS-Core-1.6.20/mobs/verify.py", line 103, in verify_file
+    path=Path(path);need(expected_sha is None or sha(path)==expected_sha,'digest mismatch');o=json_read(path);need(o['schema']=='mobs-1.0' and bool(o['jobs']),'bundle schema');r={name:verify_job(job) for name,job in o['jobs'].items()};need(same(r,o['report']),'report mismatch');return dict(jobs=len(r),certificates=sum(x['certificates'] for x in r.values()),exact=sum(x['exact'] for x in r.values()),report=r)
+                                                                                                                                                                                        ~~~~~~~~~~^^^^^
+  File "/mnt/data/MOBS-Core-1.6.20/mobs/verify.py", line 100, in verify_job
+    return {'aggregate_infinite_policies':verify_aggregation,'robust_average':verify_average,'asymptotic_profile':verify_asymptotic_profile,'polynomial_bound':verify_polynomial_bound,'treewidth_witness_profile':verify_treewidth_witness,'treewidth_vector_profile':verify_treewidth_vector,'sparse_robust_profile':verify_sparse_robust,'treewidth_density_profile':verify_treewidth_profile,'optimal_witness_coupling':verify_coupling,'multidimensional_robust':verify_multidimensional,'l2_robust':verify_l2,'smooth_robust':verify_smooth,'robust_cardinal_law':verify_robust_cardinal,'divergence_robust':verify_divergence,'learn_kernel':verify_learning,'learn_catalog':verify_learning,'robust_infinite':verify_robust_infinite,'nonrectangular_robust':verify_nonrectangular,'cover_density_profile':verify_cover_profile,'sparse_profile':verify_sparse_profile,'conditional_robust':verify_conditional,'vector_adaptive_profile':verify_vector_adaptive,'cardinal_law':verify_cardinal_law,'adaptive_profile':verify_profile,'expected_cost':verify_expected,'expected_discounted_cost':verify_expected,'infinite':verify_infinite,'dynamic':verify_dynamic,'adaptive':verify_adaptive,'topology':verify_topology,'global_capacity':verify_global,'combinatorial':verify_combinatorial,'vector':verify_vector,'hypergraph':verify_hypergraph,'robust':verify_robust,'repeated':verify_repeated,'allocation':verify_allocation,'audit':verify_audit,'temporal':verify_temporal,'capacity':verify_capacity,'sampling':verify_sampling,'catalog':verify_catalog,'screen':verify_screen}[o['kind']](o)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/mnt/data/MOBS-Core-1.6.20/mobs/verify_asymptotic.py", line 136, in verify_asymptotic_profile
+  File "/mnt/data/MOBS-Core-1.6.20/mobs/verify_asymptotic.py", line 126, in summarize_profile
+    tr.extend(((J[i],),Q(v)) for i,v in enumerate(r['scenario_lower']) if v)
+    
+  File "/mnt/data/MOBS-Core-1.6.20/mobs/verify_asymptotic.py", line 83, in transferred_prior
+    p=list(map(Q,p));need(len(p)%n==0,'prior block size');S=set()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/MOBS-Core-1.6.20/mobs/verify_cardinal_law.py", line 146, in compress
+    need(all(sum(p[i]*row[j] for i,row in enumerate(rows))==sum(q[i]*row[j] for i,row in enumerate(rows)) for j in range(len(rows[0]))),'compressed moment mismatch')
+         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/MOBS-Core-1.6.20/mobs/verify_cardinal_law.py", line 146, in <genexpr>
+    need(all(sum(p[i]*row[j] for i,row in enumerate(rows))==sum(q[i]*row[j] for i,row in enumerate(rows)) for j in range(len(rows[0]))),'compressed moment mismatch')
+             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/MOBS-Core-1.6.20/mobs/verify_cardinal_law.py", line 146, in <genexpr>
+    need(all(sum(p[i]*row[j] for i,row in enumerate(rows))==sum(q[i]*row[j] for i,row in enumerate(rows)) for j in range(len(rows[0]))),'compressed moment mismatch')
+                 ~~~~^~~~~~~
+TypeError: can't multiply sequence by non-int of type 'Fraction'

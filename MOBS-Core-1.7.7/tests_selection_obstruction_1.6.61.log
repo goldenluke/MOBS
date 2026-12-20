@@ -1,0 +1,30 @@
+test_bad_kernel (test_selection_obstruction.SelectionObstruction.test_bad_kernel) ... ok
+test_bad_policy (test_selection_obstruction.SelectionObstruction.test_bad_policy) ... ok
+test_bad_prior (test_selection_obstruction.SelectionObstruction.test_bad_prior) ... ok
+test_budget (test_selection_obstruction.SelectionObstruction.test_budget) ... ok
+test_catalog (test_selection_obstruction.SelectionObstruction.test_catalog) ... ok
+test_catalog_impossible (test_selection_obstruction.SelectionObstruction.test_catalog_impossible) ... ok
+test_catalog_missing (test_selection_obstruction.SelectionObstruction.test_catalog_missing) ... ok
+test_collective (test_selection_obstruction.SelectionObstruction.test_collective) ... ok
+test_distinct (test_selection_obstruction.SelectionObstruction.test_distinct) ... ok
+test_duplicate_stochastic (test_selection_obstruction.SelectionObstruction.test_duplicate_stochastic) ... ok
+test_exhaustive_crosscheck (test_selection_obstruction.SelectionObstruction.test_exhaustive_crosscheck) ... ok
+test_helly (test_selection_obstruction.SelectionObstruction.test_helly) ... ok
+test_job_summary_tamper (test_selection_obstruction.SelectionObstruction.test_job_summary_tamper) ... ok
+test_missing (test_selection_obstruction.SelectionObstruction.test_missing) ... ok
+test_missing_stochastic (test_selection_obstruction.SelectionObstruction.test_missing_stochastic) ... ok
+test_no_float (test_selection_obstruction.SelectionObstruction.test_no_float) ... ok
+test_noisy (test_selection_obstruction.SelectionObstruction.test_noisy) ... ok
+test_partition_vs_stochastic (test_selection_obstruction.SelectionObstruction.test_partition_vs_stochastic) ... ok
+test_radii (test_selection_obstruction.SelectionObstruction.test_radii) ... ok
+test_raw (test_selection_obstruction.SelectionObstruction.test_raw) ... ok
+test_roundtrip (test_selection_obstruction.SelectionObstruction.test_roundtrip) ... ok
+test_stochastic_profile (test_selection_obstruction.SelectionObstruction.test_stochastic_profile) ... ok
+test_tamper (test_selection_obstruction.SelectionObstruction.test_tamper) ... ok
+test_two (test_selection_obstruction.SelectionObstruction.test_two) ... ok
+test_zero_action_dimension (test_selection_obstruction.SelectionObstruction.test_zero_action_dimension) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.565s
+
+OK

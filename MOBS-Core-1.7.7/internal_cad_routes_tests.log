@@ -1,0 +1,24 @@
+test_ec_no_guard (test_internal_cad_routes.Routes.test_ec_no_guard) ... ok
+test_ec_nullification (test_internal_cad_routes.Routes.test_ec_nullification) ... ok
+test_ec_sections (test_internal_cad_routes.Routes.test_ec_sections) ... ok
+test_ec_top (test_internal_cad_routes.Routes.test_ec_top) ... ok
+test_ec_unknown (test_internal_cad_routes.Routes.test_ec_unknown) ... ok
+test_ec_zero_budget (test_internal_cad_routes.Routes.test_ec_zero_budget) ... ok
+test_invalid_budget (test_internal_cad_routes.Routes.test_invalid_budget) ... ok
+test_invalid_strategy (test_internal_cad_routes.Routes.test_invalid_strategy) ... ok
+test_local_budget_shared (test_internal_cad_routes.Routes.test_local_budget_shared) ... ok
+test_local_components (test_internal_cad_routes.Routes.test_local_components) ... ok
+test_local_disabled (test_internal_cad_routes.Routes.test_local_disabled) ... ok
+test_local_fallback (test_internal_cad_routes.Routes.test_local_fallback) ... ok
+test_local_guard (test_internal_cad_routes.Routes.test_local_guard) ... ok
+test_local_partial (test_internal_cad_routes.Routes.test_local_partial) ... ok
+test_local_zero_budget (test_internal_cad_routes.Routes.test_local_zero_budget) ... ok
+test_replay (test_internal_cad_routes.Routes.test_replay) ... ok
+test_tamper_local (test_internal_cad_routes.Routes.test_tamper_local) ... ok
+test_tamper_proof (test_internal_cad_routes.Routes.test_tamper_proof) ... ok
+test_tamper_trace (test_internal_cad_routes.Routes.test_tamper_trace) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.622s
+
+OK

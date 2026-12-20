@@ -1,0 +1,25 @@
+test_alpha_spending (test_selection_anytime.AnytimeTests.test_alpha_spending) ... ok
+test_bad_looks (test_selection_anytime.AnytimeTests.test_bad_looks) ... ok
+test_collective (test_selection_anytime.AnytimeTests.test_collective) ... ok
+test_empty (test_selection_anytime.AnytimeTests.test_empty) ... ok
+test_inconsistent (test_selection_anytime.AnytimeTests.test_inconsistent) ... ok
+test_insufficient (test_selection_anytime.AnytimeTests.test_insufficient) ... ok
+test_invalid_event (test_selection_anytime.AnytimeTests.test_invalid_event) ... ok
+test_job (test_selection_anytime.AnytimeTests.test_job) ... ok
+test_known_kernel (test_selection_anytime.AnytimeTests.test_known_kernel) ... ok
+test_nested_intervals (test_selection_anytime.AnytimeTests.test_nested_intervals) ... ok
+test_one_action (test_selection_anytime.AnytimeTests.test_one_action) ... ok
+test_pair_stop (test_selection_anytime.AnytimeTests.test_pair_stop) ... ok
+test_precision (test_selection_anytime.AnytimeTests.test_precision) ... ok
+test_raw (test_selection_anytime.AnytimeTests.test_raw) ... ok
+test_small_risk (test_selection_anytime.AnytimeTests.test_small_risk) ... ok
+test_tamper (test_selection_anytime.AnytimeTests.test_tamper) ... ok
+test_tamper_data (test_selection_anytime.AnytimeTests.test_tamper_data) ... ok
+test_unequal_counts (test_selection_anytime.AnytimeTests.test_unequal_counts) ... ok
+test_unknown_kernel (test_selection_anytime.AnytimeTests.test_unknown_kernel) ... ok
+test_zero_count (test_selection_anytime.AnytimeTests.test_zero_count) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.653s
+
+OK

@@ -1,0 +1,40 @@
+test_changed_inherited_job (test_release_audit.ReleaseAudit.test_changed_inherited_job) ... ok
+test_changed_inherited_report (test_release_audit.ReleaseAudit.test_changed_inherited_report) ... ok
+test_coverage (test_release_audit.ReleaseAudit.test_coverage) ... ok
+test_duplicate_json (test_release_audit.ReleaseAudit.test_duplicate_json) ... ok
+test_duplicate_manifest (test_release_audit.ReleaseAudit.test_duplicate_manifest) ... ok
+test_extra_file (test_release_audit.ReleaseAudit.test_extra_file) ... ok
+test_inherited (test_release_audit.ReleaseAudit.test_inherited) ... ok
+test_manifest_cache (test_release_audit.ReleaseAudit.test_manifest_cache) ... ok
+test_manifest_roundtrip (test_release_audit.ReleaseAudit.test_manifest_roundtrip) ... ok
+test_manifest_self (test_release_audit.ReleaseAudit.test_manifest_self) ... ok
+test_manifest_symlink (test_release_audit.ReleaseAudit.test_manifest_symlink) ... ok
+test_missing_file (test_release_audit.ReleaseAudit.test_missing_file) ... ok
+test_modified_file (test_release_audit.ReleaseAudit.test_modified_file) ... ok
+test_report (test_release_audit.ReleaseAudit.test_report) ... ok
+test_report_boolean_count (test_release_audit.ReleaseAudit.test_report_boolean_count) ... ok
+test_report_counts (test_release_audit.ReleaseAudit.test_report_counts) ... ok
+test_report_excess_exact (test_release_audit.ReleaseAudit.test_report_excess_exact) ... ok
+test_report_metadata (test_release_audit.ReleaseAudit.test_report_metadata) ... ok
+test_schema (test_release_audit.ReleaseAudit.test_schema) ... ok
+test_stale_report (test_release_audit.ReleaseAudit.test_stale_report) ... ok
+test_summary (test_release_audit.ReleaseAudit.test_summary) ... ok
+test_traversal_manifest (test_release_audit.ReleaseAudit.test_traversal_manifest) ... ok
+test_zip_changed (test_release_audit.ReleaseAudit.test_zip_changed) ... ok
+test_zip_extra (test_release_audit.ReleaseAudit.test_zip_extra) ... ok
+test_zip_multiple_roots (test_release_audit.ReleaseAudit.test_zip_multiple_roots) ... ok
+test_zip_roundtrip (test_release_audit.ReleaseAudit.test_zip_roundtrip) ... ok
+test_zip_symlink (test_release_audit.ReleaseAudit.test_zip_symlink) ... ok
+test_zip_traversal (test_release_audit.ReleaseAudit.test_zip_traversal) ... ok
+test_integrated (test_release_audit.WheelAudit.test_integrated) ... ok
+test_integrated_stale_wheel_report (test_release_audit.WheelAudit.test_integrated_stale_wheel_report) ... ok
+test_wheel (test_release_audit.WheelAudit.test_wheel) ... ok
+test_wheel_code (test_release_audit.WheelAudit.test_wheel_code) ... ok
+test_wheel_extra (test_release_audit.WheelAudit.test_wheel_extra) ... ok
+test_wheel_missing (test_release_audit.WheelAudit.test_wheel_missing) ... ok
+test_wheel_version (test_release_audit.WheelAudit.test_wheel_version) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.026s
+
+OK

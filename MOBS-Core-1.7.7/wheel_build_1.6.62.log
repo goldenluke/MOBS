@@ -1,0 +1,785 @@
+running bdist_wheel
+running build
+running build_py
+creating build/lib/mobs
+copying mobs/combinatorial_benchmark.py -> build/lib/mobs
+copying mobs/change_nonparametric.py -> build/lib/mobs
+copying mobs/experiments.py -> build/lib/mobs
+copying mobs/endogenous_benchmark.py -> build/lib/mobs
+copying mobs/structural_multiworld_contract.py -> build/lib/mobs
+copying mobs/verify_smooth.py -> build/lib/mobs
+copying mobs/verify_divergence.py -> build/lib/mobs
+copying mobs/treewidth_transfer.py -> build/lib/mobs
+copying mobs/conditional_contract.py -> build/lib/mobs
+copying mobs/divergence_benchmark.py -> build/lib/mobs
+copying mobs/counterfactual_benchmark.py -> build/lib/mobs
+copying mobs/contextual_cad_models.py -> build/lib/mobs
+copying mobs/verify_vector.py -> build/lib/mobs
+copying mobs/exact_real.py -> build/lib/mobs
+copying mobs/infinite_contract.py -> build/lib/mobs
+copying mobs/undiscounted_benchmark.py -> build/lib/mobs
+copying mobs/nonstationary_benchmark.py -> build/lib/mobs
+copying mobs/verify_active_learning.py -> build/lib/mobs
+copying mobs/nested_cvar_contract.py -> build/lib/mobs
+copying mobs/nonrectangular.py -> build/lib/mobs
+copying mobs/causal_factor_contract.py -> build/lib/mobs
+copying mobs/polynomial_average.py -> build/lib/mobs
+copying mobs/learning.py -> build/lib/mobs
+copying mobs/coupling_benchmark.py -> build/lib/mobs
+copying mobs/vector_contract.py -> build/lib/mobs
+copying mobs/infinite_endogenous_contract.py -> build/lib/mobs
+copying mobs/nonstationary_contract.py -> build/lib/mobs
+copying mobs/verify_nonrectangular.py -> build/lib/mobs
+copying mobs/__main__.py -> build/lib/mobs
+copying mobs/l2_contract.py -> build/lib/mobs
+copying mobs/cover_contract.py -> build/lib/mobs
+copying mobs/rational_kernel.py -> build/lib/mobs
+copying mobs/endogenous_contract.py -> build/lib/mobs
+copying mobs/verify_dynamic.py -> build/lib/mobs
+copying mobs/conditional.py -> build/lib/mobs
+copying mobs/smooth_contract.py -> build/lib/mobs
+copying mobs/reactive_history.py -> build/lib/mobs
+copying mobs/exact_dynamic_contract.py -> build/lib/mobs
+copying mobs/vector.py -> build/lib/mobs
+copying mobs/global_average_benchmark.py -> build/lib/mobs
+copying mobs/combinatorial.py -> build/lib/mobs
+copying mobs/regret_bandit.py -> build/lib/mobs
+copying mobs/local_cad_contract.py -> build/lib/mobs
+copying mobs/temporal_pomdp_benchmark.py -> build/lib/mobs
+copying mobs/regret.py -> build/lib/mobs
+copying mobs/verify_topology.py -> build/lib/mobs
+copying mobs/global_average_contract.py -> build/lib/mobs
+copying mobs/reactive_history_benchmark.py -> build/lib/mobs
+copying mobs/verify_infinite.py -> build/lib/mobs
+copying mobs/endogenous_cvar_contract.py -> build/lib/mobs
+copying mobs/equational_cad_contract.py -> build/lib/mobs
+copying mobs/vector_adaptive_contract.py -> build/lib/mobs
+copying mobs/tail_regret.py -> build/lib/mobs
+copying mobs/sparse_profile.py -> build/lib/mobs
+copying mobs/robust_infinite_benchmark.py -> build/lib/mobs
+copying mobs/local_cad_benchmark.py -> build/lib/mobs
+copying mobs/topology_benchmark.py -> build/lib/mobs
+copying mobs/vector_adaptive_benchmark.py -> build/lib/mobs
+copying mobs/unlimited_comparator.py -> build/lib/mobs
+copying mobs/automatic_algebraic_benchmark.py -> build/lib/mobs
+copying mobs/expected_benchmark.py -> build/lib/mobs
+copying mobs/causal_factor.py -> build/lib/mobs
+copying mobs/scenarios.py -> build/lib/mobs
+copying mobs/continuous_exploration_contract.py -> build/lib/mobs
+copying mobs/random_comparator_contract.py -> build/lib/mobs
+copying mobs/algebraic_propose.py -> build/lib/mobs
+copying mobs/infeasibility_contract.py -> build/lib/mobs
+copying mobs/hidden_parametric.py -> build/lib/mobs
+copying mobs/joint_cvar.py -> build/lib/mobs
+copying mobs/selection_adaptive_inference.py -> build/lib/mobs
+copying mobs/random_comparator.py -> build/lib/mobs
+copying mobs/temporal_structural_contract.py -> build/lib/mobs
+copying mobs/cardinal_law.py -> build/lib/mobs
+copying mobs/adaptive_cad.py -> build/lib/mobs
+copying mobs/engine.py -> build/lib/mobs
+copying mobs/pomdp.py -> build/lib/mobs
+copying mobs/rational_kernel_contract.py -> build/lib/mobs
+copying mobs/structural_multiworld_benchmark.py -> build/lib/mobs
+copying mobs/cad_benchmark.py -> build/lib/mobs
+copying mobs/cardinal_benchmark.py -> build/lib/mobs
+copying mobs/regret_contract.py -> build/lib/mobs
+copying mobs/sparse_robust.py -> build/lib/mobs
+copying mobs/polynomial_average_contract.py -> build/lib/mobs
+copying mobs/counterfactual.py -> build/lib/mobs
+copying mobs/global_capacity.py -> build/lib/mobs
+copying mobs/conditional_benchmark.py -> build/lib/mobs
+copying mobs/continuous_exploration.py -> build/lib/mobs
+copying mobs/vector_adaptive.py -> build/lib/mobs
+copying mobs/active_learning_benchmark.py -> build/lib/mobs
+copying mobs/undiscounted_contract.py -> build/lib/mobs
+copying mobs/cvar.py -> build/lib/mobs
+copying mobs/topology.py -> build/lib/mobs
+copying mobs/verify_multidimensional.py -> build/lib/mobs
+copying mobs/policy_parameter_benchmark.py -> build/lib/mobs
+copying mobs/polynomial_average_benchmark.py -> build/lib/mobs
+copying mobs/automatic_algebraic.py -> build/lib/mobs
+copying mobs/equational_cad.py -> build/lib/mobs
+copying mobs/robust_infinite.py -> build/lib/mobs
+copying mobs/learned_cad.py -> build/lib/mobs
+copying mobs/cli.py -> build/lib/mobs
+copying mobs/verify_l2.py -> build/lib/mobs
+copying mobs/active_learning.py -> build/lib/mobs
+copying mobs/multidimensional.py -> build/lib/mobs
+copying mobs/l2.py -> build/lib/mobs
+copying mobs/learning_benchmark.py -> build/lib/mobs
+copying mobs/dynamic.py -> build/lib/mobs
+copying mobs/unlimited_comparator_benchmark.py -> build/lib/mobs
+copying mobs/endogenous_tail_contract.py -> build/lib/mobs
+copying mobs/l2_benchmark.py -> build/lib/mobs
+copying mobs/contextual_cad_contract.py -> build/lib/mobs
+copying mobs/exact_real_contract.py -> build/lib/mobs
+copying mobs/change_detection_contract.py -> build/lib/mobs
+copying mobs/robust_cardinal.py -> build/lib/mobs
+copying mobs/verify_vector_adaptive.py -> build/lib/mobs
+copying mobs/learned_cad_contract.py -> build/lib/mobs
+copying mobs/nonrectangular_benchmark.py -> build/lib/mobs
+copying mobs/verify_robust_infinite.py -> build/lib/mobs
+copying mobs/regret_continuous.py -> build/lib/mobs
+copying mobs/nested_cvar_benchmark.py -> build/lib/mobs
+copying mobs/cvar_benchmark.py -> build/lib/mobs
+copying mobs/divergence.py -> build/lib/mobs
+copying mobs/treewidth_profile.py -> build/lib/mobs
+copying mobs/adaptive_benchmark.py -> build/lib/mobs
+copying mobs/adaptive_profile.py -> build/lib/mobs
+copying mobs/infinite_endogenous.py -> build/lib/mobs
+copying mobs/robust_infinite_contract.py -> build/lib/mobs
+copying mobs/nonstationary.py -> build/lib/mobs
+copying mobs/verify_combinatorial.py -> build/lib/mobs
+copying mobs/cad_core.py -> build/lib/mobs
+copying mobs/common.py -> build/lib/mobs
+copying mobs/asymptotic.py -> build/lib/mobs
+copying mobs/change_detection_benchmark.py -> build/lib/mobs
+copying mobs/cad.py -> build/lib/mobs
+copying mobs/temporal_structural_benchmark.py -> build/lib/mobs
+copying mobs/local_cad.py -> build/lib/mobs
+copying mobs/controller_synthesis.py -> build/lib/mobs
+copying mobs/verify.py -> build/lib/mobs
+copying mobs/continuous_exploration_benchmark.py -> build/lib/mobs
+copying mobs/controller_synthesis_contract.py -> build/lib/mobs
+copying mobs/infinite.py -> build/lib/mobs
+copying mobs/expected_contract.py -> build/lib/mobs
+copying mobs/endogenous_tail.py -> build/lib/mobs
+copying mobs/polynomial_certificate.py -> build/lib/mobs
+copying mobs/verify_cardinal_law.py -> build/lib/mobs
+copying mobs/cvar_contract.py -> build/lib/mobs
+copying mobs/undiscounted.py -> build/lib/mobs
+copying mobs/reactive_history_contract.py -> build/lib/mobs
+copying mobs/joint_cvar_benchmark.py -> build/lib/mobs
+copying mobs/regret_benchmark.py -> build/lib/mobs
+copying mobs/dynamic_benchmark.py -> build/lib/mobs
+copying mobs/equational_cad_benchmark.py -> build/lib/mobs
+copying mobs/contextual_cad.py -> build/lib/mobs
+copying mobs/selection_obstruction.py -> build/lib/mobs
+copying mobs/global_benchmark.py -> build/lib/mobs
+copying mobs/contextual_cad_benchmark.py -> build/lib/mobs
+copying mobs/infeasibility.py -> build/lib/mobs
+copying mobs/joint_cvar_contract.py -> build/lib/mobs
+copying mobs/coupling_contract.py -> build/lib/mobs
+copying mobs/polynomial_propose.py -> build/lib/mobs
+copying mobs/verify_adaptive.py -> build/lib/mobs
+copying mobs/causal_factor_benchmark.py -> build/lib/mobs
+copying mobs/dynamic_contract.py -> build/lib/mobs
+copying mobs/policy_parameter_contract.py -> build/lib/mobs
+copying mobs/temporal_pomdp.py -> build/lib/mobs
+copying mobs/pomdp_contract.py -> build/lib/mobs
+copying mobs/learned_cad_training.py -> build/lib/mobs
+copying mobs/continuous_design.py -> build/lib/mobs
+copying mobs/verify_expected.py -> build/lib/mobs
+copying mobs/multidimensional_contract.py -> build/lib/mobs
+copying mobs/nonrectangular_contract.py -> build/lib/mobs
+copying mobs/temporal_pomdp_contract.py -> build/lib/mobs
+copying mobs/endogenous_cvar.py -> build/lib/mobs
+copying mobs/verify_cover_profile.py -> build/lib/mobs
+copying mobs/joint_structural_benchmark.py -> build/lib/mobs
+copying mobs/algebraic_benchmark.py -> build/lib/mobs
+copying mobs/counterfactual_contract.py -> build/lib/mobs
+copying mobs/divergence_contract.py -> build/lib/mobs
+copying mobs/learning_contract.py -> build/lib/mobs
+copying mobs/verify_robust_cardinal.py -> build/lib/mobs
+copying mobs/tail_regret_benchmark.py -> build/lib/mobs
+copying mobs/unlimited_comparator_contract.py -> build/lib/mobs
+copying mobs/verify_global.py -> build/lib/mobs
+copying mobs/adaptive.py -> build/lib/mobs
+copying mobs/verify_sparse_profile.py -> build/lib/mobs
+copying mobs/random_comparator_benchmark.py -> build/lib/mobs
+copying mobs/dynamic_causal.py -> build/lib/mobs
+copying mobs/partial_cad_contract.py -> build/lib/mobs
+copying mobs/algebraic_projection.py -> build/lib/mobs
+copying mobs/robust_cardinal_benchmark.py -> build/lib/mobs
+copying mobs/release_audit.py -> build/lib/mobs
+copying mobs/exact_real_benchmark.py -> build/lib/mobs
+copying mobs/cad_contract.py -> build/lib/mobs
+copying mobs/profile_contract.py -> build/lib/mobs
+copying mobs/global_average.py -> build/lib/mobs
+copying mobs/controller_synthesis_benchmark.py -> build/lib/mobs
+copying mobs/automatic_algebraic_contract.py -> build/lib/mobs
+copying mobs/coupling.py -> build/lib/mobs
+copying mobs/verify_asymptotic.py -> build/lib/mobs
+copying mobs/adaptive_cad_contract.py -> build/lib/mobs
+copying mobs/smooth_benchmark.py -> build/lib/mobs
+copying mobs/pomdp_benchmark.py -> build/lib/mobs
+copying mobs/infinite_benchmark.py -> build/lib/mobs
+copying mobs/__init__.py -> build/lib/mobs
+copying mobs/nonstationary_continuous.py -> build/lib/mobs
+copying mobs/infinite_cardinal.py -> build/lib/mobs
+copying mobs/global_contract.py -> build/lib/mobs
+copying mobs/contextual_cad_evaluation.py -> build/lib/mobs
+copying mobs/structural_multiworld.py -> build/lib/mobs
+copying mobs/policy_parameter.py -> build/lib/mobs
+copying mobs/rational_kernel_benchmark.py -> build/lib/mobs
+copying mobs/protocol.py -> build/lib/mobs
+copying mobs/adaptive_contract.py -> build/lib/mobs
+copying mobs/dynamic_causal_contract.py -> build/lib/mobs
+copying mobs/treewidth_benchmark.py -> build/lib/mobs
+copying mobs/learned_cad_benchmark.py -> build/lib/mobs
+copying mobs/verify_coupling.py -> build/lib/mobs
+copying mobs/infinite_endogenous_benchmark.py -> build/lib/mobs
+copying mobs/verify_experiments.py -> build/lib/mobs
+copying mobs/joint_structural_contract.py -> build/lib/mobs
+copying mobs/asymptotic_contract.py -> build/lib/mobs
+copying mobs/temporal_structural.py -> build/lib/mobs
+copying mobs/multidimensional_benchmark.py -> build/lib/mobs
+copying mobs/sparse_benchmark.py -> build/lib/mobs
+copying mobs/verify_conditional.py -> build/lib/mobs
+copying mobs/core.py -> build/lib/mobs
+copying mobs/verify_profile.py -> build/lib/mobs
+copying mobs/active_learning_contract.py -> build/lib/mobs
+copying mobs/change_detection.py -> build/lib/mobs
+copying mobs/topology_contract.py -> build/lib/mobs
+copying mobs/cover_profile.py -> build/lib/mobs
+copying mobs/automatic_algebraic_backend.py -> build/lib/mobs
+copying mobs/adaptive_cad_benchmark.py -> build/lib/mobs
+copying mobs/nested_cvar.py -> build/lib/mobs
+copying mobs/verify_learning.py -> build/lib/mobs
+copying mobs/infeasibility_benchmark.py -> build/lib/mobs
+copying mobs/joint_structural.py -> build/lib/mobs
+copying mobs/partial_cad_benchmark.py -> build/lib/mobs
+copying mobs/profile_benchmark.py -> build/lib/mobs
+copying mobs/asymptotic_benchmark.py -> build/lib/mobs
+copying mobs/partial_cad.py -> build/lib/mobs
+copying mobs/tail_regret_contract.py -> build/lib/mobs
+copying mobs/exact_real_backend.py -> build/lib/mobs
+copying mobs/combinatorial_contract.py -> build/lib/mobs
+copying mobs/endogenous_tail_benchmark.py -> build/lib/mobs
+copying mobs/expected.py -> build/lib/mobs
+copying mobs/dynamic_causal_benchmark.py -> build/lib/mobs
+copying mobs/algebraic_certificate.py -> build/lib/mobs
+copying mobs/endogenous.py -> build/lib/mobs
+copying mobs/algebraic.py -> build/lib/mobs
+copying mobs/smooth.py -> build/lib/mobs
+running egg_info
+creating mobs_minimax.egg-info
+writing mobs_minimax.egg-info/PKG-INFO
+writing dependency_links to mobs_minimax.egg-info/dependency_links.txt
+writing entry points to mobs_minimax.egg-info/entry_points.txt
+writing requirements to mobs_minimax.egg-info/requires.txt
+writing top-level names to mobs_minimax.egg-info/top_level.txt
+writing manifest file 'mobs_minimax.egg-info/SOURCES.txt'
+reading manifest file 'mobs_minimax.egg-info/SOURCES.txt'
+writing manifest file 'mobs_minimax.egg-info/SOURCES.txt'
+warning: build_py: byte-compiling is disabled, skipping.
+
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/mobs
+copying build/lib/mobs/combinatorial_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/change_nonparametric.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/experiments.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/endogenous_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/structural_multiworld_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_smooth.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_divergence.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/treewidth_transfer.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/conditional_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/divergence_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/counterfactual_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/contextual_cad_models.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_vector.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/exact_real.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/infinite_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/undiscounted_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/nonstationary_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_active_learning.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/nested_cvar_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/nonrectangular.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/causal_factor_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/polynomial_average.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/learning.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/coupling_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/vector_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/infinite_endogenous_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/nonstationary_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_nonrectangular.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/__main__.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/l2_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/cover_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/rational_kernel.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/endogenous_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_dynamic.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/conditional.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/smooth_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/reactive_history.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/exact_dynamic_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/vector.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/global_average_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/combinatorial.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/regret_bandit.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/local_cad_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/temporal_pomdp_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/regret.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_topology.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/global_average_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/reactive_history_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_infinite.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/endogenous_cvar_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/equational_cad_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/vector_adaptive_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/tail_regret.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/sparse_profile.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/robust_infinite_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/local_cad_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/topology_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/vector_adaptive_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/unlimited_comparator.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/automatic_algebraic_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/expected_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/causal_factor.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/scenarios.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/continuous_exploration_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/random_comparator_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/algebraic_propose.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/infeasibility_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/hidden_parametric.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/joint_cvar.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/selection_adaptive_inference.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/random_comparator.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/temporal_structural_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/cardinal_law.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/adaptive_cad.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/engine.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/pomdp.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/rational_kernel_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/structural_multiworld_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/cad_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/cardinal_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/regret_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/sparse_robust.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/polynomial_average_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/counterfactual.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/global_capacity.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/conditional_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/continuous_exploration.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/vector_adaptive.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/active_learning_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/undiscounted_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/cvar.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/topology.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_multidimensional.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/policy_parameter_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/polynomial_average_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/automatic_algebraic.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/equational_cad.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/robust_infinite.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/learned_cad.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/cli.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_l2.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/active_learning.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/multidimensional.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/l2.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/learning_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/dynamic.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/unlimited_comparator_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/endogenous_tail_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/l2_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/contextual_cad_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/exact_real_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/change_detection_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/robust_cardinal.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_vector_adaptive.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/learned_cad_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/nonrectangular_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_robust_infinite.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/regret_continuous.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/nested_cvar_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/cvar_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/divergence.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/treewidth_profile.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/adaptive_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/adaptive_profile.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/infinite_endogenous.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/robust_infinite_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/nonstationary.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_combinatorial.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/cad_core.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/common.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/asymptotic.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/change_detection_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/cad.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/temporal_structural_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/local_cad.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/controller_synthesis.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/continuous_exploration_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/controller_synthesis_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/infinite.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/expected_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/endogenous_tail.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/polynomial_certificate.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_cardinal_law.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/cvar_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/undiscounted.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/reactive_history_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/joint_cvar_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/regret_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/dynamic_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/equational_cad_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/contextual_cad.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/selection_obstruction.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/global_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/contextual_cad_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/infeasibility.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/joint_cvar_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/coupling_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/polynomial_propose.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_adaptive.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/causal_factor_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/dynamic_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/policy_parameter_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/temporal_pomdp.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/pomdp_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/learned_cad_training.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/continuous_design.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_expected.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/multidimensional_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/nonrectangular_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/temporal_pomdp_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/endogenous_cvar.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_cover_profile.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/joint_structural_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/algebraic_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/counterfactual_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/divergence_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/learning_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_robust_cardinal.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/tail_regret_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/unlimited_comparator_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_global.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/adaptive.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_sparse_profile.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/random_comparator_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/dynamic_causal.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/partial_cad_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/algebraic_projection.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/robust_cardinal_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/release_audit.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/exact_real_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/cad_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/profile_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/global_average.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/controller_synthesis_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/automatic_algebraic_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/coupling.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_asymptotic.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/adaptive_cad_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/smooth_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/pomdp_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/infinite_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/__init__.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/nonstationary_continuous.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/infinite_cardinal.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/global_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/contextual_cad_evaluation.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/structural_multiworld.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/policy_parameter.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/rational_kernel_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/protocol.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/adaptive_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/dynamic_causal_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/treewidth_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/learned_cad_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_coupling.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/infinite_endogenous_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_experiments.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/joint_structural_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/asymptotic_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/temporal_structural.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/multidimensional_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/sparse_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_conditional.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/core.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_profile.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/active_learning_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/change_detection.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/topology_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/cover_profile.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/automatic_algebraic_backend.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/adaptive_cad_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/nested_cvar.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/verify_learning.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/infeasibility_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/joint_structural.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/partial_cad_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/profile_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/asymptotic_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/partial_cad.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/tail_regret_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/exact_real_backend.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/combinatorial_contract.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/endogenous_tail_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/expected.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/dynamic_causal_benchmark.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/algebraic_certificate.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/endogenous.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/algebraic.py -> build/bdist.linux-x86_64/wheel/./mobs
+copying build/lib/mobs/smooth.py -> build/bdist.linux-x86_64/wheel/./mobs
+warning: install_lib: byte-compiling is disabled, skipping.
+
+running install_egg_info
+Copying mobs_minimax.egg-info to build/bdist.linux-x86_64/wheel/./mobs_minimax-1.6.62-py3.13.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/mobs_minimax-1.6.62.dist-info/WHEEL
+creating '/mnt/data/work62/MOBS-Core-1.6.62/dist/.tmp-h9kcm3zr/mobs_minimax-1.6.62-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'mobs/__init__.py'
+adding 'mobs/__main__.py'
+adding 'mobs/active_learning.py'
+adding 'mobs/active_learning_benchmark.py'
+adding 'mobs/active_learning_contract.py'
+adding 'mobs/adaptive.py'
+adding 'mobs/adaptive_benchmark.py'
+adding 'mobs/adaptive_cad.py'
+adding 'mobs/adaptive_cad_benchmark.py'
+adding 'mobs/adaptive_cad_contract.py'
+adding 'mobs/adaptive_contract.py'
+adding 'mobs/adaptive_profile.py'
+adding 'mobs/algebraic.py'
+adding 'mobs/algebraic_benchmark.py'
+adding 'mobs/algebraic_certificate.py'
+adding 'mobs/algebraic_projection.py'
+adding 'mobs/algebraic_propose.py'
+adding 'mobs/asymptotic.py'
+adding 'mobs/asymptotic_benchmark.py'
+adding 'mobs/asymptotic_contract.py'
+adding 'mobs/automatic_algebraic.py'
+adding 'mobs/automatic_algebraic_backend.py'
+adding 'mobs/automatic_algebraic_benchmark.py'
+adding 'mobs/automatic_algebraic_contract.py'
+adding 'mobs/cad.py'
+adding 'mobs/cad_benchmark.py'
+adding 'mobs/cad_contract.py'
+adding 'mobs/cad_core.py'
+adding 'mobs/cardinal_benchmark.py'
+adding 'mobs/cardinal_law.py'
+adding 'mobs/causal_factor.py'
+adding 'mobs/causal_factor_benchmark.py'
+adding 'mobs/causal_factor_contract.py'
+adding 'mobs/change_detection.py'
+adding 'mobs/change_detection_benchmark.py'
+adding 'mobs/change_detection_contract.py'
+adding 'mobs/change_nonparametric.py'
+adding 'mobs/cli.py'
+adding 'mobs/combinatorial.py'
+adding 'mobs/combinatorial_benchmark.py'
+adding 'mobs/combinatorial_contract.py'
+adding 'mobs/common.py'
+adding 'mobs/conditional.py'
+adding 'mobs/conditional_benchmark.py'
+adding 'mobs/conditional_contract.py'
+adding 'mobs/contextual_cad.py'
+adding 'mobs/contextual_cad_benchmark.py'
+adding 'mobs/contextual_cad_contract.py'
+adding 'mobs/contextual_cad_evaluation.py'
+adding 'mobs/contextual_cad_models.py'
+adding 'mobs/continuous_design.py'
+adding 'mobs/continuous_exploration.py'
+adding 'mobs/continuous_exploration_benchmark.py'
+adding 'mobs/continuous_exploration_contract.py'
+adding 'mobs/controller_synthesis.py'
+adding 'mobs/controller_synthesis_benchmark.py'
+adding 'mobs/controller_synthesis_contract.py'
+adding 'mobs/core.py'
+adding 'mobs/counterfactual.py'
+adding 'mobs/counterfactual_benchmark.py'
+adding 'mobs/counterfactual_contract.py'
+adding 'mobs/coupling.py'
+adding 'mobs/coupling_benchmark.py'
+adding 'mobs/coupling_contract.py'
+adding 'mobs/cover_contract.py'
+adding 'mobs/cover_profile.py'
+adding 'mobs/cvar.py'
+adding 'mobs/cvar_benchmark.py'
+adding 'mobs/cvar_contract.py'
+adding 'mobs/divergence.py'
+adding 'mobs/divergence_benchmark.py'
+adding 'mobs/divergence_contract.py'
+adding 'mobs/dynamic.py'
+adding 'mobs/dynamic_benchmark.py'
+adding 'mobs/dynamic_causal.py'
+adding 'mobs/dynamic_causal_benchmark.py'
+adding 'mobs/dynamic_causal_contract.py'
+adding 'mobs/dynamic_contract.py'
+adding 'mobs/endogenous.py'
+adding 'mobs/endogenous_benchmark.py'
+adding 'mobs/endogenous_contract.py'
+adding 'mobs/endogenous_cvar.py'
+adding 'mobs/endogenous_cvar_contract.py'
+adding 'mobs/endogenous_tail.py'
+adding 'mobs/endogenous_tail_benchmark.py'
+adding 'mobs/endogenous_tail_contract.py'
+adding 'mobs/engine.py'
+adding 'mobs/equational_cad.py'
+adding 'mobs/equational_cad_benchmark.py'
+adding 'mobs/equational_cad_contract.py'
+adding 'mobs/exact_dynamic_contract.py'
+adding 'mobs/exact_real.py'
+adding 'mobs/exact_real_backend.py'
+adding 'mobs/exact_real_benchmark.py'
+adding 'mobs/exact_real_contract.py'
+adding 'mobs/expected.py'
+adding 'mobs/expected_benchmark.py'
+adding 'mobs/expected_contract.py'
+adding 'mobs/experiments.py'
+adding 'mobs/global_average.py'
+adding 'mobs/global_average_benchmark.py'
+adding 'mobs/global_average_contract.py'
+adding 'mobs/global_benchmark.py'
+adding 'mobs/global_capacity.py'
+adding 'mobs/global_contract.py'
+adding 'mobs/hidden_parametric.py'
+adding 'mobs/infeasibility.py'
+adding 'mobs/infeasibility_benchmark.py'
+adding 'mobs/infeasibility_contract.py'
+adding 'mobs/infinite.py'
+adding 'mobs/infinite_benchmark.py'
+adding 'mobs/infinite_cardinal.py'
+adding 'mobs/infinite_contract.py'
+adding 'mobs/infinite_endogenous.py'
+adding 'mobs/infinite_endogenous_benchmark.py'
+adding 'mobs/infinite_endogenous_contract.py'
+adding 'mobs/joint_cvar.py'
+adding 'mobs/joint_cvar_benchmark.py'
+adding 'mobs/joint_cvar_contract.py'
+adding 'mobs/joint_structural.py'
+adding 'mobs/joint_structural_benchmark.py'
+adding 'mobs/joint_structural_contract.py'
+adding 'mobs/l2.py'
+adding 'mobs/l2_benchmark.py'
+adding 'mobs/l2_contract.py'
+adding 'mobs/learned_cad.py'
+adding 'mobs/learned_cad_benchmark.py'
+adding 'mobs/learned_cad_contract.py'
+adding 'mobs/learned_cad_training.py'
+adding 'mobs/learning.py'
+adding 'mobs/learning_benchmark.py'
+adding 'mobs/learning_contract.py'
+adding 'mobs/local_cad.py'
+adding 'mobs/local_cad_benchmark.py'
+adding 'mobs/local_cad_contract.py'
+adding 'mobs/multidimensional.py'
+adding 'mobs/multidimensional_benchmark.py'
+adding 'mobs/multidimensional_contract.py'
+adding 'mobs/nested_cvar.py'
+adding 'mobs/nested_cvar_benchmark.py'
+adding 'mobs/nested_cvar_contract.py'
+adding 'mobs/nonrectangular.py'
+adding 'mobs/nonrectangular_benchmark.py'
+adding 'mobs/nonrectangular_contract.py'
+adding 'mobs/nonstationary.py'
+adding 'mobs/nonstationary_benchmark.py'
+adding 'mobs/nonstationary_continuous.py'
+adding 'mobs/nonstationary_contract.py'
+adding 'mobs/partial_cad.py'
+adding 'mobs/partial_cad_benchmark.py'
+adding 'mobs/partial_cad_contract.py'
+adding 'mobs/policy_parameter.py'
+adding 'mobs/policy_parameter_benchmark.py'
+adding 'mobs/policy_parameter_contract.py'
+adding 'mobs/polynomial_average.py'
+adding 'mobs/polynomial_average_benchmark.py'
+adding 'mobs/polynomial_average_contract.py'
+adding 'mobs/polynomial_certificate.py'
+adding 'mobs/polynomial_propose.py'
+adding 'mobs/pomdp.py'
+adding 'mobs/pomdp_benchmark.py'
+adding 'mobs/pomdp_contract.py'
+adding 'mobs/profile_benchmark.py'
+adding 'mobs/profile_contract.py'
+adding 'mobs/protocol.py'
+adding 'mobs/random_comparator.py'
+adding 'mobs/random_comparator_benchmark.py'
+adding 'mobs/random_comparator_contract.py'
+adding 'mobs/rational_kernel.py'
+adding 'mobs/rational_kernel_benchmark.py'
+adding 'mobs/rational_kernel_contract.py'
+adding 'mobs/reactive_history.py'
+adding 'mobs/reactive_history_benchmark.py'
+adding 'mobs/reactive_history_contract.py'
+adding 'mobs/regret.py'
+adding 'mobs/regret_bandit.py'
+adding 'mobs/regret_benchmark.py'
+adding 'mobs/regret_continuous.py'
+adding 'mobs/regret_contract.py'
+adding 'mobs/release_audit.py'
+adding 'mobs/robust_cardinal.py'
+adding 'mobs/robust_cardinal_benchmark.py'
+adding 'mobs/robust_infinite.py'
+adding 'mobs/robust_infinite_benchmark.py'
+adding 'mobs/robust_infinite_contract.py'
+adding 'mobs/scenarios.py'
+adding 'mobs/selection_adaptive_inference.py'
+adding 'mobs/selection_obstruction.py'
+adding 'mobs/smooth.py'
+adding 'mobs/smooth_benchmark.py'
+adding 'mobs/smooth_contract.py'
+adding 'mobs/sparse_benchmark.py'
+adding 'mobs/sparse_profile.py'
+adding 'mobs/sparse_robust.py'
+adding 'mobs/structural_multiworld.py'
+adding 'mobs/structural_multiworld_benchmark.py'
+adding 'mobs/structural_multiworld_contract.py'
+adding 'mobs/tail_regret.py'
+adding 'mobs/tail_regret_benchmark.py'
+adding 'mobs/tail_regret_contract.py'
+adding 'mobs/temporal_pomdp.py'
+adding 'mobs/temporal_pomdp_benchmark.py'
+adding 'mobs/temporal_pomdp_contract.py'
+adding 'mobs/temporal_structural.py'
+adding 'mobs/temporal_structural_benchmark.py'
+adding 'mobs/temporal_structural_contract.py'
+adding 'mobs/topology.py'
+adding 'mobs/topology_benchmark.py'
+adding 'mobs/topology_contract.py'
+adding 'mobs/treewidth_benchmark.py'
+adding 'mobs/treewidth_profile.py'
+adding 'mobs/treewidth_transfer.py'
+adding 'mobs/undiscounted.py'
+adding 'mobs/undiscounted_benchmark.py'
+adding 'mobs/undiscounted_contract.py'
+adding 'mobs/unlimited_comparator.py'
+adding 'mobs/unlimited_comparator_benchmark.py'
+adding 'mobs/unlimited_comparator_contract.py'
+adding 'mobs/vector.py'
+adding 'mobs/vector_adaptive.py'
+adding 'mobs/vector_adaptive_benchmark.py'
+adding 'mobs/vector_adaptive_contract.py'
+adding 'mobs/vector_contract.py'
+adding 'mobs/verify.py'
+adding 'mobs/verify_active_learning.py'
+adding 'mobs/verify_adaptive.py'
+adding 'mobs/verify_asymptotic.py'
+adding 'mobs/verify_cardinal_law.py'
+adding 'mobs/verify_combinatorial.py'
+adding 'mobs/verify_conditional.py'
+adding 'mobs/verify_coupling.py'
+adding 'mobs/verify_cover_profile.py'
+adding 'mobs/verify_divergence.py'
+adding 'mobs/verify_dynamic.py'
+adding 'mobs/verify_expected.py'
+adding 'mobs/verify_experiments.py'
+adding 'mobs/verify_global.py'
+adding 'mobs/verify_infinite.py'
+adding 'mobs/verify_l2.py'
+adding 'mobs/verify_learning.py'
+adding 'mobs/verify_multidimensional.py'
+adding 'mobs/verify_nonrectangular.py'
+adding 'mobs/verify_profile.py'
+adding 'mobs/verify_robust_cardinal.py'
+adding 'mobs/verify_robust_infinite.py'
+adding 'mobs/verify_smooth.py'
+adding 'mobs/verify_sparse_profile.py'
+adding 'mobs/verify_topology.py'
+adding 'mobs/verify_vector.py'
+adding 'mobs/verify_vector_adaptive.py'
+adding 'mobs_minimax-1.6.62.dist-info/METADATA'
+adding 'mobs_minimax-1.6.62.dist-info/WHEEL'
+adding 'mobs_minimax-1.6.62.dist-info/entry_points.txt'
+adding 'mobs_minimax-1.6.62.dist-info/top_level.txt'
+adding 'mobs_minimax-1.6.62.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+mobs_minimax-1.6.62-py3-none-any.whl

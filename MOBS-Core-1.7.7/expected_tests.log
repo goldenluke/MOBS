@@ -1,0 +1,28 @@
+test_aging (test_expected.Expected.test_aging) ... ok
+test_asymmetric (test_expected.Expected.test_asymmetric) ... ok
+test_bad_budget (test_expected.Expected.test_bad_budget) ... ok
+test_frontier (test_expected.Expected.test_frontier) ... ok
+test_infeasible (test_expected.Expected.test_infeasible) ... ok
+test_infinite_constant (test_expected.Expected.test_infinite_constant) ... ok
+test_infinite_infeasible (test_expected.Expected.test_infinite_infeasible) ... ok
+test_infinite_intervals (test_expected.Expected.test_infinite_intervals) ... ok
+test_infinite_reset (test_expected.Expected.test_infinite_reset) ... ok
+test_mixtures (test_expected.Expected.test_mixtures) ... ok
+test_moving (test_expected.Expected.test_moving) ... ok
+test_path_difference (test_expected.Expected.test_path_difference) ... ok
+test_pure_policy_enumeration (test_expected.Expected.test_pure_policy_enumeration) ... ok
+test_reject_discounted_cost (test_expected.Expected.test_reject_discounted_cost) ... ok
+test_reject_infeasibility (test_expected.Expected.test_reject_infeasibility) ... ok
+test_reject_negative_multiplier (test_expected.Expected.test_reject_negative_multiplier) ... ok
+test_reject_policy_over_budget (test_expected.Expected.test_reject_policy_over_budget) ... ok
+test_reject_prior (test_expected.Expected.test_reject_prior) ... ok
+test_reject_report (test_expected.Expected.test_reject_report) ... ok
+test_structural (test_expected.Expected.test_structural) ... ok
+test_tight_other_scenario (test_expected.Expected.test_tight_other_scenario) ... ok
+test_unresolved (test_expected.Expected.test_unresolved) ... ok
+test_zero_discount (test_expected.Expected.test_zero_discount) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.621s
+
+OK

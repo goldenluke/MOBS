@@ -1,0 +1,50 @@
+test_alpha_one (test_global_average.GlobalAverageTests.test_alpha_one) ... ok
+test_alternating (test_global_average.GlobalAverageTests.test_alternating) ... ok
+test_bad_alpha (test_global_average.GlobalAverageTests.test_bad_alpha) ... ok
+test_bad_criterion (test_global_average.GlobalAverageTests.test_bad_criterion) ... ok
+test_bad_depth (test_global_average.GlobalAverageTests.test_bad_depth) ... ok
+test_bad_kernel (test_global_average.GlobalAverageTests.test_bad_kernel) ... ok
+test_bad_vertex_count (test_global_average.GlobalAverageTests.test_bad_vertex_count) ... ok
+test_box_mean_vertices (test_global_average.GlobalAverageTests.test_box_mean_vertices) ... ok
+test_constrained (test_global_average.GlobalAverageTests.test_constrained) ... ok
+test_context (test_global_average.GlobalAverageTests.test_context) ... ok
+test_cvar_box (test_global_average.GlobalAverageTests.test_cvar_box) ... ok
+test_directional_chart (test_global_average.GlobalAverageTests.test_directional_chart) ... ok
+test_directional_global (test_global_average.GlobalAverageTests.test_directional_global) ... ok
+test_endogenous (test_global_average.GlobalAverageTests.test_endogenous) ... ok
+test_endpoint_jump (test_global_average.GlobalAverageTests.test_endpoint_jump) ... ok
+test_feasible_not_endpoint (test_global_average.GlobalAverageTests.test_feasible_not_endpoint) ... ok
+test_fm_feasible (test_global_average.GlobalAverageTests.test_fm_feasible) ... ok
+test_fm_infeasible (test_global_average.GlobalAverageTests.test_fm_infeasible) ... ok
+test_fm_unknown (test_global_average.GlobalAverageTests.test_fm_unknown) ... ok
+test_infeasible (test_global_average.GlobalAverageTests.test_infeasible) ... ok
+test_interior_coarse (test_global_average.GlobalAverageTests.test_interior_coarse) ... ok
+test_interior_exact (test_global_average.GlobalAverageTests.test_interior_exact) ... ok
+test_multichain_cvar (test_global_average.GlobalAverageTests.test_multichain_cvar) ... ok
+test_multichain_excess (test_global_average.GlobalAverageTests.test_multichain_excess) ... ok
+test_multichain_mean (test_global_average.GlobalAverageTests.test_multichain_mean) ... ok
+test_multichain_tail (test_global_average.GlobalAverageTests.test_multichain_tail) ... ok
+test_multivariate_refinement (test_global_average.GlobalAverageTests.test_multivariate_refinement) ... ok
+test_nonattainment (test_global_average.GlobalAverageTests.test_nonattainment) ... ok
+test_nonattainment_formula (test_global_average.GlobalAverageTests.test_nonattainment_formula) ... ok
+test_parity_cvar (test_global_average.GlobalAverageTests.test_parity_cvar) ... ok
+test_parity_limit (test_global_average.GlobalAverageTests.test_parity_limit) ... ok
+test_parity_stage (test_global_average.GlobalAverageTests.test_parity_stage) ... ok
+test_parity_tail (test_global_average.GlobalAverageTests.test_parity_tail) ... ok
+test_random_forest_independent (test_global_average.GlobalAverageTests.test_random_forest_independent) ... ok
+test_reset_difference (test_global_average.GlobalAverageTests.test_reset_difference) ... ok
+test_reset_limit (test_global_average.GlobalAverageTests.test_reset_limit) ... ok
+test_reset_stage (test_global_average.GlobalAverageTests.test_reset_stage) ... ok
+test_roundtrip_all (test_global_average.GlobalAverageTests.test_roundtrip_all) ... ok
+test_sample_global_cover (test_global_average.GlobalAverageTests.test_sample_global_cover) ... ok
+test_supremum_not_attained (test_global_average.GlobalAverageTests.test_supremum_not_attained) ... ok
+test_tail_atom (test_global_average.GlobalAverageTests.test_tail_atom) ... ok
+test_tamper_chart (test_global_average.GlobalAverageTests.test_tamper_chart) ... ok
+test_tamper_constraint (test_global_average.GlobalAverageTests.test_tamper_constraint) ... ok
+test_tamper_summary (test_global_average.GlobalAverageTests.test_tamper_summary) ... ok
+test_vertices (test_global_average.GlobalAverageTests.test_vertices) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 5.668s
+
+OK

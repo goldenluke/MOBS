@@ -1,0 +1,10 @@
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing /mnt/data/work65/MOBS-Core-1.6.65
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: mobs-minimax
+  Building wheel for mobs-minimax (pyproject.toml): started
+  Building wheel for mobs-minimax (pyproject.toml): finished with status 'done'
+  Created wheel for mobs-minimax: filename=mobs_minimax-1.6.65-py3-none-any.whl size=611298 sha256=1d78729b7504ef308be1be0ef5ae8313719d3e63f11ae0d017da1c1d44288089
+  Stored in directory: /tmp/pip-ephem-wheel-cache-khxfv_yf/wheels/2e/47/f2/17e593c683b2a4f22e109c5f33b0666099cf533ced3c252cea
+Successfully built mobs-minimax

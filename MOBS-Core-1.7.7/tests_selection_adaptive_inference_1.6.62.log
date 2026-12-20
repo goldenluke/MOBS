@@ -1,0 +1,24 @@
+test_absolute (test_selection_adaptive_inference.AdaptiveInference.test_absolute) ... ok
+test_adaptive_gain (test_selection_adaptive_inference.AdaptiveInference.test_adaptive_gain) ... ok
+test_cap (test_selection_adaptive_inference.AdaptiveInference.test_cap) ... ok
+test_constant_query (test_selection_adaptive_inference.AdaptiveInference.test_constant_query) ... ok
+test_free_query (test_selection_adaptive_inference.AdaptiveInference.test_free_query) ... ok
+test_invalid_budget (test_selection_adaptive_inference.AdaptiveInference.test_invalid_budget) ... ok
+test_invalid_sample (test_selection_adaptive_inference.AdaptiveInference.test_invalid_sample) ... ok
+test_missing_population (test_selection_adaptive_inference.AdaptiveInference.test_missing_population) ... ok
+test_one_action (test_selection_adaptive_inference.AdaptiveInference.test_one_action) ... ok
+test_one_sample_inconclusive (test_selection_adaptive_inference.AdaptiveInference.test_one_sample_inconclusive) ... ok
+test_positive_collective (test_selection_adaptive_inference.AdaptiveInference.test_positive_collective) ... ok
+test_positive_pair (test_selection_adaptive_inference.AdaptiveInference.test_positive_pair) ... ok
+test_radius (test_selection_adaptive_inference.AdaptiveInference.test_radius) ... ok
+test_roundtrip (test_selection_adaptive_inference.AdaptiveInference.test_roundtrip) ... ok
+test_stochastic (test_selection_adaptive_inference.AdaptiveInference.test_stochastic) ... ok
+test_tamper_population (test_selection_adaptive_inference.AdaptiveInference.test_tamper_population) ... ok
+test_tamper_static (test_selection_adaptive_inference.AdaptiveInference.test_tamper_static) ... ok
+test_tamper_tree (test_selection_adaptive_inference.AdaptiveInference.test_tamper_tree) ... ok
+test_zero_budget (test_selection_adaptive_inference.AdaptiveInference.test_zero_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.431s
+
+OK

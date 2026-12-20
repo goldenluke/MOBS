@@ -1,0 +1,30 @@
+test_bad_slice (test_cad_checkpoint.CheckpointTests.test_bad_slice) ... ok
+test_checkpoint_never_uses_eval (test_cad_checkpoint.CheckpointTests.test_checkpoint_never_uses_eval) ... ok
+test_constant (test_cad_checkpoint.CheckpointTests.test_constant) ... ok
+test_digest_tamper (test_cad_checkpoint.CheckpointTests.test_digest_tamper) ... ok
+test_disk_roundtrip (test_cad_checkpoint.CheckpointTests.test_disk_roundtrip) ... ok
+test_engine_binding (test_cad_checkpoint.CheckpointTests.test_engine_binding) ... ok
+test_equational_fallback (test_cad_checkpoint.CheckpointTests.test_equational_fallback) ... ok
+test_factors_not_recomputed (test_cad_checkpoint.CheckpointTests.test_factors_not_recomputed) ... ok
+test_false (test_cad_checkpoint.CheckpointTests.test_false) ... ok
+test_four_routes (test_cad_checkpoint.CheckpointTests.test_four_routes) ... ok
+test_identical_cold_journal (test_cad_checkpoint.CheckpointTests.test_identical_cold_journal) ... ok
+test_instrumented_fallback (test_cad_checkpoint.CheckpointTests.test_instrumented_fallback) ... ok
+test_instrumented_routes (test_cad_checkpoint.CheckpointTests.test_instrumented_routes) ... ok
+test_job_summary_tamper (test_cad_checkpoint.CheckpointTests.test_job_summary_tamper) ... ok
+test_local_components (test_cad_checkpoint.CheckpointTests.test_local_components) ... ok
+test_model_change (test_cad_checkpoint.CheckpointTests.test_model_change) ... ok
+test_no_finished_resume (test_cad_checkpoint.CheckpointTests.test_no_finished_resume) ... ok
+test_no_paused_job (test_cad_checkpoint.CheckpointTests.test_no_paused_job) ... ok
+test_prefix_grows (test_cad_checkpoint.CheckpointTests.test_prefix_grows) ... ok
+test_projection_and_free_variables (test_cad_checkpoint.CheckpointTests.test_projection_and_free_variables) ... ok
+test_resealed_result_tamper (test_cad_checkpoint.CheckpointTests.test_resealed_result_tamper) ... ok
+test_resealed_tamper (test_cad_checkpoint.CheckpointTests.test_resealed_tamper) ... ok
+test_tampered_key (test_cad_checkpoint.CheckpointTests.test_tampered_key) ... ok
+test_work_cap_preserved (test_cad_checkpoint.CheckpointTests.test_work_cap_preserved) ... ok
+test_zero_slice (test_cad_checkpoint.CheckpointTests.test_zero_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.389s
+
+OK
