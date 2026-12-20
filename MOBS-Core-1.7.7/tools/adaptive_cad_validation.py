@@ -39,5 +39,5 @@ def main():
         rows.append(row);print(canonical(row),flush=True)
     comparisons=[v for r in rows for v in r['routes'].values()]
     result=dict(controls=len(rows),route_comparisons=len(comparisons),exact_agreements=sum(v['agreement'] is True for v in comparisons),disagreements=sum(v['agreement'] is False for v in comparisons),unresolved_comparisons=sum(v['agreement'] is None for v in comparisons),adaptive_decided=sum(r['adaptive_status']!='unknown' for r in rows),route_decided={k:sum(r['routes'][k]['status']!='unknown' for r in rows) for k in ROUTES},selected={k:sum(r['selected']==k for r in rows) for k in ROUTES},rows=rows,scope='Each isolated route uses full declared caps, EC/local top-level fallback disabled. Adaptive may use multiple capped attempts; reported cells can omit failed work; times not universal or fair fixed-total-budget comparisons.')
-    Path('adaptive_cad_validation.json').write_text(canonical(result)+'\n');print(canonical({k:v for k,v in result.items() if k!='rows'}))
+    Path('release/artifacts/reports/adaptive_cad_validation.json').write_text(canonical(result)+'\n');print(canonical({k:v for k,v in result.items() if k!='rows'}))
 if __name__=='__main__':main()

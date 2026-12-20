@@ -17,7 +17,7 @@ Por indução sobre o horizonte restante, a enumeração gera todos os vetores d
 ### Reprodução
 
 - `python controlled_acquisition_controls.py` (remover ou mover a saída preexistente antes de executar)
-- `python -S -m mobs.verify controlled_acquisition_controls.json`
+- `python -S -m mobs.verify release/artifacts/reports/controlled_acquisition_controls.json`
 - `python -m unittest discover -s tests -p 'test_selection*.py' -v`
 - `python -m tools.controlled_acquisition_crosscheck` (enumeração alternativa integral em 144 pequenos controles)
 - `python -m mobs.verify reference.json`

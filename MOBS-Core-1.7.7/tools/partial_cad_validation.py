@@ -14,5 +14,5 @@ def main():
         a,b=full.get('elimination',full),part.get('elimination',part);nf=sum(a['cells_per_level']);np=sum(b['cells_per_level']);assert np<=nf
         rows.append(dict(name=name,full_cells=nf,partial_cells=np,full_seconds=round(tf,6),partial_seconds=round(tp,6),full_projection=a['projection_polynomials'],partial_projection=b['projection_polynomials']))
     out=dict(comparisons=len(rows),full_cells=sum(r['full_cells'] for r in rows),partial_cells=sum(r['partial_cells'] for r in rows),rows=rows)
-    Path('partial_cad_validation.json').write_text(canonical(out)+'\n');print(canonical(out))
+    Path('release/artifacts/reports/partial_cad_validation.json').write_text(canonical(out)+'\n');print(canonical(out))
 if __name__=='__main__':main()

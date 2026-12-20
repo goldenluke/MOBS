@@ -80,8 +80,8 @@ Outras interfaces: `infeasibility_bound`, `infeasibility_profile`, `infeasibilit
 ```sh
 python -m mobs run examples/infeasibility.json --out resultado.json
 python -m mobs.verify resultado.json
-python -S -m mobs.verify infeasibility_portable.json
-python -m mobs.verify infeasibility_migration.json
+python -S -m mobs.verify release/artifacts/reports/infeasibility_portable.json
+python -m mobs.verify release/artifacts/reports/infeasibility_migration.json
 python -m mobs.verify reference.json
 sha256sum -c SHA256SUMS
 ```

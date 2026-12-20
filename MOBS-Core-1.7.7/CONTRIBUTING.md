@@ -11,10 +11,10 @@
   os scripts antigos na raiz são apenas wrappers de compatibilidade.
 - `release/`: scripts e evidências de auditoria de releases.
 
-Os arquivos `*.log`, `*.json` e manifests na raiz são evidências históricas
-preservadas por compatibilidade com as releases anteriores; não são módulos de
-produção. Novos resultados devem ir para `release/evidence/` ou para um
-diretório de saída fora do repositório.
+Os artefatos históricos ficam em `release/artifacts/`; a raiz mantém somente
+os arquivos de auditoria da distribuição atual. Eles não são módulos de
+produção. Novos resultados devem ir para `release/evidence/`,
+`release/artifacts/` ou para um diretório de saída fora do repositório.
 
 Os scripts históricos que possuem hashes registrados em evidências permanecem
 na raiz (`internal_cad_controls.py`, `internal_cad_crosscheck.py`,

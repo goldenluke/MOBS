@@ -34,8 +34,8 @@ Se cada elemento da perda do cenário i varia no máximo r_i em valor absoluto e
 ```sh
 python -m mobs.cli selection examples/selection_obstruction.json --out /tmp/selection_controls.json
 python -S -m mobs.verify /tmp/selection_controls.json
-python -m tools.selection_obstruction_audit learned_cad_telemetry.json --out /tmp/selection_history.json
-python -m tools.selection_obstruction_audit learned_cad_telemetry.json --out /tmp/selection_history.json --verify
+python -m tools.selection_obstruction_audit release/artifacts/reports/learned_cad_telemetry.json --out /tmp/selection_history.json
+python -m tools.selection_obstruction_audit release/artifacts/reports/learned_cad_telemetry.json --out /tmp/selection_history.json --verify
 python -m unittest discover -s tests -p test_selection_obstruction.py -v
 ```
 

@@ -24,5 +24,5 @@ def crossing(p,horizon=400,alpha=Q(1,20)):
 
 if __name__=='__main__':
     rows=[crossing(Q(p)) for p in ('1/10','1/4','1/2','3/4','9/10')]
-    Path('anytime_crosscheck.json').write_text(canonical(dict(scope='Finite iid Bernoulli exact path-count checks, not empirical coverage or general proof',cases=rows))+'\n')
+    Path('release/artifacts/reports/anytime_crosscheck.json').write_text(canonical(dict(scope='Finite iid Bernoulli exact path-count checks, not empirical coverage or general proof',cases=rows))+'\n')
     for r in rows:print(r['p'],r['decimal'])

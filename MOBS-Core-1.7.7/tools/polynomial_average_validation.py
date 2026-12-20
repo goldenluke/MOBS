@@ -43,5 +43,5 @@ def main():
     # expected average equals 1 by t→0+, since it is a finite polynomial sum.
     x=var(1,0);a=times(x,x);j=polynomial_average(**two_state(1,{},a,domain=box(1,True),initial=[0,1]));r=verify_job(j);assert r['minimum']['value']['rational']==r['maximum']['value']['rational']==0
     out=dict(pointwise_checks=sum(counts.values()),points=len(points),support_patterns=len(cache),checks_by_criterion=counts,arithmetic='exact rational',nonuniform_limit_control=dict(infinite_optimum=r,finite_horizon_supremum='1 (analytical, for every finite T)',limit_interchange=False))
-    Path('polynomial_average_validation.json').write_text(canonical(out)+'\n');print(canonical({k:v for k,v in out.items() if k!='nonuniform_limit_control'}))
+    Path('release/artifacts/reports/polynomial_average_validation.json').write_text(canonical(out)+'\n');print(canonical({k:v for k,v in out.items() if k!='nonuniform_limit_control'}))
 if __name__=='__main__':main()

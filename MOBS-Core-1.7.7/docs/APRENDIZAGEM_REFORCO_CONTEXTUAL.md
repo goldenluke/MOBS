@@ -40,8 +40,8 @@ Também existem `contextual_cad_select`, `contextual_cad_optimize`, `contextual_
 ```sh
 python -m unittest discover -s tests -p 'test_contextual_cad.py'
 python -m unittest discover -s tests -p 'test_*cad*.py'
-python -m mobs.verify contextual_cad_reference.json
+python -m mobs.verify release/artifacts/reports/contextual_cad_reference.json
 python -m tools.contextual_cad_experiment
 ```
 
-A referência histórica e relatórios originais da 1.6.59 são preservados. Consulte `release_validation_1.6.60.json` para distinguir replays novos de evidência histórica; o relatório consolidado não é uma nova execução integral. Thompson Sampling, censura, supervisão de recursos, aprendizagem sequencial, novos benchmarks externos, expansão das características e otimização geral de aquisição informacional são trabalhos posteriores.
+A referência histórica e relatórios originais da 1.6.59 são preservados. Consulte `release/artifacts/reports/release_validation_1.6.60.json` para distinguir replays novos de evidência histórica; o relatório consolidado não é uma nova execução integral. Thompson Sampling, censura, supervisão de recursos, aprendizagem sequencial, novos benchmarks externos, expansão das características e otimização geral de aquisição informacional são trabalhos posteriores.

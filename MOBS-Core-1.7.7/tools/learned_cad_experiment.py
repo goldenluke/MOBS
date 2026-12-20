@@ -38,7 +38,7 @@ def raw_case(spec):
 
 
 def historical():
-    old=json.loads((ROOT/'adaptive_cad_validation.json').read_text());out=[];problems={}
+    old=json.loads((ROOT/'release/artifacts/reports/adaptive_cad_validation.json').read_text());out=[];problems={}
     for r in old['rows']:
         n=r['name'];raw,sense=raw_case(cases()[n]);problems[n]=(raw,sense)
         for route,v in r['routes'].items():
@@ -98,10 +98,10 @@ def prospective(training):
 
 
 def main():
-    train,problems=historical();model=fit(train);(ROOT/'learned_cad_model.json').write_text(canonical(model)+'\n')
+    train,problems=historical();model=fit(train);(ROOT/'release/artifacts/reports/learned_cad_model.json').write_text(canonical(model)+'\n')
     cv=evaluate(train,problems);new,probs,checks=prospective(train);test=evaluate(new,probs,train)
     result=dict(training_records=len(train),training_instances=len(problems),test_records=len(new),model_sha256=fingerprint(model),metric='microseconds',penalty=model['penalty'],grouped_cv=cv,prospective=test,prospective_agreements=checks,scope='Historical single-run measurements, structural caps not timeouts; additive failure penalty, not PAR10. Portfolio costs simulated from isolated measurements, no runtime speedup claim. Prospective labels excluded from fit; small synthetic dataset, no external generalization.')
-    for filename,data in [('learned_cad_validation.json',result),('learned_cad_telemetry.json',dict(training=train,prospective=new))]: (ROOT/filename).write_text(canonical(data)+'\n')
+    for filename,data in [('release/artifacts/reports/learned_cad_validation.json',result),('release/artifacts/reports/learned_cad_telemetry.json',dict(training=train,prospective=new))]: (ROOT/filename).write_text(canonical(data)+'\n')
     print(canonical({k:v for k,v in result.items() if k not in ('grouped_cv','prospective','prospective_agreements')}))
     print(canonical(cv['policies']));print(canonical(test['policies']))
 if __name__=='__main__':main()

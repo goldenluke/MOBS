@@ -21,4 +21,4 @@ def jobs():
     yield root+'cad-fallback',acquisition_cad_eliminate(2,atom(var(2,0),'eq'),model,['dimension'])
     yield root+'cad-probe-acquire',acquisition_cad_after_probe(2,atom(var(2,0),'ge'),model,['has_equality'])
     yield root+'cad-probe-conclude',acquisition_cad_after_probe(1,atom(var(1,0),'eq'),model,['has_equality'],probe_route='integral')
-if __name__=='__main__':publish(Path('sequential_controls.json'),dict(jobs()),dict(scope='Finite synthetic controls; not population validation'))
+if __name__=='__main__':publish(Path('release/artifacts/reports/sequential_controls.json'),dict(jobs()),dict(scope='Finite synthetic controls; not population validation'))

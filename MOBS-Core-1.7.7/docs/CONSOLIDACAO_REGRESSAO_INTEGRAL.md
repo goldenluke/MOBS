@@ -18,7 +18,7 @@ A igualdade de relatórios implica igualdade dos valores reportados sob os contr
 
 ## 2. Inconsistência corrigida
 
-O ZIP 1.6.54 continha 1.373 trabalhos em `reference.json`, mas `verification.json` e `wheel_verification.json` registravam os 1.343 trabalhos até 1.6.53. A implementação preserva esses dois relatórios como `verification_assembled_1.6.53.json` e `wheel_verification_assembled_1.6.53.json`. O log específico da 1.6.54 é preservado como `tests_partial_1.6.54.log`. Os nomes genéricos da release devem indicar a referência atual, não uma montagem de resultados antigos.
+O ZIP 1.6.54 continha 1.373 trabalhos em `reference.json`, mas `verification.json` e `wheel_verification.json` registravam os 1.343 trabalhos até 1.6.53. A implementação preserva esses dois relatórios como `release/artifacts/reports/verification_assembled_1.6.53.json` e `release/artifacts/reports/wheel_verification_assembled_1.6.53.json`. O log específico da 1.6.54 é preservado como `release/artifacts/logs/tests_partial_1.6.54.log`. Os nomes genéricos da release devem indicar a referência atual, não uma montagem de resultados antigos.
 
 ## 3. Auditoria estática independente
 
@@ -52,6 +52,6 @@ A opção `--write-manifest` é destinada ao mantenedor, depois de produzir todo
 
 ## 6. Evidências
 
-Veja `release_validation_1.6.55.json` para os resultados efetivamente registrados na distribuição, `verification.json` e `wheel_verification.json` para os relatórios completos, `tests.log` para a regressão, `tests_release_audit_1.6.55.log` para os novos testes e `release_examples_1.6.55.json` para o estado dos exemplos. Os arquivos de evidência não devem ser substituídos por contagens estimadas.
+Veja `release/artifacts/reports/release_validation_1.6.55.json` para os resultados efetivamente registrados na distribuição, `verification.json` e `wheel_verification.json` para os relatórios completos, `release/artifacts/logs/tests.log` para a regressão, `release/artifacts/logs/tests_release_audit_1.6.55.log` para os novos testes e `release/artifacts/reports/release_examples_1.6.55.json` para o estado dos exemplos. Os arquivos de evidência não devem ser substituídos por contagens estimadas.
 
 Para conferir o ZIP contra a árvore extraída, passe a raiz por caminho absoluto, por exemplo `python -B -m mobs.release_audit "$(pwd)" --zip ../MOBS_Core_1.6.55.zip`. A forma com `.` e `--zip` não resolve o nome da pasta nesta versão; a auditoria estática sem ZIP aceita `.`.

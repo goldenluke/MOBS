@@ -63,7 +63,7 @@ python -m mobs.verify /tmp/cad-proof.json
 
 ## Evidência distribuída
 
-`release/evidence/checkpoint_1.7/` contém especificações, estados intermediários e finais, comparação com a execução contínua, resultados convencionais e trabalhos com certificados. O script `release/checkpoint_controls.py` reproduz a geração a partir da referência 1.6.70 (não execute duas vezes sobre uma referência modificada para medir herança; o script sobrescreve os mesmos nomes de controle). `checkpoint_tests.log` registra testes específicos. Os números de operações reutilizadas contam ocorrências de registros cujo corpo não foi reexecutado em sucessivas fatias; não são milissegundos nem uma estimativa de aceleração.
+`release/evidence/checkpoint_1.7/` contém especificações, estados intermediários e finais, comparação com a execução contínua, resultados convencionais e trabalhos com certificados. O script `release/checkpoint_controls.py` reproduz a geração a partir da referência 1.6.70 (não execute duas vezes sobre uma referência modificada para medir herança; o script sobrescreve os mesmos nomes de controle). `release/artifacts/logs/checkpoint_tests.log` registra testes específicos. Os números de operações reutilizadas contam ocorrências de registros cujo corpo não foi reexecutado em sucessivas fatias; não são milissegundos nem uma estimativa de aceleração.
 
 ## Fronteiras
 

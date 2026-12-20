@@ -4,9 +4,14 @@
   que já fazem parte do fluxo de distribuição.
 - `release/evidence/`: resultados congelados, logs e proveniência de cada
   release ou experimento.
-- arquivos de evidência na raiz: artefatos históricos preservados porque o
-  contrato de auditoria (`mobs.release_audit`) verifica a cobertura completa
-  de `SHA256SUMS` e os relatórios consolidados nessa localização.
+- `release/artifacts/reports/`: relatórios históricos JSON e texto.
+- `release/artifacts/logs/`: logs, stderr e códigos de saída históricos.
+- arquivos de auditoria na raiz: `reference.json`, `verification.json`,
+  `wheel_verification.json` e `SHA256SUMS`, preservados porque o contrato de
+  auditoria (`mobs.release_audit`) verifica esses caminhos fixos.
+
+O índice do arquivo histórico está em
+[`release/artifacts/README.md`](artifacts/README.md).
 
 Para gerar novos resultados, use um diretório de saída fora do checkout ou
 uma subpasta nova em `release/evidence/`; não reutilize um arquivo histórico.

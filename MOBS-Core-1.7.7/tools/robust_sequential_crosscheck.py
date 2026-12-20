@@ -67,6 +67,6 @@ def main():
         assert ref['exact'] and z['exact'] and ref['upper']==z['upper'],case
         rows.append(dict(case=case,kind='box-all-corners',brute_trees=n,value=z['upper']))
     out=dict(seed=164,cases=len(rows),equal_exact=len(rows),rows=rows,scope='Independent tree enumeration and full binary box corners; shared LP and rational verifier; synthetic only')
-    Path('robust_sequential_crosscheck.json').write_text(canonical(out)+'\n');print('exact agreement:',len(rows))
+    Path('release/artifacts/reports/robust_sequential_crosscheck.json').write_text(canonical(out)+'\n');print('exact agreement:',len(rows))
 
 if __name__=='__main__':main()

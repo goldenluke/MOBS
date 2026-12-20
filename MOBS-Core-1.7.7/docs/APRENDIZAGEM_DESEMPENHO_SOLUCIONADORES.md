@@ -56,11 +56,11 @@ Teorema de separação: suponha a correção do verificador da rota a. Se V_a(F,
 
 `learned_cad_collect(...)` mede as rotas autorizadas para uma eliminação, com orçamento integral de uma tentativa, e reproduz cada job por `verify_job`. Retorna observações e provas, permitindo guardar ambas. O tempo registrado é o da proposta (inclui overhead da chamada), sem incluir replay. Para extremos, a coleta pode ser realizada via jobs e atualização. `learned_cad_update(model, job, costs, instance, group)` primeiro reproduz o job, exige que o snapshot seja o mesmo da execução e extrai os rótulos dos resultados das tentativas. Os custos por tentativa são fornecidos pelo chamador. A função cria um novo modelo, preservando o anterior. O estado histórico não se altera retroativamente. A coleta ampla reduz viés de seleção; atualizações seletivas não identificam custos contrafactuais de rotas não executadas. Não há exploração automática obrigatória.
 
-Modelo congelado: `learned_cad_model.json`; telemetria: `learned_cad_telemetry.json`. A cópia da base histórica em `mobs/learned_cad_training.py` torna os benchmarks reproduzíveis no wheel. O modelo não é carregado silenciosamente pelo ambiente; sem modelo explícito, usa-se cold start heurístico.
+Modelo congelado: `release/artifacts/reports/learned_cad_model.json`; telemetria: `release/artifacts/reports/learned_cad_telemetry.json`. A cópia da base histórica em `mobs/learned_cad_training.py` torna os benchmarks reproduzíveis no wheel. O modelo não é carregado silenciosamente pelo ambiente; sem modelo explícito, usa-se cold start heurístico.
 
 ## 6. Avaliação empírica
 
-O script `tools/learned_cad_experiment.py` reconstrói a base histórica de 24 controles (96 observações pareadas) a partir de `adaptive_cad_validation.json` da 1.6.58. Seis famílias foram definidas antes da avaliação por semelhanças semânticas: raízes, quantificadores, problemas triviais, otimização, decomposição, desigualdade. A validação leave-one-group-out remove todos os registros do grupo avaliado. Não é uma partição universal por equivalência algébrica de fórmulas: há possível semelhança entre famílias. Parâmetros da heurística aprendida foram fixados sem otimização automática de hiperparâmetros. Compara-se com a ordem heurística da 1.6.58, a rota única escolhida pela perda total no treino e o oráculo retrospectivo que conhece todas as medições do caso (não disponível em uso real). Todos usam as mesmas cotas por tentativa.
+O script `tools/learned_cad_experiment.py` reconstrói a base histórica de 24 controles (96 observações pareadas) a partir de `release/artifacts/reports/adaptive_cad_validation.json` da 1.6.58. Seis famílias foram definidas antes da avaliação por semelhanças semânticas: raízes, quantificadores, problemas triviais, otimização, decomposição, desigualdade. A validação leave-one-group-out remove todos os registros do grupo avaliado. Não é uma partição universal por equivalência algébrica de fórmulas: há possível semelhança entre famílias. Parâmetros da heurística aprendida foram fixados sem otimização automática de hiperparâmetros. Compara-se com a ordem heurística da 1.6.58, a rota única escolhida pela perda total no treino e o oráculo retrospectivo que conhece todas as medições do caso (não disponível em uso real). Todos usam as mesmas cotas por tentativa.
 
 A seguir o modelo de 96 linhas é congelado e oito novos controles sintéticos são medidos (32 observações), sem incorporar seus rótulos ao treinamento. Esses controles são novos exemplos, não domínios independentes; são relativamente pequenos e partilham padrões algébricos com a base histórica. Em cada controle novo, a resposta do seletor é reproduzida por `verify_job` e comparada semanticamente às rotas isoladas (XOR para fórmulas livres, decisão direta para fórmulas fechadas). São 28 concordâncias exatas e quatro comparações inconclusivas, nenhuma divergência. Na avaliação retrospectiva, os resultados das rotas isoladas são importados das medições históricas. A referência nova executa novamente os jobs de seleção.
 
@@ -89,7 +89,7 @@ from mobs.verify import verify_job
 
 case = dict(cases()['square-root-qe'])
 case.pop('kind')
-model = json.load(open('learned_cad_model.json'))
+model = json.load(open('release/artifacts/reports/learned_cad_model.json'))
 job = learned_cad_eliminate(**case, performance_model=model,
     limits={'max_cells':300, 'max_projection':80, 'max_work':100000},
     budget_divisors=[1])
@@ -107,7 +107,7 @@ O último modelo possui apenas uma instância, portanto abster-se-á até haver 
 
 ```bash
 python -m unittest discover -s tests -p test_learned_cad.py -v
-python -m mobs.verify learned_cad_reference.json
+python -m mobs.verify release/artifacts/reports/learned_cad_reference.json
 python -m mobs run examples/learned_cad.json --out /tmp/mobs-learned.json
 python -m mobs.verify /tmp/mobs-learned.json
 # Em cópia de trabalho; o script sobrescreve arquivos de telemetria e validação,

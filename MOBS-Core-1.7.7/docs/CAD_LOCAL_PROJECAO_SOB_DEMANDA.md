@@ -79,7 +79,7 @@ Trata-se de verificação por reprodução algorítmica, não de prova Lean ou v
 python -m pip install '.[cad]'
 python -m unittest discover -s tests -p test_local_cad.py -v
 python -m unittest discover -s tests -p 'test_*cad.py' -v
-python -m mobs.verify local_cad_reference.json
+python -m mobs.verify release/artifacts/reports/local_cad_reference.json
 python -m tools.local_cad_validation
 python -m mobs run examples/local_cad.json --out ../local-cad-results.json
 python -m mobs.verify ../local-cad-results.json
@@ -107,4 +107,4 @@ A fórmula resultante é equivalente a $x\ge0$. Os cinco subproblemas de raiz qu
 
 Foram gerados 47 trabalhos (53 registros, 50 exatos). A referência integral contém 1.462 trabalhos, 10.190 registros e 9.824 exatos. Os 63 testes novos e a regressão CAD de 189 testes passaram. O total histórico de 2.383 testes distintos inclui 2.320 aprovados na 1.6.56, dos quais 126 foram repetidos na regressão CAD atual. Não houve uma nova execução integral dos testes históricos. A referência inteira foi reproduzida no código-fonte e no wheel.
 
-Nos 26 controles pareados concluídos, houve concordância exata; as células reportadas totalizaram 397 (equacional) e 500 (local), com 120 polinômios de projeção em ambas. Um 27º controle foi inconclusivo na equacional e concluído na local. Nos controles separáveis, observaram-se reduções de 20 para 5 e de 11 para 1 célula. Na obstrução coletiva, a localização aumentou o total de 117 para 205 células. Não há ganho agregado de eficiência neste conjunto; a localização é vantajosa em estruturas específicas. Consulte `local_cad_validation.json` e `local_cad_statistics.json`.
+Nos 26 controles pareados concluídos, houve concordância exata; as células reportadas totalizaram 397 (equacional) e 500 (local), com 120 polinômios de projeção em ambas. Um 27º controle foi inconclusivo na equacional e concluído na local. Nos controles separáveis, observaram-se reduções de 20 para 5 e de 11 para 1 célula. Na obstrução coletiva, a localização aumentou o total de 117 para 205 células. Não há ganho agregado de eficiência neste conjunto; a localização é vantajosa em estruturas específicas. Consulte `release/artifacts/reports/local_cad_validation.json` e `release/artifacts/reports/local_cad_statistics.json`.

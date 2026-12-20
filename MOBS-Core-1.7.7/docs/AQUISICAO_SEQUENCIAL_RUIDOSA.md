@@ -20,7 +20,7 @@ Dados contagens categóricas por cenário e amostras limitadas por M em cada est
 
 ## Evidência
 
-`sequential_controls.json`: 10 trabalhos, 21 certificados, 20 exatos; uma tentativa inconclusiva preservada. Controle de observação binária de acurácia 3/4: risco 1/4, repetição perfeitamente correlacionada 1/4, três independentes 5/32. Com 1000 amostras por estrato e 4000 observações categóricas por cenário, intervalo sintético [580493/3125000,709/2500] para risco verdadeiro 1/4; com uma observação de perda por estrato o limite inferior é zero.
+`release/artifacts/reports/sequential_controls.json`: 10 trabalhos, 21 certificados, 20 exatos; uma tentativa inconclusiva preservada. Controle de observação binária de acurácia 3/4: risco 1/4, repetição perfeitamente correlacionada 1/4, três independentes 5/32. Com 1000 amostras por estrato e 4000 observações categóricas por cenário, intervalo sintético [580493/3125000,709/2500] para risco verdadeiro 1/4; com uma observação de perda por estrato o limite inferior é zero.
 
 `release/evidence/sequential_1.6.63/`: piloto prospectivo interno em oito instâncias sintéticas da grade paramétrica de duas famílias, três repetições, quatro rotas mais aquisição. Protocolo gravado antes de executar; hashes vinculam código, protocolo, resultados e certificados, não constituem carimbo externo de tempo. 120 execuções, 108 conclusivas e 12 inconclusivas; nenhuma divergência conclusiva. As 120 execuções não são 120 instâncias independentes. A seleção foi congelada a partir de um modelo sintético; não foi treinada ou ajustada aos tempos do piloto. Tempos descritivos, sem garantia de superioridade ou generalização. Validação prospectiva externa independente continua pendente. `python verify_prospective_pilot.py` verifica proveniência e certificados, não mede novamente tempos.
 
@@ -28,7 +28,7 @@ Dados contagens categóricas por cenário e amostras limitadas por M em cada est
 
 `python -m unittest discover -s tests -p test_selection_sequential.py -v`
 
-`python -m mobs.verify sequential_controls.json`
+`python -m mobs.verify release/artifacts/reports/sequential_controls.json`
 
 `python -m mobs.verify reference.json`
 

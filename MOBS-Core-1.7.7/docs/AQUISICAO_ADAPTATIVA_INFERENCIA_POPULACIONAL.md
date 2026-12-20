@@ -39,7 +39,7 @@ job = selection_job('selection_obstruction_adaptive',
 verify_selection_job(job)
 ```
 
-As duas novas modalidades `selection_obstruction_adaptive` e `selection_obstruction_population` são integradas ao dispatcher central e à CLI `selection`. `selection_adaptive_inference_controls.json` contém trabalhos verificáveis. `python -S -m mobs.verify selection_adaptive_inference_controls.json` verifica sem NumPy ou SciPy. Para regenerar os controles, execute `python -m tools.selection_adaptive_inference_controls` num diretório de trabalho contendo a telemetria e sem o arquivo de saída existente. A referência consolidada preserva os trabalhos anteriores. Consulte `release_validation_1.6.62.json` para o escopo efetivamente reexecutado.
+As duas novas modalidades `selection_obstruction_adaptive` e `selection_obstruction_population` são integradas ao dispatcher central e à CLI `selection`. `release/artifacts/reports/selection_adaptive_inference_controls.json` contém trabalhos verificáveis. `python -S -m mobs.verify release/artifacts/reports/selection_adaptive_inference_controls.json` verifica sem NumPy ou SciPy. Para regenerar os controles, execute `python -m tools.selection_adaptive_inference_controls` num diretório de trabalho contendo a telemetria e sem o arquivo de saída existente. A referência consolidada preserva os trabalhos anteriores. Consulte `release/artifacts/reports/release_validation_1.6.62.json` para o escopo efetivamente reexecutado.
 
 ## Limites e próximas etapas
 

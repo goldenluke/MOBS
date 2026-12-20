@@ -6,6 +6,7 @@ name = "mobs-minimax"
 version = "1.7.7"
 description = "Research toolkit for finite minimax obstruction, recovery, and representational capacity"
 requires-python = ">=3.11"
+license = "LicenseRef-PolyForm-Noncommercial-1.0.0"
 dependencies = ["numpy==2.3.5", "scipy==1.17.0"]
 [project.optional-dependencies]
 algebraic = ["z3-solver==4.13.3.0"]

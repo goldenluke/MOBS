@@ -55,7 +55,7 @@ def main():
     summary['wheel_sha256']=sha(wheel[0]);wheel_env=dict(env,PYTHONPATH=str(wheel[0]))
     run('wheel_origin',[py,'-c','import mobs; print(mobs.__file__); print(mobs.__version__)'],cwd=out,environ=wheel_env)
     run('wheel',[py,'-m','mobs.verify',str(root/'reference.json')],cwd=out,environ=wheel_env)
-    run('portable',[py,'-S','-m','mobs.verify',str(root/'infeasibility_portable.json')])
+    run('portable',[py,'-S','-m','mobs.verify',str(root/'release/artifacts/reports/infeasibility_portable.json')])
     if not a.skip_examples:
         run('examples',[py,str(root/'release/run_examples.py'),'--root',str(root),'--out',str(out/'examples')])
     else:results['examples']={'status':'not_run'}

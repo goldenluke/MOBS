@@ -291,7 +291,7 @@ where $W$ is logical work, $A$ counts actions, $C$ is the serialized byte count 
 
 The architecture separates contracts, proposers, witnesses, and verifiers. The scalar checker uses only the standard library; algebraic extensions may require SymPy or other backends.
 
-**Original validation of 1.7.7** ([report](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core-1.7.7/release_validation_1.7.7.json), [evidence](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core-1.7.7/release/evidence/hierarchical_1.7.7)):
+**Original validation of 1.7.7** ([report](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core-1.7.7/release/artifacts/reports/release_validation_1.7.7.json), [evidence](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core-1.7.7/release/evidence/hierarchical_1.7.7)):
 
 | Metric | Count |
 | --- | ---: |
@@ -309,11 +309,13 @@ python3 -m unittest discover -s tests -p test_cad_hierarchical.py -v
 python3 -m unittest discover -s tests -v
 python3 -m mobs.verify reference.json > results/reference-verification.json
 python3 -m mobs.verify release/evidence/hierarchical_1.7.7/controls.json
-python3 -S -m mobs.verify infeasibility_portable.json
+python3 -S -m mobs.verify release/artifacts/reports/infeasibility_portable.json
 python3 release/evidence/hierarchical_1.7.7/verify_physical.py release/evidence/hierarchical_1.7.7/physical_controls.json
 ```
 
 Receipt replay verifies ledger consistency rather than authenticating physical events. The supplied CI workflow definition, when present in a checkout, is configured for Ubuntu/Python 3.13, tests, and controls, with full-reference replay via `workflow_dispatch`. Build a wheel with `python3 -m pip install build && python3 -m build --wheel`.
+
+Historical release outputs are kept separately from the source tree: [reports and text outputs](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core-1.7.7/release/artifacts/reports), [logs, stderr, and exit codes](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core-1.7.7/release/artifacts/logs), and the [artifact index](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core-1.7.7/release/artifacts/README.md). The project root retains only the four files required by the release audit contract: `reference.json`, `verification.json`, `wheel_verification.json`, and `SHA256SUMS`.
 
 ## 7. Repository structure and documentation
 
@@ -326,16 +328,23 @@ examples/       # 82 JSON examples, plus CSV and script
 docs/           # 84 technical documents; historical READMEs at the project root
 tools/          # validation/control scripts; root names are compatibility shims
 release/        # release automation and frozen evidence
+release/artifacts/
+  reports/      # historical JSON and text reports
+  logs/         # historical logs, stderr, and exit-code files
 mobs/*_controls.py # reusable synthetic controls used by tests and examples
 reference.json  # consolidated reference corpus
-verification.json, wheel_verification.json
-infeasibility_portable.json, release_validation_1.7.7.json
+verification.json, wheel_verification.json, SHA256SUMS
+release/artifacts/reports/infeasibility_portable.json
+release/artifacts/reports/release_validation_1.7.7.json
 pyproject.toml, .github/workflows/ci.yml
 ```
 
-The root JSON/log/manifest files are retained release evidence, not production
-modules. `release/evidence/README.md` explains why the consolidated audit files
-remain at the project root.
+The current audit files remain at the project root because
+`mobs.release_audit` uses those fixed paths. Historical JSON reports, text
+outputs, logs, stderr, and exit codes are organized under `release/artifacts/`;
+they are not production modules. New experiments should write to a fresh
+directory under `release/evidence/`, `release/artifacts/`, or outside the
+checkout rather than overwriting a historical artifact.
 
 [Architecture](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core-1.7.7/docs/ARQUITETURA.md) · [Complete documentation](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core-1.7.7/docs) · [Examples](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core-1.7.7/examples) · [Tests](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core-1.7.7/tests) · [Evidence](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core-1.7.7/release/evidence) · [Version history](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core-1.7.7).
 
@@ -366,11 +375,19 @@ Report the version/commit, input, contract, and reproduced certificate when citi
 
 ## License
 
-MOBS is distributed under the **MIT License** (SPDX identifier: `MIT`).
+MOBS is distributed under the **PolyForm Noncommercial License 1.0.0**.
+Personal, academic, public-research, educational, governmental, and other
+noncommercial use is permitted under the license. Commercial use is not
+granted by this repository and requires a separate paid license from the
+copyright holder.
 
 Copyright © 2026 Lucas Amaral Dourado.
 
-See the [LICENSE](https://github.com/goldenluke/MOBS/blob/main/LICENSE) file at the repository root for the full license text. Third-party dependencies and components remain subject to their respective licenses.
+See the [LICENSE](https://github.com/goldenluke/MOBS/blob/main/LICENSE) file at
+the repository root and the [official PolyForm Noncommercial License
+1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) for the full
+terms. Third-party dependencies and components remain subject to their
+respective licenses.
 
 ---
 

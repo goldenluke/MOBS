@@ -29,4 +29,4 @@ def jobs():
     for n in (1,1000):
         yield root+'confidence-'+str(n),selection_job(C,outcomes=X,counts=[[3*n,n],[n,3*n]],samples=[[[0]*n,[1]*n],[[1]*n,[0]*n]],costs=[0],budget=0,bound=1)
 
-if __name__=='__main__':publish(Path('robust_sequential_controls.json'),dict(jobs()),dict(scope='Synthetic finite robust and continuous product-box controls; no empirical CAD generalization'))
+if __name__=='__main__':publish(Path('release/artifacts/reports/robust_sequential_controls.json'),dict(jobs()),dict(scope='Synthetic finite robust and continuous product-box controls; no empirical CAD generalization'))

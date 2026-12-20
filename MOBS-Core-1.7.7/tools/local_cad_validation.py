@@ -41,5 +41,5 @@ def main():
         row=dict(name=name,local_status=a['status'],baseline_status=b['status'],agreement=ok,local_cells=ac,baseline_cells=bc,local_projection=ap,baseline_projection=bp,local_seconds=round(ta,6),baseline_seconds=round(tb,6));rows.append(row);print(canonical(row),flush=True)
     paired=[r for r in rows if r['agreement']]
     result=dict(comparisons=len(rows),exact_agreements=len(paired),baseline_cells=sum(r['baseline_cells'] for r in paired),local_cells=sum(r['local_cells'] for r in paired),baseline_projection=sum(r['baseline_projection'] for r in paired),local_projection=sum(r['local_projection'] for r in paired),rows=rows,metric_scope='reported cells of completed decomposition(s), including final one-dimensional endpoint; not discarded EC attempts')
-    Path('local_cad_validation.json').write_text(canonical(result)+'\n');print({k:v for k,v in result.items() if k!='rows'})
+    Path('release/artifacts/reports/local_cad_validation.json').write_text(canonical(result)+'\n');print({k:v for k,v in result.items() if k!='rows'})
 if __name__=='__main__':main()

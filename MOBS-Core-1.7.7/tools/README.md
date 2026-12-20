@@ -11,7 +11,7 @@ virtual da suíte:
 .venv/bin/python -m tools.adaptive_cad_validation
 .venv/bin/python -m tools.partial_cad_validation
 .venv/bin/python -m tools.selection_obstruction_audit \
-  learned_cad_telemetry.json --out /tmp/selection-history.json
+  release/artifacts/reports/learned_cad_telemetry.json --out /tmp/selection-history.json
 ```
 
 Os nomes antigos na raiz continuam sendo pequenos pontos de entrada

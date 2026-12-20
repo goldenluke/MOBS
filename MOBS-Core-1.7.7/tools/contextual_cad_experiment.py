@@ -37,8 +37,8 @@ def run(rows,problems,training=None,online=False,seed=0):
     return dict(instances=len(by),policies=result,decisions=dict(policy_rows),order=sorted(by),online=online,seed=seed)
 
 def main():
-    t=json.loads((ROOT/'learned_cad_telemetry.json').read_text());train=t['training'];test=t['prospective'];_,probs=historical();new={n:(raw_eliminate(**s,limits=CAP),None) for n,s in new_cases().items()}
+    t=json.loads((ROOT/'release/artifacts/reports/learned_cad_telemetry.json').read_text());train=t['training'];test=t['prospective'];_,probs=historical();new={n:(raw_eliminate(**s,limits=CAP),None) for n,s in new_cases().items()}
     report=dict(scope='Recorded full route matrix; clipped first-attempt loss, not real online runtime or portfolio speedup. Prequential order alphabetical, one selected feedback per instance. Holdout already used in 1.6.59; not independent new data.',training_records=len(train),holdout_records=len(test),grouped_cv=run(train,probs),frozen_holdout=run(test,new,train),prequential_holdout=[run(test,new,train,True,seed) for seed in range(10)])
-    (ROOT/'contextual_cad_validation.json').write_text(canonical(report)+'\n');(ROOT/'contextual_cad_model.json').write_text(canonical(fit(train))+'\n')
+    (ROOT/'release/artifacts/reports/contextual_cad_validation.json').write_text(canonical(report)+'\n');(ROOT/'release/artifacts/reports/contextual_cad_model.json').write_text(canonical(fit(train))+'\n')
     print(canonical({k:{p:{'mean_first_loss':v['mean_first_loss'],'first_solved':v['first_solved']} for p,v in report[k]['policies'].items()} for k in ('grouped_cv','frozen_holdout')}))
 if __name__=='__main__':main()

@@ -53,12 +53,12 @@ Os quantificadores são aplicados a fórmulas polinomiais de comparação com os
 - `mobs/rational_kernel_contract.py`: compilação, guardas, suporte, sistemas de ganhos, funções de risco, CAD e reprodução de certificados.
 - `mobs/rational_kernel_benchmark.py`: 30 controles sintéticos.
 - `tests/test_rational_kernel.py`: 45 testes, incluindo adulteração de certificado, comparação pontual em malha racional e teste com Z3 bloqueado.
-- `rational_kernel_reference.json`: referência isolada da extensão.
+- `release/artifacts/reports/rational_kernel_reference.json`: referência isolada da extensão.
 - `examples/rational_kernel.json`: exemplos CLI.
 
 ```bash
 python -m pip install '.[cad,projection,algebraic]'
-python -m mobs.verify rational_kernel_reference.json
+python -m mobs.verify release/artifacts/reports/rational_kernel_reference.json
 python -m mobs run examples/rational_kernel.json --out resultado.json
 python -m mobs.verify resultado.json
 python -m unittest discover -s tests -p test_rational_kernel.py

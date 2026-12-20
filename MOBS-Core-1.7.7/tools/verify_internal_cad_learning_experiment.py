@@ -8,7 +8,7 @@ from mobs.cad import cad_eliminate
 from mobs.protocol import canonical, need
 
 if __name__=='__main__':
-    jobs=json.loads(Path('internal_cad_learning_controls.json').read_text())['jobs'];report=json.loads(Path('internal_cad_learning_experiment.json').read_text());spec=json.loads(Path('examples/internal_cad_learning.json').read_text())['jobs']
+    jobs=json.loads(Path('release/artifacts/reports/internal_cad_learning_controls.json').read_text())['jobs'];report=json.loads(Path('release/artifacts/reports/internal_cad_learning_experiment.json').read_text());spec=json.loads(Path('examples/internal_cad_learning.json').read_text())['jobs']
     train=sorted((j for k,j in jobs.items() if '/train/' in k),key=lambda j:j['model']['config']['seed']);m=snapshot()
     for j in train:
         need(canonical(j['model']['policy'])==canonical(m),'broken training chain');m=update_internal_policy(j)
