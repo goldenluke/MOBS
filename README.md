@@ -1,387 +1,361 @@
-# Minimax Obstruction Benchmark Suite
+# MOBS Core — Minimax Obstruction Benchmark Suite
 
-A research infrastructure for minimax obstructions, the limits of information representation, and certified computational optimization.
+**A mathematical research and computational certification toolkit for studying the limits of recoverable information, representation, learning, and decision-making under uncertainty.**
 
-MOBS Core investigates a fundamental question: **what limitations arise when different problems must be solved using a shared representation, set of resources, or strategy?**
+MOBS implements and extends the **Mathematical Theory of Minimax Obstruction Profiles (POM, from the original Portuguese name)**. Rather than evaluating only whether a particular algorithm works, it investigates the performance guarantees achievable by *any* admissible strategy given the available information and resources. Its core is domain-independent; its published controls are mathematical and synthetic, not empirical validations of real-world applications.
 
-The project combines game theory, robust optimization, mathematical programming, statistical inference, and computational algebraic geometry. Its infrastructure supports the quantification of incompatibilities, the identification of obstruction witnesses, the synthesis of minimax strategies, and the verification of bounds through reproducible mathematical certificates.
+**Version 1.7.7 — Resource-Aware Hierarchical CAD** integrates four cylindrical algebraic decomposition (CAD) routes, verifiable certificates, checkpoints, primitive reuse, persistent budgets, Linux supervision, recovery of interrupted attempts, and hierarchical scheduling.
 
-The 1.7 series extends this investigation to the solving process itself: solvers can persist states, share algebraic knowledge, compete for resources within a global budget, and learn scheduling policies.
+[POM specification](#1-implementable-pom-specification) · [Features](#2-features) · [Installation](#3-installation) · [Usage](#4-usage) · [CAD and resources](#5-cad-persistence-and-scheduling) · [Validation](#6-certification-and-reproducibility) · [Structure](#7-repository-structure-and-documentation) · [Limitations](#8-scope-and-limitations) · [Contributing and citation](#9-contributing-publication-and-citation)
 
-> **Scientific status:** experimental research software. Certification of an instance under stated assumptions does not imply population-level validation, general performance superiority, or suitability for safety-critical applications.
+## 1. Implementable POM specification
 
-## Table of contents
+This section provides a self-contained mathematical and algorithmic contract for reimplementing the finite scalar core of POM, including its verifier, without relying on the MOBS source code. Its generalizations are outlined below and developed in the linked technical documents. The specification describes mathematical behavior rather than requiring a byte-for-byte copy of the implementation.
 
-- [Mathematical foundations](#mathematical-foundations)
-- [MOBS Core capabilities](#mobs-core-capabilities)
-- [Architecture](#architecture)
-- [What's new in version 1.7.7](#whats-new-in-version-177)
-- [Installation](#installation)
-- [Getting started](#getting-started)
-- [Policy synthesis and checkpoints](#policy-synthesis-and-checkpoints)
-- [Validation and reproducibility](#validation-and-reproducibility)
-- [Applications and research directions](#applications-and-research-directions)
-- [Repository structure](#repository-structure)
-- [Limitations and roadmap](#limitations-and-roadmap)
-- [Citation and contributions](#citation-and-contributions)
-- [License](#license)
+### 1.1 Model and mathematical objects
 
-## Mathematical foundations
+Let $I=\{0,\ldots,n-1\}$ be the set of unobservable scenarios and $X=\{0,\ldots,m-1\}$ the set of observable symbols. The inputs are:
 
-Consider a finite set of contexts $I$, a stochastic representation $K$ over an alphabet $X$, scalar targets $g_i$, and positive scales $s_i$. For a shared decoder $a$, the loss in context $i$ is
+- $K\in\mathbb Q_{\ge0}^{n\times m}$, a stochastic kernel satisfying $\sum_v K_{iv}=1$ for every row. $K_{iv}=\Pr(X=v\mid i)$.
+- $g\in\mathbb Q^n$, the target to recover in each scenario.
+- $s\in\mathbb Q_{>0}^n$, the error scales; default $s_i=1$.
+- $a\in\mathbb R^m$, a single shared decoder: observing $v$ yields $a_v$. The decoder cannot depend directly on the hidden scenario.
+
+The normalized absolute loss and minimax risk of a nonempty subfamily $J\subseteq I$ are
 
 $$
-L_i(a)=\sum_{x\in X} K_{ix}\frac{|a_x-g_i|}{s_i}.
-$$
-
-The minimax risk of a nonempty subfamily $J\subseteq I$ is
-
-$$
-S_J=\min_a\max_{i\in J} L_i(a).
-$$
-
-The **minimax obstruction profile** describes how this risk evolves with subfamily cardinality:
-
-$$
-\mathfrak O_k=\max_{1\leq |J|\leq k}S_J.
-$$
-
-Two central quantities are the collective excess and the critical order:
-
-$$
-\Delta_{\mathrm{col}}=S_I-\mathfrak O_2,
+L_i(a)=\sum_{v=0}^{m-1}\frac{K_{iv}}{s_i}|a_v-g_i|,
 \qquad
-\kappa_{\mathrm{obs}}=\min\{k:\mathfrak O_k=S_I\}.
+S_J=\min_{a\in\mathbb R^m}\max_{i\in J}L_i(a).
 $$
 
-The collective excess measures the portion of global incompatibility that an exclusively pairwise analysis cannot capture. The critical order identifies the smallest subfamily size required to attain the global risk. When the bounds do not coincide, MOBS retains intervals rather than incorrectly reporting exact values.
+It suffices to constrain $a_v\in[\min_{i\in J}g_i,\max_{i\in J}g_i]$: clipping outside this interval cannot increase any loss. Continuity and compactness guarantee attainment of the minimum. Randomization of the terminal action cannot reduce the optimal risk under convex loss, by Jensen's inequality.
 
-### Primal–dual certification
-
-A numerical solver may propose a decoder or a strategy, but its validity is assessed separately. For the scalar core, an adversarial prior provides a lower bound $D(\lambda)$, and a decoder provides an upper bound $U(a)$:
+The **Minimax Obstruction Profile** is
 
 $$
-D(\lambda)\leq S_J\leq U(a).
+O_k=\max_{\varnothing\ne J\subseteq I,\ |J|\le k}S_J,
+\qquad 1\le k\le n.
 $$
 
-When both bounds coincide in rational arithmetic, an exact certificate is obtained. Additional algebraic and statistical contracts have their own assumptions and verifiers. A certified equality for a finite game does not establish optimality outside that game.
+| Object | Definition and interpretation |
+| --- | --- |
+| Global risk | $S_I=O_n$: smallest loss that can be guaranteed simultaneously across all scenarios. |
+| Pairwise risk | $O_2$ ($n\ge2$): greatest recovery difficulty among pairs. |
+| Collective excess | $\Delta_{\rm col}=O_n-O_2$: difficulty undetected by pairwise comparisons. |
+| Critical order | $\kappa=\min\{k:O_k=O_n\}$: smallest cardinality witnessing the full risk. |
+| Approximate critical order | $\kappa_\delta=\min\{k:O_k\ge O_n-\delta\}$, with $\delta\ge0$. |
+| Discordance | $O_2\le\tau<O_n$, for threshold $\tau\ge0$: pairs pass, but the full family fails. |
 
-See the [mathematical contract of the core](docs/NUCLEO.md) and the [architecture](docs/ARQUITETURA.md).
-
-## MOBS Core capabilities
-
-| Domain | Research capabilities |
-|---|---|
-| Minimax profiles | Global risk, cardinality profiles, witnesses, collective excess, and critical order |
-| Representations and capacity | Stochastic encoders, vector-valued losses, shared capacity, multifunctional representations, and budget-constrained optimization |
-| Combinatorial structures | Representation selection, decompositions, treewidth, bounds, and certified search |
-| Uncertainty | Conditional kernels, robustness, divergences, couplings, and ambiguity sets |
-| Dynamics and decision-making | Adaptive policies, finite and infinite horizons under specific contracts, regret, CVaR, and controllers |
-| Inference | Confidence bounds, unknown kernels, adaptive acquisition, and confidence sequences valid under adaptive stopping |
-| Algebraic geometry | Quantifier elimination, semialgebraic decision problems, and full, partial, equational, and local CAD engines |
-| Solver selection | Contexts, information acquisition, internal policy learning, and minimax synthesis |
-| Resumable execution | Persistent states, checkpoints, algebraic primitive banks, and compatible prefix transfer |
-| Supervision and scheduling | Concurrent atomic budgets, Linux process supervision, reservation recovery, and hierarchical learning |
-
-Each extension has its own scope. The existence of a module does not imply that it solves the unrestricted version of the corresponding problem. The documents in [`docs/`](docs/) specify these contracts.
-
-## Architecture
-
-```mermaid
-flowchart TD
-    A[Problem and representation] --> B[Minimax profiles and optimization]
-    B --> C[Numerical or algebraic proposal]
-    C --> D[Certificate verification]
-    A --> E[CAD scheduler]
-    E --> F[Global budget and supervisor]
-    F --> G[Full CAD]
-    F --> H[Partial CAD]
-    F --> I[Equational CAD]
-    F --> J[Local CAD]
-    G --> K[Persistent states and primitive bank]
-    H --> K
-    I --> K
-    J --> K
-    K --> E
-    K --> D
-    D --> L[Report: exact, bounded, or inconclusive]
-```
-
-The learning layer guides admissible choices; it does not replace the algebraic obligations of projection and lifting. The supervisor controls resources, while mathematical verification reproduces results under the relevant job contract.
-
-## What's new in version 1.7.7
-
-This release consolidates the resource supervision, hierarchical scheduling, and checkpoint optimization developments initiated in the 1.7 series.
-
-| Feature | Status in 1.7.7 |
-|---|---|
-| Checkpoints and inter-engine transfer | Available, subject to structural compatibility |
-| Shared atomic logical budget | Implemented and tested |
-| CPU, virtual address space, and deadline limits | Linux supervision implemented |
-| Orphaned reservation recovery | Tested with supervisor failure and a surviving child process |
-| Cgroups v2 | Experimental; actual enforcement not tested |
-| Interrupted execution-slice recovery | From the last persisted boundary |
-| Hierarchical learning | Two-level, tabular, updated between episodes |
-| Minimax scheduling synthesis | Certified over a finite catalog |
-| Checkpoint cost optimization | Certified for the declared cost function |
-
-The loss function of a scheduling policy may combine logical work $W$, scheduling actions $A$, serialized bytes $D$, and a completion indicator $S$:
+**Invariants:** $S_{\{i\}}=0$, $J\subseteq H\Rightarrow S_J\le S_H$, $0=O_1\le\cdots\le O_n$, and $\Delta_{\rm col}\ge0$. By monotonicity, the maximum defining $O_k$ can be restricted to subsets of exactly size $k$. Under scalar absolute loss, the cardinal law holds:
 
 $$
-L_i(\pi)=W_i(\pi)+\alpha A_i(\pi)+\beta D_i(\pi)+P(1-S_i(\pi)).
+O_k\ge\frac{k-1}{\ell-1}O_\ell,\qquad 2\le k\le\ell\le n.
 $$
 
-The synthesis computes the best mixture of policies in the catalog against the worst declared instance. The modeled cost is not equivalent to physical runtime, energy consumption, or measured I/O.
+This law does not automatically extend to nonseparable vector losses, costs, or dynamic policies. The support of an optimal prior may witness $S_I$, but need not have minimum cardinality.
 
-**Results from the release controls:**
+### 1.2 Primal solver and dual certificate
 
-- Game with six problems and 16 policies: optimal worst-case expected regret of $12/7$, versus $3$ for the best deterministic policy in the catalog (a 42.86% reduction).
-- Checkpoint cost control: rational optimum of $921/50$ (18.42 units) among four candidate policies.
-- Hierarchical learning: nine training problems, six held-out test problems, and 38 lower-level decisions across episodes; all 15 episodes were conclusive.
-- Held-out test: modeled cost of 98 for the learned policy, 98 for fixed-slice partial CAD, and approximately 135.19 for the adaptive reference heuristic. **No superiority over the best fixed baseline was demonstrated.**
+To compute $S_J$, introduce $z_{iv}\ge0$ for every $i\in J$ and $v$ with $K_{iv}>0$, together with an epigraph variable $t\ge0$. Solve the linear program:
 
-Details: [hierarchical scheduling](docs/ESCALONAMENTO_HIERARQUICO_CAD.md), [controls and evidence](release/evidence/hierarchical_1.7.7/), and the [release report](release_validation_1.7.7.json).
+$$
+\begin{aligned}
+\min_{a,z,t}\quad &t\\
+\text{s.t.}\quad &z_{iv}\ge a_v-g_i,\quad z_{iv}\ge g_i-a_v,\\
+&\sum_v K_{iv}z_{iv}/s_i\le t\quad (i\in J),\\
+&\min_{i\in J}g_i\le a_v\le\max_{i\in J}g_i.
+\end{aligned}
+$$
 
-## Installation
+For any prior $p$ on the simplex of $J$ ($p_i\ge0$, $\sum_i p_i=1$), define
 
-Requirements: Python 3.11 or later (according to project metadata), with compatible dependency versions. The 1.7.7 audit used Python 3.13.5 on Linux, NumPy 2.3.5, SciPy 1.17.0, and SymPy 1.14.0. For reproducibility, prefer this environment.
+$$
+D_J(p)=\sum_v\min_{x\in\{g_i:i\in J\}}
+             \sum_{i\in J}\frac{p_iK_{iv}}{s_i}|x-g_i|,
+\qquad U_J(a)=\max_{i\in J}L_i(a).
+$$
 
-```bash
-git clone https://github.com/goldenluke/MOBS.git
-cd MOBS
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install '.[cad]'
-```
+$D$ is the optimal Bayes loss: for each column, obtain the weighted median of the targets with weights $w_i=p_iK_{iv}/s_i$ (zero contribution if all weights vanish). The average loss under $p$ never exceeds the maximum loss. Therefore,
 
-To install only the core, use `python -m pip install .`. The optional `algebraic` extra installs Z3; `cad` installs SymPy. Physical process supervision requires Linux and `prlimit`; cgroups v2 requires a previously delegated subtree with the memory controller enabled. Administrative privileges are not required for the mathematical core.
+$$
+0\le D_J(p)\le S_J\le U_J(a),\qquad
+S_J=\max_{p\in\Delta(J)}D_J(p).
+$$
 
-```bash
-mobs --help
-```
+**Algorithm:** solve the LP using a rational solver, or use HiGHS as a numerical proposer; recover $p$ from the dual multipliers of the risk constraints (in SciPy, negate the marginals for constraints of the form $Ax\le b$); reconstruct rational $a$ and $p$, normalize $p$, and recompute $D,U$ with exact arithmetic. The Core tries denominator limits $10^4,10^6,10^8,10^{10}$, retains the smallest gap, and stops when $D=U$. For a column with no probability mass, use the midpoint of the targets as a deterministic convention; a prior with zero mass after rounding is replaced by the uniform prior. If all targets coincide, use their common value and return $D=U=0$. Do not fabricate a solution when the solver fails.
 
-## Getting started
+**Exact two-scenario optimization:** order the targets $g_0\le g_1$, and let $A_v=K_{0v}/s_0$, $B_v=K_{1v}/s_1$. Maximize the concave function $(g_1-g_0)\sum_v\min(qA_v,(1-q)B_v)$ over $q\in[0,1]$. Its breakpoints are $B_v/(A_v+B_v)$ on shared columns; select an optimal breakpoint (if there is no overlap, use $q=1/2$). In each column, choose $g_0$ if $qA_v>(1-q)B_v$ and $g_1$ if it is smaller; ties with positive mass allow any action between the targets. Initialize tied columns at $g_0$, then apply a common displacement $(L_1-L_0)/\sum_{v\text{ tied}}(A_v+B_v)$, balancing the risks. Empty columns receive the midpoint. Verify $D=U$.
 
-Run the examples from the repository root. Output files must be new: the certificate publisher does not overwrite existing files.
+### 1.3 Complete profile algorithm and verification
 
-### 1. Compute and verify profiles
-
-```bash
-python -m mobs.cli run examples/jobs.json --out /tmp/mobs-profiles.json
-python -m mobs.verify /tmp/mobs-profiles.json
-```
-
-The example includes a profile audit, temporal compatibility, and inference from counts.
-
-### 2. Audit obstructions in strategy selection
-
-```bash
-python -m mobs.cli selection examples/selection_obstruction.json --out /tmp/mobs-selection.json
-python -m mobs.verify /tmp/mobs-selection.json
-```
-
-The JSON input describes contexts, losses, and kernels. For example, the following job represents two problems that are indistinguishable to the selector but have different optimal actions:
-
-```json
-{
-  "jobs": {
-    "pair": {
-      "kind": "selection_obstruction_partition",
-      "contexts": ["same", "same"],
-      "losses": [[0, 1], [1, 0]]
-    }
-  }
-}
-```
-
-Each problem can be solved individually with zero loss. A selector that receives only the shared context faces a minimax regret of 1/2 when randomizing equally between the two actions.
-
-### 3. Sequential inference and robust acquisition
-
-```bash
-python -m mobs.cli selection examples/selection_anytime.json --out /tmp/mobs-anytime.json
-python -m mobs.verify /tmp/mobs-anytime.json
-```
-
-Other examples: [`robust_sequential.json`](examples/robust_sequential.json) and [`controlled_acquisition.json`](examples/controlled_acquisition.json). See [anytime-valid inference](docs/INFERENCIA_SEQUENCIAL_ANYTIME.md) for the assumptions underlying statistical validity.
-
-## Policy synthesis and checkpoints
-
-### Explicit CAD state resumption
-
-```bash
-python -m mobs.cad_state start examples/cad_state.json /tmp/mobs-state.json --steps 3
-python -m mobs.cad_state resume /tmp/mobs-state.json --steps 5
-# Repeat resume until state.phase = finished.
-python -m mobs.cad_state verify /tmp/mobs-state.json
-python -m mobs.cad_state certify /tmp/mobs-state.json /tmp/mobs-state-proof.json
-python -m mobs.verify /tmp/mobs-state-proof.json
-```
-
-Explicit state persistence covers conventional full, partial, and equational routes. Local CAD and instrumented routes use journal-based checkpoints. See [explicit state persistence](docs/ESTADO_ALGEBRICO_PERSISTENTE.md) and [checkpoints](docs/CHECKPOINTS_CAD.md).
-
-### Minimax synthesis accounting for persistence costs
-
-```python
-from mobs.cad_checkpoint import checkpoint_model
-from mobs.cad_hierarchical import costs, option, schedule_minimax, verify_schedule
-
-# Each instance contains the route models for the same formula.
-# Minimal API demonstration, not a performance benchmark.
-formula = {"op": "true"}
-instances = [[
-    checkpoint_model(dimension=1, formula=formula, route="integral"),
-    checkpoint_model(dimension=1, formula=formula, route="partial"),
-]]
-options = [option(["integral", "partial"]), option(["partial", "integral"])]
-
-job = schedule_minimax(
-    instances, options, [1, 4, 16],
-    max_work=150,
-    cost=costs(action=1, byte="1/1000", failure=1000),
-    regret=True,
-)
-print(verify_schedule(job))
-```
-
-For nontrivial controls, use the [1.7.7 evidence](release/evidence/hierarchical_1.7.7/). The learned policy can be frozen and applied to new instances with `execute_frozen`.
-
-### Supervision and shared budgets
-
-```bash
-python -m mobs.cad_supervisor init /tmp/mobs-budget.db \
-    --work 1000 --memory 536870912 --workers 2 \
-    --cpu-total 120 --wall-total-ms 120000
-```
-
-The memory specified in this command is a virtual address space reservation, not an aggregate RSS limit. Managed worker admission and reservation recovery follow the [supervision](docs/SUPERVISAO_MIGRACAO_CAD.md) and [hierarchical scheduling](docs/ESCALONAMENTO_HIERARQUICO_CAD.md) contracts.
-
-## Validation and reproducibility
-
-### Recorded audit of the 1.7.7 scientific distribution
-
-| Metric | Result |
-|---|---:|
-| Python modules | 268 |
-| Tests passed | 2,847 |
-| Reference jobs | 1,794 |
-| Problem categories | 294 |
-| Certification records | 11,054 |
-| Records classified as exact | 10,660 |
-| Non-exact records | 394 |
-| Preserved inherited jobs | 1,788 |
-| Audited files in the full distribution | 1,725 |
-
-The consolidated reference was reproduced from both source code and the wheel, with byte-for-byte identical reports. These figures refer to the original distribution audit, not a remote CI result. After reorganizing the repository for GitHub, the 25 release-specific tests and six new jobs were rerun, but not the full regression suite.
-
-### Local reproduction
-
-```bash
-python release/check_repository.py
-python -m unittest discover -s tests -v
-python -m mobs.verify reference.json
-```
-
-To verify only the new controls:
-
-```bash
-python -m unittest discover -s tests -p test_cad_hierarchical.py -v
-python -m mobs.verify release/evidence/hierarchical_1.7.7/controls.json
-```
-
-The CI configuration is available in [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Full reference reproduction can also be triggered manually through the workflow. The existence of a workflow does not establish that it has already run on GitHub.
-
-Reference files:
-
-| File | Purpose |
-|---|---|
-| [`reference.json`](reference.json) | Consolidated jobs and certificates |
-| [`verification.json`](verification.json) | Source-code reproduction report |
-| [`wheel_verification.json`](wheel_verification.json) | Wheel reproduction report |
-| [`release_validation_1.7.7.json`](release_validation_1.7.7.json) | Environment, regression, controls, and limitations |
-| [`release/preserved_files.json`](release/preserved_files.json) | Manifest of preserved original files |
-| [`release/original_release.json`](release/original_release.json) | Identification of the full scientific distribution |
-
-The integrity manifest verifies byte identity. Mathematical verifiers examine certificates; the two mechanisms serve different purposes. Synthetic results are not a substitute for external replication.
-
-## Applications and research directions
-
-MOBS Core is a general-purpose research infrastructure with potential applications across multiple fields:
-
-| Field | Research question |
-|---|---|
-| Medicine and computational health | How much informational risk is introduced by compact clinical representations or sensor selection? |
-| Epidemiology | Is an aggregate representation sufficient to distinguish relevant epidemiological scenarios? |
-| Computational neuroscience | Does functional information remain recoverable under a shared interpretation across phases and contexts? |
-| Artificial intelligence | What incompatibilities arise from latent representations, quantization, or shared capacity? |
-| Robotics and control | Which observation and action strategies reduce worst-case risk under resource constraints? |
-| Scientific computing | How can solvers be selected, persisted, migrated, and scheduled with verifiable guarantees? |
-
-These are research directions, not validated clinical products or guarantees of operational utility. Each application requires its own assumptions, data, comparators, and evaluation.
-
-## Repository structure
+**Data contract:** use zero-based scenario indices, a rectangular row-stochastic kernel, rational numbers represented by integers or strings (e.g. `"2/5"`), and strictly positive scales. Reject nonfinite values and invalid dimensions. Use `fractions.Fraction` throughout certification; never rely on approximate floating-point equality.
 
 ```text
-MOBS/
-├── mobs/                         # Core, engines, and verifiers
-├── tests/                        # Unit tests and regression tests
-├── examples/                     # Sample inputs and demonstrations
-├── docs/                         # Mathematical contracts and guides
-│   └── history/                  # Historical READMEs
-├── research/
-│   └── legacy/                   # Earlier experiments
-├── release/
-│   ├── evidence/                 # Controls, certificates, and logs
-│   ├── history/                  # Previous release validations
-│   ├── check_repository.py       # Preserved-file verification
-│   ├── preserved_files.json
-│   └── original_release.json
-├── pyproject.toml
-├── requirements.txt
-├── reference.json
-├── verification.json
-├── wheel_verification.json
-├── release_validation_1.7.7.json
-├── LICENSE
-└── README.md
+solve(J):
+    validate K[J], g[J], s[J]
+    a, p = propose_primal_solution_and_dual_prior(J)
+    D = sum of minimum column losses under p
+    U = max(loss(J, a))
+    verify p >= 0, sum(p) = 1, dimensions, and 0 <= D <= U
+    return {a, p, D, U}
+
+audit(K, g, s=1, mode=global, threshold=0, epsilon=0, tol=1/100):
+    validate input, threshold >= 0, epsilon >= 0, tol >= 0
+    Jset = {I}
+    if mode == pairs: add every pair
+    if mode == full: add every nonempty subset
+    C = {J: solve(J) for J in Jset}, without duplicates
+    compute all statistics from the intervals in C
+    return input, parameters, certificates C, and summary
+
+verify(audit):
+    reconstruct Jset from the input; require exact coverage
+    for each J:
+        verify certificate dimensions and prior
+        recompute D by exact minimization over targets and U from losses
+        require D and U to equal the stored values, with D <= U
+    recompute statistics; reject any mismatch with the summary
+    return the certificate count and the number satisfying D == U
 ```
 
-The GitHub-ready tree avoids large historical duplicates and build artifacts. The full scientific distribution remains separate. See [GitHub publication](docs/PUBLICACAO_GITHUB.md) for reproducing historical experiments that still depend on the original layout.
+The verifier does not trust the aggregate output and does not need to run the primal solver. Validity follows from weak duality, $D\le S\le U$. If $D<U$, retain the interval without claiming optimality or infeasibility.
 
-### Selected technical documentation
+Given valid intervals $[D_J,U_J]$, compute the following exactly:
 
-| Topic | Document |
-|---|---|
-| Minimax core | [NUCLEO.md](docs/NUCLEO.md) |
-| Architecture | [ARQUITETURA.md](docs/ARQUITETURA.md) |
-| Capacity and adaptive profiles | [PERFIS_ADAPTATIVOS.md](docs/PERFIS_ADAPTATIVOS.md) |
-| Robust acquisition | [SINTESE_ROBUSTA_SEQUENCIAL.md](docs/SINTESE_ROBUSTA_SEQUENCIAL.md) |
-| Controlled acquisition | [AQUISICAO_CONTROLADA_SEQUENCIAL.md](docs/AQUISICAO_CONTROLADA_SEQUENCIAL.md) |
-| Inference under adaptive stopping | [INFERENCIA_SEQUENCIAL_ANYTIME.md](docs/INFERENCIA_SEQUENCIAL_ANYTIME.md) |
-| Quantifier elimination | [ELIMINACAO_QUANTIFICADORES_CAD_PROPRIA.md](docs/ELIMINACAO_QUANTIFICADORES_CAD_PROPRIA.md) |
-| Internal policy synthesis | [SINTESE_MINIMAX_POLITICA_INTERNA_CAD.md](docs/SINTESE_MINIMAX_POLITICA_INTERNA_CAD.md) |
-| Equational and local CAD | [INSTRUMENTACAO_CAD_EQUACIONAL_LOCAL.md](docs/INSTRUMENTACAO_CAD_EQUACIONAL_LOCAL.md) |
-| Algebraic state sharing | [REAPROVEITAMENTO_ESTADOS_CAD.md](docs/REAPROVEITAMENTO_ESTADOS_CAD.md) |
-| Global budget | [ORCAMENTO_GLOBAL_CAD.md](docs/ORCAMENTO_GLOBAL_CAD.md) |
-| Supervision and migration | [SUPERVISAO_MIGRACAO_CAD.md](docs/SUPERVISAO_MIGRACAO_CAD.md) |
-| Hierarchical scheduling | [ESCALONAMENTO_HIERARQUICO_CAD.md](docs/ESCALONAMENTO_HIERARQUICO_CAD.md) |
+- **Profile:** $[l_k,u_k]=[\max_{|J|\le k}D_J,\max_{|J|\le k}U_J]$; global risk $[D_I,U_I]$. In `pairs` mode, obtain only $[l_2,u_2]$ by maximizing over pairs.
+- **Collective excess:** $[\max(0,D_I-u_2),U_I-l_2]$.
+- **Discordance:** certified if $u_2\le\tau<D_I$; excluded if $l_2>\tau$ or $U_I\le\tau$; otherwise inconclusive. The risk is above the threshold if $D_I>\tau$, and at or below it if $U_I\le\tau$.
+- **Approximate saturation:** the lower critical-order bound is the first $k$ satisfying $u_k\ge D_I-\delta$; the upper bound is the first $k$ satisfying $l_k\ge U_I-\delta$, or $n$ if no such $k$ exists. Publish exact $\kappa$ only when every profile interval closes.
+- **Cardinal law:** reject if $(\ell-1)u_k<(k-1)l_\ell$; certify the inequality if $(\ell-1)l_k\ge(k-1)u_\ell$; otherwise mark that instance inconclusive.
 
-## Limitations and roadmap
+The Core encodes subset keys as sorted comma-separated indices (e.g. `"0,2"`). `global` solves only the full family; `pairs` solves every pair and the full family; `full` solves all $2^n-1$ nonempty families. The current scalar implementation limits inputs to 500 scenarios, 2,000 symbols, 100,000 cells, 50 scenarios in `pairs` mode, and 10 in `full` mode. For $n=1$, omit pairwise and collective-excess metrics.
 
-- **Scalability:** enumeration of subsets, policies, or decompositions may grow exponentially; not all problems admit exact certificates within the available budget.
-- **Cgroups:** actual group creation was blocked by a read-only mount in the audited environment. `memory.max` does not measure RSS alone; supervision does not provide hard real-time guarantees.
-- **Persistence and migration:** live transfer of atomic algebraic calls is not supported; unpersisted work may need to be recomputed.
-- **Concurrency:** the ledger assumes trusted workers on a single Linux host; it does not protect against deliberate storage rollback.
-- **Learning:** no general guarantee of convergence, sublinear regret, or performance superiority; hierarchical training still uses logical costs rather than physical telemetry.
-- **Certification:** scheduling synthesis is optimal only within the declared catalog when the bounds coincide. A certificate of penalized loss does not establish algebraic completion for every instance.
-- **Validation:** no independent external replication has been conducted; Z3 was not installed in the 1.7.7 audit environment.
+### 1.4 Robustness, representation, phases, and selection
 
-Future directions include actual cgroups validation in a delegated environment, resumable decomposition of algebraic operations, within-episode learning, synthesis of sequential policies with memory, column generation, and evaluation on external benchmarks with physical costs.
+**Perturbation:** if an externally justified bound $\varepsilon\ge0$ satisfies $|S_J(K)-S_J(H)|\le\varepsilon$ simultaneously, return robust risk $[\max(0,D_I-\varepsilon),U_I+\varepsilon]$ and robust excess $[\max(0,D_I-u_2-2\varepsilon),U_I-l_2+2\varepsilon]$. Robust discordance requires $u_2+\varepsilon\le\tau<D_I-\varepsilon$; exclude it if $l_2-\varepsilon>\tau$ or $U_I+\varepsilon\le\tau$.
 
-## License
+**Sampling:** for integer counts $c_{iv}\ge0$, $N_i=\sum_v c_{iv}>0$, set $\widehat K_{iv}=c_{iv}/N_i$. For simultaneous confidence $1-\alpha$, take $b=\min\{j\ge0:2^j\ge n/\alpha\}$ and $r_i=\min(1,\sqrt{(m+b)/(2N_i)})$, rounding the square root **upward** to a multiple of $10^{-9}$. The row-wise total variation bound yields $\varepsilon=\max_i r_i(\max g-\min g)/s_i$. Assumptions: a fixed known alphabet, fixed targets and scales, fixed sample sizes, and i.i.d. categorical observations within each row. A statistical interval and an optimization gap are distinct quantities.
 
-MOBS Core is released under the [MIT License](LICENSE). Use, copying, modification, and redistribution of the software, including for commercial purposes, are permitted provided that the copyright notice and license text are preserved in copies or substantial portions of the software. The software is provided without warranty. Third-party dependencies and materials remain subject to their respective licenses.
+**Representation:** a stochastic encoder $E\in\mathbb Q^{m\times r}$ induces $K'=KE$. By convexity and conditional averaging, $S_J(K)\le S_J(KE)$ and $O_k(K)\le O_k(KE)$: post-processing cannot create information. Discrete capacity allows up to $2^b$ states for $b$ bits.
 
-Copyright © 2026 Lucas Amaral Dourado.
+**Phases:** given aligned kernels $K^{(t)}$ with common targets and scales, define $R_t(a)=\max_i L_{ti}(a)$, $S_t=\min_a R_t(a)$, and $B(H)=\min_a\max_{t\in H}(R_t(a)-S_t)$. Solve the same LP by stacking the rows and subtracting offsets $S_t$; for interval-valued offsets, use $U_t$ for a lower bound and $D_t$ for an upper bound. $B$ measures incompatibility of a shared action, not causal dynamics. The family of faces $\{H:B(H)\le\tau\}$ is a simplicial complex; compute persistence over $\mathbb F_2$ from face births and publish an exact diagram only if all births are exact.
 
+**Multifunctional capacity:** for each function $f$ and phase $t$, evaluate local risks before and after $E$, maximum degradation $d(E)=\max_{f,t}(S_{ft}(KE)-S_{ft}(K))$, and obstruction $B_E=\max_f B_f(KE)$. Admissibility requires $d(E)\le\alpha$ and $\max_{f,t}S_{ft}(KE)\le\beta$. Certify using upper bounds, exclude using lower bounds, and otherwise mark inconclusive. Conservation: $B_f(KE)+d(E)\ge B_f(K)$. Minimize $B_E$ over admissible candidates satisfying the state budget; a catalog optimum is not an optimum over all encoders. For optimization outside catalogs, use branching, McCormick relaxations, and coverage certificates as described in [Iteration 4](docs/ITERACAO_4.md).
+
+**Selection:** compare candidates using risk bounds. Priors from models with aligned scenarios, targets, and scales can be reused across kernels. Discard a candidate once its certified lower bound is at least the best available upper bound. In development/test evaluation, select by the smallest development upper bound and evaluate the frozen decoder on aligned test data; do not replace the frozen result with the retrospective optimum.
+
+### 1.5 Generalizations of POM (extending the core)
+
+The same profile and witness logic extends to a decision class defined by a common contract: $V(J)=\inf_{\pi\in\Pi}\sup_{i\in J,\theta\in\Theta}R_i(\pi,\theta)$ and $O_k=\max_{|J|\le k}V(J)$ over nonempty subsets. Assumptions, information, resources, and quantifier order must be explicit; specific laws do not carry over automatically.
+
+- **Polyhedral vector loss:** $g_i,a_v\in\mathbb Q^r$ in the certificate, with real actions in the optimization problem. Let $f_i(x)=\max_h[u_{ih}\cdot(x-g_i)+b_{ih}]$, where $b_{ih}\le0$ and an identically zero facet is included. Replace $|a_v-g_i|$ with $f_i(a_v)$ in the risk; impose $z_{iv}\ge u_{ih}\cdot(a_v-g_i)+b_{ih}$ for every facet. Rational dual: $p$ on the simplex, $q_{ivh}\ge0$, $\sum_h q_{ivh}=p_iK_{iv}/s_i$, and $\sum_{i,h}q_{ivh}u_{ih}=0$ for each $v$; lower bound $\sum_{ivh}q_{ivh}(b_{ih}-u_{ih}\cdot g_i)$. Do not impose an arbitrary coordinate-wise box. Includes L1, L∞, and polyhedral norms. Balanced decompositions with support at most $r+1$ produce hypergraph envelopes. For this class, $O_k\ge\binom{k-1}{r}/\binom{\ell-1}{r}\,O_\ell$ when $r+1\le k\le\ell$, with the stronger scalar law for separable L1. [Vector contract](docs/ITERACAO_2.md).
+- **Adaptive acquisition:** in a tree of histories $h$, with actions $a$, conditional probabilities, costs $c(h,a)$, and hard budget $B$, prune every structurally infeasible action, including zero-probability branches. Use nonnegative realization weights $y_{ha}$ (acquire) and $z_{hx}$ (stop with estimate $x$); their sum is 1 at the root and $y_{ha}$ at each child of $(h,a)$. If $\ell_i(h)$ is the likelihood of the history excluding decision probabilities, the loss is $\sum_h\ell_i(h)[\sum_x z_{hx}|x-g_i|/s_i+\gamma\sum_a y_{ha}c(h,a)]$. Minimize the maximum over scenarios by LP. Certify $U$ by propagating probability mass and $D$ through Bellman recursion under a prior: stopping gives the minimum weighted loss over $x$; acquisition gives weighted cost plus the sum of child values; take the minimum over legal alternatives. [Adaptive contract](docs/ITERACAO_6.md).
+- **Dynamics and robustness:** replace likelihood products with propagation through joint transition/observation matrices (unnormalized beliefs). Specify whether uncertainty is persistent, rectangular, nonrectangular, or causal. For unbounded horizons, distinguish normalized discounting, average cost, and trajectory guarantees. [Dynamic state](docs/ESTADO_DINAMICO.md) · [Uncertain kernels](docs/KERNELS_CONDICIONAIS_INCERTOS.md) · [Robust horizon](docs/HORIZONTE_INFINITO_ROBUSTO.md).
+- **Regret and tail risk:** for random loss $Z_i^H(\pi)$ and admissible comparator $C_i^H$, expected regret is $\mathbb E Z_i^H(\pi)-C_i^H$. For an expected comparator, tail risk is $\Pr(Z_i^H-C_i^H>u)$; the optimized quantile is the smallest $u$ for which the worst-case minimax tail risk is at most $\alpha$. Upper-tail CVaR with tail mass $\alpha\in(0,1]$ is $\inf_\eta[\eta+\alpha^{-1}\mathbb E(Z-\eta)_+]$. Distinguish mixtures of laws, worst-case risk by scenario, nested risk, and counterfactual coupling; each requires its own contract. [Regret](docs/MINIMIZACAO_OTIMA_REGRET.md) · [CVaR](docs/OTIMIZACAO_GERAL_CVAR.md) · [Counterfactuals](docs/ACOPLAMENTOS_CONTRAFACTUAIS.md).
+- **Semialgebraic optimization:** express a robust guarantee as $\exists w\in\mathcal P\;\forall\theta\in\Theta: J(w,\theta)\le z$ and eliminate quantifiers where the contract supports it. Distinguish attained optima, infima/suprema, and inconclusive results. [Exact decision](docs/DECISAO_ALGEBRICA_EXATA_MULTIDIMENSIONAL.md) · [Native CAD](docs/ELIMINACAO_QUANTIFICADORES_CAD_PROPRIA.md).
+
+### 1.6 Acceptance tests for a reimplementation
+
+All cases use unit scales. Results are exact rationals; profiles include the first order.
+
+| Case | $K$ and $g$ | Expected result |
+| --- | --- | --- |
+| Perfect information | $K=I_n$; arbitrary $g$ | Every $O_k=0$, $\kappa=1$. |
+| Constant target | Any $K$; $g_i=c$ | Zero risk. |
+| Indistinguishability | `[[1],[1]]`, `[0,1]` | $O=(0,1/2)$, $\kappa=2$. |
+| Binary symmetric channel | `[[3/4,1/4],[1/4,3/4]]`, `[0,1]` | $O_2=1/4$. |
+| Pairwise control | `[[1],[1],[1]]`, `[0,1/3,2/3]` | $O=(0,1/3,1/3)$, $\Delta_{\rm col}=0$, $\kappa=2$. |
+| Collective obstruction | `[[1/2,1/2],[1,0],[0,1]]`, `[0,1,1]` | $O=(0,1/3,1/2)$, $\Delta_{\rm col}=1/6$, $\kappa=3$; discordance at $\tau=2/5$. |
+
+For the last control, decoder $(1/2,1/2)$ gives $U=1/2$, and prior $(1/2,1/4,1/4)$ yields $D=1/2$. Each central–peripheral pair has risk $1/3$ (action $2/3$ on the shared column and 0 on the column exclusive to target zero); the peripheral pair has zero risk.
+
+Also test invariance under permutations of scenarios/symbols, stochastic post-processing, subset monotonicity, invalid inputs, tampering with priors/actions/bounds, missing subset certificates, and a deliberately suboptimal prior (a valid interval does not imply exactness). References: [core contract](docs/NUCLEO.md), [primal implementation](mobs/core.py), [aggregation](mobs/common.py), [verifier](mobs/verify.py), [tests](tests/test_mobs.py).
+
+## 2. Features
+
+| Area | Capabilities and technical contracts |
+| --- | --- |
+| Profiles and geometry | Scalar and vector profiles, hypergraphs, smooth losses, L2, sparsity, and treewidth. [Vectors](docs/ITERACAO_2.md) · [L2](docs/NORMA_L2_EXATA.md) · [Sparse profiles](docs/PERFIS_LARGURA_ARVORE.md) |
+| Representation | Combinatorial selection, global capacity, compatibility nerves, and persistent topology. [Combinatorics](docs/ITERACAO_3.md) · [Capacity](docs/ITERACAO_4.md) · [Topology](docs/ITERACAO_5.md) |
+| Acquisition and robustness | Adaptive acquisition, hidden states, expected cost, TV, Wasserstein, KL, and nonrectangular ambiguity. [Acquisition](docs/ITERACAO_6.md) · [Cost](docs/CUSTO_ESPERADO.md) · [Divergences](docs/WASSERSTEIN_KL.md) |
+| Learning | Unknown kernels, optimal exploration, POMDPs, drift, change detection, and anytime inference. [Kernels](docs/APRENDIZAGEM_KERNELS.md) · [POMDPs](docs/ESTIMACAO_POMDP_IRRESTRITA.md) · [Anytime](docs/INFERENCIA_SEQUENCIAL_ANYTIME.md) |
+| Decision, risk, and causality | Regret, quantiles, CVaR, comparators, controllers, infinite horizons, structural models, and reactive adversaries. [Regret](docs/REGRET_ALTA_PROBABILIDADE.md) · [Controllers](docs/SINTESE_CONTROLADORES_HORIZONTE_ILIMITADO.md) · [CVaR](docs/CVAR_DINAMICO_ANINHADO.md) · [Multi-world](docs/ACOPLAMENTOS_ESTRUTURAIS_MULTI_MUNDO.md) |
+| Algebra and CAD | Quantifier elimination, algebraic optima, polynomial/rational kernels, infeasibility certificates, four CAD engines, learning, and budgets. [CAD](docs/ELIMINACAO_QUANTIFICADORES_CAD_PROPRIA.md) · [Infeasibility](docs/CERTIFICADOS_INVIABILIDADE_INDEPENDENTES_Z3.md) · [Scheduling](docs/ESCALONAMENTO_HIERARQUICO_CAD.md) |
+
+Potential research applications include auditing AI representations, task-oriented compression, sensor selection, and experimental design. These are research directions rather than empirically validated results.
+
+## 3. Installation
+
+From the project root:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate     # Linux/macOS
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install '.[cad]'
+python -c "import mobs; print(mobs.__version__)"
+python -m mobs --help
+```
+
+`pyproject.toml`: local distribution `mobs-minimax`, importable package `mobs`, Python >=3.11, NumPy 2.3.5, SciPy 1.17.0. Extras: `cad` (SymPy 1.14.0), `projection` (SymPy >=1.13,<2), and `algebraic` (z3-solver 4.13.3.0). Use `pip install '.[cad,algebraic]'` for both the CAD and algebraic extras. Python 3.13 is recommended, as it is used by the configured CI and the original validation environment (Linux/Python 3.13.5). Physical supervision is Linux-specific. PyPI publication is not established by the provided materials.
+
+## 4. Usage
+
+```python
+from mobs.engine import audit
+from mobs.verify import verify_job
+
+job = audit([["1/2", "1/2"], [1, 0], [0, 1]], [0, 1, 1],
+            mode="full", threshold="2/5")
+r = verify_job(job)["summary"]
+print(r["risk"])          # [Fraction(1, 2), Fraction(1, 2)]
+print(r["pair"])          # [Fraction(1, 3), Fraction(1, 3)]
+print(r["excess"])        # [Fraction(1, 6), Fraction(1, 6)]
+print(r["kappa"])         # 3
+print(r["discordance"])   # certified
+```
+
+Minimal JSON input, saved as `input.json`:
+
+```json
+{"jobs":{"pom":{"kind":"audit","K":[["1/2","1/2"],[1,0],[0,1]],"g":[0,1,1],"mode":"full","threshold":"2/5"}}}
+```
+
+```bash
+mkdir -p results
+python -m mobs run input.json --out results/pom.json
+python -m mobs verify results/pom.json
+python -m mobs run examples/jobs.json --out results/jobs.json
+python -m mobs audit examples/observations.csv --mode full --threshold 2/5 --out results/csv.json
+```
+
+| Command (`python -m mobs` or `mobs`) | Purpose |
+| --- | --- |
+| `run SOURCE --out OUT` | JSON jobs containing a `kind` field ([examples](examples/)). |
+| `audit SOURCE --out OUT` | CSV: `scenario_id,observation,target[,scale,weight]`. |
+| `counts SOURCE --out OUT` | CSV: `scenario_id,cell,count`; target = largest relative frequency, distinct from `sampling`. |
+| `selection SOURCE --out OUT` | [Contextual selection](examples/selection_obstruction.json). |
+| `internal-cad`, `learned-internal-cad`, `minimax-internal-cad`, `internal-cad-routes` | Same `SOURCE --out OUT` format; internal acquisition, learning, synthesis, and instrumentation. |
+| `verify SOURCE [--sha256 DIGEST]` | Recompute certificates and reports; optionally verify the hash. |
+| `benchmark --out OUT` | Generate a new benchmark; do not overwrite the historical reference. |
+
+The output contains `schema: "mobs-1.0"`, `metadata`, `jobs`, and `report`. Publishing commands require an output path that does not already exist; use new paths for each experiment. `python -m mobs.verify OUT` also verifies the bundle. Consult `--help` and the inputs in [examples/](examples/).
+
+## 5. CAD, persistence, and scheduling
+
+CAD (*Cylindrical Algebraic Decomposition*) partitions real space into cells with sign information. The integral, partial, equational, and local routes have their own contracts and fallback strategies. The current infrastructure is cumulative:
+
+| Version | Interface and behavior |
+| --- | --- |
+| 1.7 | `cad_checkpoint`: journal of completed operations across four routes. [Contract](docs/CHECKPOINTS_CAD.md) |
+| 1.7.1 | `cad_state`: explicit state (projection, lifting, roots, cells) for conventional integral/partial/equational CAD. [Contract](docs/ESTADO_ALGEBRICO_PERSISTENTE.md) |
+| 1.7.2 | `cad_transfer`: sharing of roots, factors, and signs; migration of compatible prefixes. [Contract](docs/REAPROVEITAMENTO_ESTADOS_CAD.md) |
+| 1.7.3 | `cad_global_budget`: persistent serial logical-work budget. [Contract](docs/ORCAMENTO_GLOBAL_CAD.md) |
+| 1.7.4 | `cad_atomic_budget`, `cad_supervisor`, `cad_adaptive_migration`: SQLite, Linux resource management, concurrency, and migration. [Contract](docs/SUPERVISAO_MIGRACAO_CAD.md) |
+| 1.7.7 | `cad_managed_workers`, `cad_hierarchical`: orphan and interrupted-slice recovery, opt-in cgroups v2, hierarchical tabular learning, and minimax synthesis. [Contract](docs/ESCALONAMENTO_HIERARQUICO_CAD.md) |
+
+```bash
+# Explicit checkpoint; repeat resume until phase=finished
+python -m mobs.cad_state start examples/cad_state.json results/state.json --steps 3
+python -m mobs.cad_state resume results/state.json --steps 100
+python -m mobs.cad_state verify results/state.json
+python -m mobs.cad_state certify results/state.json results/state-proof.json
+python -m mobs.verify results/state-proof.json
+
+# Logical budget of 40 units (control: 39 consumed, exhausted)
+python -m mobs.cad_global_budget run examples/global_budget.json results/budget.json
+python -m mobs.cad_global_budget verify results/budget.json
+python -m mobs.cad_global_budget certify results/budget.json results/budget-proof.json
+
+# Linux supervision
+python -m mobs.cad_supervisor init results/cad-budget.db --work 1000 --memory 536870912 --workers 2 --cpu-total 120 --wall-total-ms 120000
+```
+
+For journal-based checkpoints, use `cad_checkpoint`, [cad_checkpoint.json](examples/cad_checkpoint.json), `--ops`, and `status=finished`. For transfers, consult `python -m mobs.cad_transfer --help`. Fast resume is provisional: use `--verify-prefix` and cold certification to establish reproducibility; `finished` may still mean inconclusive.
+
+The transactional ledger distinguishes logical work, worker slots, reserved virtual memory, and CPU/time limits. `recover_orphans` uses inherited locks, releasing worker slots and memory after the lock holder exits, without refunding CPU or work. `recover_boundary` requires valid boundary and failure receipts and allows resume or migration of a compatible integral-to-partial prefix; it cannot recover an algebraic call in flight. Cgroups require a previously delegated Linux subtree, never the root group; `memory.max` limits accounted memory rather than pure RSS. Actual enforcement was blocked by a read-only mount (EROFS) during original validation.
+
+**Hierarchical synthesis:** for instance $i$ and policy $j$ (macro-option and work slice), define the cost matrix
+
+$$
+M_{ij}=W_{ij}+\alpha A_{ij}+\beta C_{ij}+P(1-S_{ij}),
+$$
+
+where $W$ is logical work, $A$ counts actions, $C$ is the serialized byte count of paused checkpoints, and $S\in\{0,1\}$ indicates a conclusive result. For regret, subtract $\min_j M_{ij}$ from each row. For rational priors $p$ over instances and $q$ over policies, $\min_j\sum_i p_iM_{ij}$ and $\max_i\sum_jq_jM_{ij}$ are lower and upper bounds on $\min_q\max_i\sum_jq_jM_{ij}$. Equality certifies the catalog optimum. APIs: `costs`, `option`, `schedule_minimax`, `verify_schedule`, `learning`, and `execute_frozen`. Epsilon-greedy tabular Monte Carlo learning selects macro-strategies and slices from observable context; it does not establish convergence or physical runtime reduction. [API and examples](docs/ESCALONAMENTO_HIERARQUICO_CAD.md).
+
+## 6. Certification and reproducibility
+
+The architecture separates contracts, proposers, witnesses, and verifiers. The scalar checker uses only the standard library; algebraic extensions may require SymPy or other backends.
+
+**Original validation of 1.7.7** ([report](release_validation_1.7.7.json), [logs](release/evidence/hierarchical_1.7.7/logs/)):
+
+| Metric | Count |
+| --- | ---: |
+| Reference jobs (inherited + new) | 1,794 (1,788 + 6) |
+| Recorded certificates / exact certificates | 11,054 / 10,660 |
+| Recorded kinds | 294 |
+| Regression tests passed / new tests | 2,847 / 25 |
+
+The source and wheel verification reports were recorded as byte-identical. The regret game over 6 instances and 16 policies closes at $12/7$, compared with $3$ for the best deterministic policy. The 6 frozen test episodes following 9 training episodes matched the partial/16 baseline (modeled cost 98), without demonstrating universal superiority. [Comparisons](release/evidence/hierarchical_1.7.7/comparison.json).
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONHASHSEED=0
+python release/check_repository.py
+python -m unittest discover -s tests -p test_cad_hierarchical.py -v
+python -m unittest discover -s tests -v
+python -m mobs.verify reference.json > results/reference-verification.json
+python -m mobs.verify release/evidence/hierarchical_1.7.7/controls.json
+python -S -m mobs.verify infeasibility_portable.json
+python release/evidence/hierarchical_1.7.7/verify_physical.py release/evidence/hierarchical_1.7.7/physical_controls.json
+```
+
+Receipt replay verifies ledger consistency rather than authenticating physical events. Z3 was absent in the 1.7.7 validation environment. The [CI workflow](.github/workflows/ci.yml) is configured for Ubuntu/Python 3.13, tests, and controls, with full-reference replay via `workflow_dispatch`. Its execution on GitHub's servers is not established by the provided materials. Build a wheel with `python -m pip install build && python -m build --wheel`.
+
+## 7. Repository structure and documentation
+
+```text
+mobs/           # 268 Python modules: contracts, solvers, verifiers
+tests/          # 83 unittest modules
+examples/       # 82 JSON examples, plus CSV and script
+docs/           # 85 technical documents; historical READMEs in docs/history/
+release/        # scripts, evidence, historical reports, integrity manifest
+research/legacy/# scripts and data from previous research
+reference.json  # consolidated reference corpus
+verification.json, wheel_verification.json
+infeasibility_portable.json, release_validation_1.7.7.json
+pyproject.toml, .github/workflows/ci.yml
+```
+
+[Architecture](docs/ARQUITETURA.md) · [Complete documentation](docs/) · [Examples](examples/) · [Tests](tests/) · [Evidence](release/evidence/) · [Version history](docs/history/INDEX.md).
+
+Foundational manuscript identified in the version history: [POM — Mathematical Theory of Minimax Obstruction Profiles](https://github.com/goldenluke/POM).
+
+## 8. Scope and limitations
+
+- Guarantees are conditional on the model, loss, policy class, uncertainty, and sampling assumptions. Benchmarks are synthetic; there is no external empirical validation or independent scientific review.
+- Subset enumeration, policy trees, and CAD can grow exponentially or doubly exponentially. Resource limits may produce intervals or unknown results; failure to find a solution is not proof of infeasibility.
+- The toolkit does not solve unrestricted general POMDPs or infinite games, nor establish automatic equivalence between risk, regret, average cost, or discounting.
+- Learning and synthesis do not guarantee globally optimal policies or physical performance gains; logical work and modeled bytes are not CPU, RSS, I/O, or real time.
+- Managed recovery assumes a trusted single Linux host, preserved locks, and absence of rollback. There is no live migration of atomic operations, validated real cgroup enforcement, or sandbox for hostile code.
+- Algebraic replay is not equivalent to an external formal proof. No priority claim is made regarding the classical methods incorporated into the toolkit.
+
+## 9. Contributing, publication, and citation
+
+Contributions should specify contracts and assumptions, add positive, negative, and interval-valued controls, preserve the verification layer, and include tampering and regression tests. For issues, provide the version, environment, minimal input, command, and reproducible error.
+
+This GitHub-ready tree preserves 1,059 original files, verifiable through `release/check_repository.py`. The manifest checks byte identity, not mathematical correctness. Run `python -m mobs.release_audit .` on the **original** archive `MOBS_Core_1.7.7.zip`, extracted separately, not on the reorganized checkout. Preserve experiments and evidence; rerun historical scripts that write into original files only in disposable copies. [GitHub publication and v1.7.7 release](docs/PUBLICACAO_GITHUB.md) · [Original distribution manifest](release/original_release.json).
+
+**Author:** Lucas Amaral Dourado (POM and MOBS, as credited in the historical READMEs). Suggested citation, with no declared DOI:
+
+```text
+DOURADO, Lucas Amaral. MOBS — Minimax Obstruction Benchmark Suite.
+Core 1.7.7. Mathematical research software, 2026.
+https://github.com/goldenluke/MOBS
+```
+
+Report the version/commit, input, contract, and reproduced certificate when citing results. **License:** the distribution does not include an explicit open-source license; the rights holder must determine the permissions for use and redistribution.
+
+---
+
+**MOBS — the limits of information, demonstrated through models and certificates.**
