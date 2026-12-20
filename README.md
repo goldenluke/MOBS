@@ -83,10 +83,6 @@ $$
 S_J=\max_{p\in\Delta(J)}D_J(p).
 $$
 
-**Algorithm:** solve the LP using a rational solver, or use HiGHS as a numerical proposer; recover $p$ from the dual multipliers of the risk constraints (in SciPy, negate the marginals for constraints of the form $Ax\le b$); reconstruct rational $a$ and $p$, normalize $p$, and recompute $D,U$ with exact arithmetic. The Core tries denominator limits $10^4,10^6,10^8,10^{10}$, retains the smallest gap, and stops when $D=U$. For a column with no probability mass, use the midpoint of the targets as a deterministic convention; a prior with zero mass after rounding is replaced by the uniform prior. If all targets coincide, use their common value and return $D=U=0$. Do not fabricate a solution when the solver fails.
-
-**Exact two-scenario optimization:** order the targets $g_0\le g_1$, and let $A_v=K_{0v}/s_0$, $B_v=K_{1v}/s_1$. Maximize the concave function $(g_1-g_0)\sum_v\min(qA_v,(1-q)B_v)$ over $q\in[0,1]$. Its breakpoints are $B_v/(A_v+B_v)$ on shared columns; select an optimal breakpoint (if there is no overlap, use $q=1/2$). In each column, choose $g_0$ if $qA_v>(1-q)B_v$ and $g_1$ if it is smaller; ties with positive mass allow any action between the targets. Initialize tied columns at $g_0$, then apply a common displacement $(L_1-L_0)/\sum_{v\text{ tied}}(A_v+B_v)$, balancing the risks. Empty columns receive the midpoint. Verify $D=U$.
-
 ### 1.3 Complete profile algorithm and verification
 
 **Data contract:** use zero-based scenario indices, a rectangular row-stochastic kernel, rational numbers represented by integers or strings (e.g. `"2/5"`), and strictly positive scales. Reject nonfinite values and invalid dimensions. Use `fractions.Fraction` throughout certification; never rely on approximate floating-point equality.
