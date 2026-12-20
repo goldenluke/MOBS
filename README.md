@@ -348,7 +348,14 @@ checkout rather than overwriting a historical artifact.
 
 [Architecture](https://github.com/goldenluke/MOBS/blob/main/MOBS-Core-1.7.7/docs/ARQUITETURA.md) · [Complete documentation](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core-1.7.7/docs) · [Examples](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core-1.7.7/examples) · [Tests](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core-1.7.7/tests) · [Evidence](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core-1.7.7/release/evidence) · [Version history](https://github.com/goldenluke/MOBS/tree/main/MOBS-Core-1.7.7).
 
-Foundational manuscript identified in the version history: [POM — Mathematical Theory of Minimax Obstruction Profiles](https://github.com/goldenluke/POM).
+### Foundational POM article
+
+MOBS is grounded in the **Mathematical Theory of Minimax Obstruction Profiles
+(POM)**, which formalizes how limited information and shared representations
+bound the guarantees achievable by any admissible strategy. The project
+repository is available at [goldenluke/POM](https://github.com/goldenluke/POM),
+and the complete article can be read in the [PDF: *Teoria Matemática dos
+Perfis de Obstrução Minimax*](https://github.com/goldenluke/POM/blob/main/Teoria%20Matem%C3%A1tica%20dos%20Perfis%20de%20Obstru%C3%A7%C3%A3o%20Minimax.pdf).
 
 ## 8. Scope and limitations
 
