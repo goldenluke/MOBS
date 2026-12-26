@@ -202,7 +202,28 @@ def main():
     a=s.add_parser('learned-internal-cad');a.add_argument('source',type=Path);a.add_argument('--out',type=Path,required=True)
     a=s.add_parser('internal-cad');a.add_argument('source',type=Path);a.add_argument('--out',type=Path,required=True)
     a=s.add_parser('selection');a.add_argument('source',type=Path);a.add_argument('--out',type=Path,required=True)
+    for name in ('empirical-fit','empirical-evaluate','empirical-predict','empirical-verify-fit','empirical-counts'):
+        a=s.add_parser(name);a.add_argument('source',type=Path)
+        if name in ('empirical-evaluate','empirical-predict'):a.add_argument('rows',type=Path)
+        if name!='empirical-verify-fit':a.add_argument('--out',type=Path,required=True)
     a=s.add_parser('verify');a.add_argument('source',type=Path);a.add_argument('--sha256');args=p.parse_args()
+    if args.cmd.startswith('empirical-'):
+        from .empirical import fit_empirical,evaluate_empirical,predict
+        from .empirical_verify import verify_fit
+        source=json_read(args.source)
+        if args.cmd=='empirical-verify-fit':print(canonical(verify_fit(source)));return
+        need(not args.out.exists(),'output already exists')
+        if args.cmd=='empirical-counts':
+            from .empirical_counts import empirical_count_job
+            publish(args.out,{'empirical-counts':empirical_count_job(**source)},dict(source_sha256=sha(args.source)));return
+        if args.cmd=='empirical-fit':
+            result=fit_empirical(source['spec'],source['splits'])
+        elif args.cmd=='empirical-predict':
+            result=predict(source,json_read(args.rows))
+        else:
+            job=evaluate_empirical(source,json_read(args.rows))
+            publish(args.out,{'empirical':job},dict(fit_sha256=sha(args.source),test_sha256=sha(args.rows)));return
+        args.out.write_text(canonical(result)+'\n',encoding='utf-8');return
     if args.cmd=='verify':print(canonical(verify_file(args.source,args.sha256)));return
     if args.cmd=='benchmark':benchmark(args.out);return
     if args.cmd=='internal-cad-routes':

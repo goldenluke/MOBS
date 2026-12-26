@@ -1,0 +1,26 @@
+{
+  "certificates": 11550,
+  "exact": 11156,
+  "inherited_jobs_unchanged": 1794,
+  "inherited_tests_passed": 2847,
+  "jobs": 2109,
+  "new_tests_passed": 24,
+  "portable_archive": {
+    "certificates": 309,
+    "exact": 309,
+    "jobs": 309
+  },
+  "portable_empirical": {
+    "certificates": 187,
+    "exact": 187,
+    "jobs": 6
+  },
+  "reference_sha256": "f109bdb646aafea4f4e2c8ea4ca51a94b8166a823a45b241e51e62065ac9b3b9",
+  "scope": "local source and actual wheel replay; counts verified, not raw external datasets or prospective validation",
+  "source_report_sha256": "9d00ca0279f31febd529f0f18f3f9145d2cbb12bf66f05f5d3f2f967dc155248",
+  "source_wheel_byte_equal": true,
+  "source_wheel_reports_equal": true,
+  "version": "1.7.8",
+  "wheel_report_sha256": "9d00ca0279f31febd529f0f18f3f9145d2cbb12bf66f05f5d3f2f967dc155248",
+  "wheel_sha256": "d23d4122651b5e20166a15c6cd1bdf8c871fdc1c714327127bbe85b87452830f"
+}

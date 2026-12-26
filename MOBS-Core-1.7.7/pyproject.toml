@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "mobs-minimax"
-version = "1.7.7"
+version = "1.7.8"
 description = "Research toolkit for finite minimax obstruction, recovery, and representational capacity"
 requires-python = ">=3.11"
 license = "LicenseRef-PolyForm-Noncommercial-1.0.0"
@@ -13,6 +13,7 @@ algebraic = ["z3-solver==4.13.3.0"]
 projection = ["sympy>=1.13,<2"]
 cad = ["sympy==1.14.0", "z3-solver==4.13.3.0"]
 test = ["sympy==1.14.0", "z3-solver==4.13.3.0"]
+empirical = ["scikit-learn>=1.5,<2"]
 [project.scripts]
 mobs = "mobs.cli:main"
 [tool.setuptools.packages.find]

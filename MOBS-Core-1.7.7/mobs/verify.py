@@ -67,6 +67,12 @@ def verify_screen(o):
     need(bool(refs),'empty catalog');lo=min(d for d,u in refs);hi=min(u for d,u in refs);return dict(candidates=len(refs),discarded=cuts,online_solves=len(refs)-cuts,exhaustive_bounds=[lo,hi],selected_upper=inc,optimal_certified=lo==inc,certificates=count,exact=exact)
 
 def verify_job(o):
+    if o["kind"] == "empirical_count_compression":
+        from .empirical_counts import verify_count_job
+        return verify_count_job(o)
+    if o["kind"] == "empirical_decision":
+        from .empirical_verify import verify_empirical
+        return verify_empirical(o)
     if o["kind"] in ("cad_schedule_minimax", "cad_schedule_learning"):
         from .cad_hierarchical import verify_schedule, verify_learning
         return (verify_schedule if o["kind"]=="cad_schedule_minimax" else verify_learning)(o)

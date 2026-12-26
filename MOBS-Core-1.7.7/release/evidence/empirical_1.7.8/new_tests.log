@@ -1,0 +1,29 @@
+test_bad_numeric (test_empirical.Empirical.test_bad_numeric) ... ok
+test_binary_excess (test_empirical.Empirical.test_binary_excess) ... ok
+test_catalog_models_and_pca (test_empirical.Empirical.test_catalog_models_and_pca) ... ok
+test_compression_lift (test_empirical.Empirical.test_compression_lift) ... ok
+test_compression_limits (test_empirical.Empirical.test_compression_limits) ... ok
+test_compression_tamper (test_empirical.Empirical.test_compression_tamper) ... ok
+test_context_selector_and_regret (test_empirical.Empirical.test_context_selector_and_regret) ... ok
+test_duplicate_id (test_empirical.Empirical.test_duplicate_id) ... ok
+test_fit_commitment (test_empirical.Empirical.test_fit_commitment) ... ok
+test_fit_reject_test (test_empirical.Empirical.test_fit_reject_test) ... ok
+test_frozen_fit (test_empirical.Empirical.test_frozen_fit) ... ok
+test_full_star (test_empirical.Empirical.test_full_star) ... ok
+test_group_overlap (test_empirical.Empirical.test_group_overlap) ... ok
+test_missing_scenario (test_empirical.Empirical.test_missing_scenario) ... ok
+test_policy_catalog_limit (test_empirical.Empirical.test_policy_catalog_limit) ... ok
+test_predict_unlabeled (test_empirical.Empirical.test_predict_unlabeled) ... ok
+test_radius (test_empirical.Empirical.test_radius) ... ok
+test_tamper_counts (test_empirical.Empirical.test_tamper_counts) ... ok
+test_tamper_dual (test_empirical.Empirical.test_tamper_dual) ... ok
+test_tamper_fit_selector (test_empirical.Empirical.test_tamper_fit_selector) ... ok
+test_tamper_test_data (test_empirical.Empirical.test_tamper_test_data) ... ok
+test_tamper_test_profile (test_empirical.Empirical.test_tamper_test_profile) ... ok
+test_tamper_vocabulary (test_empirical.Empirical.test_tamper_vocabulary) ... ok
+test_unknown_context (test_empirical.Empirical.test_unknown_context) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.444s
+
+OK

@@ -1,0 +1,1 @@
+{"agreement_within_1e_7": 309, "certificates": 309, "compressed_columns": 12733, "disagreement": [], "exact": 309, "max_compressed_columns": 899, "max_original_columns": 112093, "original_columns": 671961, "originally_over_limit": 47, "records": 309, "scope": "checks archived counts/LP risk; not raw data, generalization, or population risk", "source_files": 63}

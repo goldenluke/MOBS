@@ -31,7 +31,7 @@ def main():
     out.mkdir(parents=True,exist_ok=False)
     env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONHASHSEED='0',PYTHONDONTWRITEBYTECODE='1');env.pop('PYTHONPATH',None)
     results={};versions={}
-    for package in ('numpy','scipy','sympy','z3-solver','setuptools'):
+    for package in ('numpy','scipy','sympy','z3-solver','setuptools','scikit-learn'):
         try:versions[package]=importlib.metadata.version(package)
         except importlib.metadata.PackageNotFoundError:versions[package]=None
     summary={'python':sys.version,'packages':versions,'reference_sha256':sha(root/'reference.json'),'steps':results}

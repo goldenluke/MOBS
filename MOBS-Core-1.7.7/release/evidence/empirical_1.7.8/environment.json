@@ -1,0 +1,25 @@
+{
+  "combined_tests": 2871,
+  "control_jobs": 6,
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "setuptools": "84.2.1",
+    "sympy": "1.14.0",
+    "wheel": "0.48.0",
+    "z3-solver": null
+  },
+  "historical_count_certificates": 309,
+  "inherited_jobs_unchanged": 1794,
+  "inherited_tests": 2847,
+  "inherited_tests_exit": 0,
+  "new_control_certificates": 187,
+  "new_reference_sha256": "f109bdb646aafea4f4e2c8ea4ca51a94b8166a823a45b241e51e62065ac9b3b9",
+  "new_tests": 24,
+  "new_tests_exit": 0,
+  "old_reference_sha256": "57040f97306204c0c9c052d4fed6dad9099f50442959c6004ce522e2bdeaabbd",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "source_replayed": true
+}
